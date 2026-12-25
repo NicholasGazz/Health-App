@@ -12,6 +12,11 @@ public struct DailySeries: Hashable, Sendable {
         for summary in summaries where summary.day <= last { values[summary.day.ordinal - first.ordinal] = summary.value }
     }
 
+    /// What was known by the end of that day. Nil if nothing had been recorded.
+    public func through(_ day: Day) -> DailySeries? {
+        day < first ? nil : day >= last ? self : DailySeries(first: first, values: Array(values.prefix(day.ordinal - first.ordinal + 1)))
+    }
+
     public var last: Day { first + (values.count - 1) }
 
     public subscript(day: Day) -> Double? {

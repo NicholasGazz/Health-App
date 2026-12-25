@@ -40,23 +40,25 @@ public struct SampleSource: HealthSource {
 
     public func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord] {
         guard kind == .workouts else { return [] }
-        return days(touching: span).reversed().compactMap { day in
-            var r = random("workout", day)
-            let choice: (title: String, minutes: Double, burn: Double, strength: Bool)? = switch day.weekday {
-            case 2: ("Lower body strength", 47, 6.2, true)
-            case 4: ("Outdoor walk", 38, 4.8, false)
-            case 5: ("Upper body strength", 52, 6.1, true)
-            case 7: r.fraction() < 0.5 ? ("Outdoor walk", 55, 4.7, false) : nil
-            default: nil
-            }
-            guard let choice, r.fraction() > 0.12 else { return nil }
-            let minutes = max(15, r.normal(choice.minutes, 6)).rounded(), start = day.start(in: zone).addingTimeInterval(17.2 * 3600)
-            var facts = [HealthRecord.Fact("Duration", "\(Int(minutes)) min"), .init("Active energy", "\(Int(minutes * choice.burn)) kcal"),
-                         .init("Average heart rate", "\(Int(r.normal(choice.strength ? 112 : 104, 5))) bpm")]
-            if !choice.strength { facts.append(.init("Distance", String(format: "%.1f km", minutes * 0.083))) }
-            return HealthRecord(id: UUID(uuid: identity(&r)), kind: .workouts, title: choice.title, start: start, end: start.addingTimeInterval(minutes * 60),
-                                facts: facts, source: "Sample watch", isStrength: choice.strength)
+        return days(touching: span).reversed().compactMap(workout)
+    }
+
+    private func workout(on day: Day) -> HealthRecord? {
+        var r = random("workout", day)
+        let choice: (title: String, minutes: Double, burn: Double, strength: Bool)? = switch day.weekday {
+        case 2: ("Lower body strength", 47, 6.2, true)
+        case 4: ("Outdoor walk", 38, 4.8, false)
+        case 5: ("Upper body strength", 52, 6.1, true)
+        case 7: r.fraction() < 0.5 ? ("Outdoor walk", 55, 4.7, false) : nil
+        default: nil
         }
+        guard let choice, r.fraction() > 0.12 else { return nil }
+        let minutes = max(15, r.normal(choice.minutes, 6)).rounded(), start = day.start(in: zone).addingTimeInterval(17.2 * 3600)
+        var facts = [HealthRecord.Fact("Duration", "\(Int(minutes)) min"), .init("Active energy", "\(Int(minutes * choice.burn)) kcal"),
+                     .init("Average heart rate", "\(Int(r.normal(choice.strength ? 112 : 104, 5))) bpm")]
+        if !choice.strength { facts.append(.init("Distance", String(format: "%.1f km", minutes * 0.083))) }
+        return HealthRecord(id: UUID(uuid: identity(&r)), kind: .workouts, title: choice.title, start: start, end: start.addingTimeInterval(minutes * 60),
+                            facts: facts, source: "Sample watch", isStrength: choice.strength)
     }
 
     // MARK: Making it up
@@ -149,7 +151,11 @@ public struct SampleSource: HealthSource {
             let level = r.normal(42, 4)
             return worn ? [2, 8, 13, 20].map { make(max(18, r.normal(level, 6)), $0, 0, Self.watch, &r) } : []
         case Metric.heartRate.id:
-            return worn ? (0..<24).map { h in make(r.normal(h < 6 ? 58 : h == 17 ? 104 : 74, 6).rounded(), Double(h), 0, Self.watch, &r) } : []
+            guard worn else { return [] }
+            let hourly = (0..<24).map { h in make(r.normal(h < 6 ? 58 : h == 17 ? 104 : 74, 6).rounded(), Double(h), 0, Self.watch, &r) }
+            guard let workout = workout(on: day) else { return hourly }
+            let begins = workout.start.timeIntervalSince(midnight) / 3600
+            return hourly + (0..<Int(workout.minutes)).map { m in make(r.normal(workout.isStrength ? 112 : 104, 9).rounded(), begins + Double(m) / 60, 0, Self.watch, &r) }
         case Metric.heartRateRecovery.id: return [2, 5].contains(day.weekday) ? one(r.normal(24, 3).rounded(), 18.5) : []
         case Metric.systolic.id, Metric.diastolic.id:
             // The same mornings for both numbers.

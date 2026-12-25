@@ -607,7 +607,10 @@ struct GoalSheet: View {
         }
         .onAppear {
             if entry == nil { entry = NumberEntry(decimals: format.entryDecimals) }
-            if let goal = model.document.style(metric.id).goal { direction = goal.direction }
+            if let goal = model.document.style(metric.id).goal {
+                direction = goal.direction
+                if metric.isClockTime { clock = Date(timeIntervalSince1970: (goal.value < 0 ? goal.value + 1440 : goal.value) * 60) }
+            }
         }
     }
     private func save() {
@@ -660,6 +663,7 @@ struct CustomMetricSheet: View {
     @State private var unit = ""
     @State private var decimals = 0
     @State private var adds = true
+    @State private var printedRange = ""
     @State private var tokens: [FormulaToken] = []
     @State private var picks = false
     @State private var number = NumberEntry(decimals: 4)
@@ -679,6 +683,11 @@ struct CustomMetricSheet: View {
                     ChoiceRow(title: "Decimals", options: [(0, "None"), (1, "One"), (2, "Two")], selection: $decimals)
                     if way == .typed { ChoiceRow(title: "Several in one day", options: [(true, "Add up"), (false, "Average")], selection: $adds) }
                     else { Row("If a day is missing") { Text("Leave blank").type(16, .regular, Theme.sub) } }
+                }
+                if way == .typed {
+                    ListCard(note: "For a lab result, copy the range printed beside it. It is shown with the value and never used to judge it.") {
+                        HStack { Text("Lab’s range").type(16, .medium); Spacer(); TextField("None", text: $printedRange).multilineTextAlignment(.trailing).type(16, .regular, Theme.sub) }.frame(minHeight: 48)
+                    }
                 }
                 if way == .formula, let preview { VStack(alignment: .leading, spacing: 4) { Text("Preview, latest day").type(14, .semibold, Theme.sub); BigValue(parts: preview, size: 30) }.card() }
                 Paragraph("Metrics you make have trends but never a health status, because no guideline exists for them.", 14, Theme.sub)
@@ -740,11 +749,12 @@ struct CustomMetricSheet: View {
     }
     private func load() {
         guard let existing, name.isEmpty else { return }
-        name = existing.name; unit = existing.unit; decimals = existing.decimals
+        name = existing.name; unit = existing.unit; decimals = existing.decimals; printedRange = existing.printedRange ?? ""
         switch existing.kind { case .typed(let adds): way = .typed; self.adds = adds; case .formula(let found): way = .formula; tokens = found }
     }
     private func save() {
-        let made = CustomMetric(id: existing?.id, name: name.trimmingCharacters(in: .whitespaces), unit: unit.trimmingCharacters(in: .whitespaces), decimals: decimals, kind: way == .typed ? .typed(adds: adds) : .formula(tokens))
+        let range = printedRange.trimmingCharacters(in: .whitespaces)
+        let made = CustomMetric(id: existing?.id, name: name.trimmingCharacters(in: .whitespaces), unit: unit.trimmingCharacters(in: .whitespaces), decimals: decimals, kind: way == .typed ? .typed(adds: adds) : .formula(tokens), printedRange: way == .typed && !range.isEmpty ? range : nil)
         model.change(existing == nil ? "Add \(made.name)" : "Change \(made.name)") { document in
             if let i = document.custom.firstIndex(where: { $0.id == made.id }) { document.custom[i] = made } else { document.custom.append(made) }
         }

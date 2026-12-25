@@ -25,8 +25,9 @@ public struct Plot: Hashable, Sendable {
     public let recorded: Int
     public var daysEach: Int { points.last.map { $0.days.upperBound.ordinal - $0.days.lowerBound.ordinal + 1 } ?? 1 }
 
-    public init(_ series: DailySeries, metric: Metric, timeframe: Timeframe, end: Day, band: GuidelineBand?, format: ValueFormat? = nil) {
-        let first = timeframe.days.map { end - ($0 - 1) } ?? min(series.first, end)
+    public init(_ series: DailySeries, metric: Metric, timeframe: Timeframe, end: Day, from: Day? = nil, band: GuidelineBand?, format: ValueFormat? = nil) {
+        // Chosen dates replace the timeframe's own length.
+        let first = from.map { min($0, end) } ?? timeframe.days.map { end - ($0 - 1) } ?? min(series.first, end)
         let days = first...end, length = end.ordinal - first.ordinal + 1
         let each = length <= 200 ? 1 : length <= 1100 ? 7 : 30
         func points(shift: Int) -> [Point] {
@@ -38,7 +39,7 @@ public struct Plot: Hashable, Sendable {
         }
         self.timeframe = timeframe; self.days = days; self.band = band
         self.points = points(shift: 0)
-        let earlier = timeframe == .year ? points(shift: 365) : []
+        let earlier = timeframe == .year && from == nil ? points(shift: 365) : []
         before = earlier.contains { $0.value != nil } ? earlier : []
         let values = days.compactMap { series[$0] }
         recorded = values.count
@@ -76,7 +77,7 @@ public struct Plot: Hashable, Sendable {
     }
 
     public var labels: [Label] {
-        if timeframe == .day || timeframe == .week { return days.map { Label(day: $0, text: String($0.weekdayName.prefix(3))) } }
+        if days.upperBound.ordinal - days.lowerBound.ordinal < 7 { return days.map { Label(day: $0, text: String($0.weekdayName.prefix(3))) } }
         let length = days.upperBound.ordinal - days.lowerBound.ordinal, count = min(3, max(length, 1))
         return (0...count).map { i in
             let day = days.lowerBound + length * i / count

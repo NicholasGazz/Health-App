@@ -304,4 +304,33 @@ actor FakeHealth: HealthSource {
         #expect(!model.isHealthBlocked)
         #expect(try #require(model.problem).contains("locked"))
     }
+
+    @Test func showsHowHardAWorkoutWas() async throws {
+        let model = await Bench().ready([.steps]), workout = try #require(model.workouts.first)
+        let effort = try #require(await model.effort(in: workout))
+        #expect(effort.maximum == Double(220 - (try #require(model.person.age))))
+        // The sample watch reads all the way through.
+        #expect(abs(effort.minutes.values.reduce(0, +) - workout.minutes) < 2)
+    }
+
+    @Test func estimatesTheNextPeriodOnlyFromLoggedOnes() async {
+        let model = await Bench().ready([.steps])
+        #expect(model.cycleEstimate == .needs(3))
+    }
+
+    @Test func findingsForEarlierDatesUseOnlyWhatWasKnownThen() async throws {
+        let model = await Bench().ready([.sleep]), then = today - 120
+        for item in await model.findings([Metric.sleep.id], view: 7, through: then) {
+            #expect(item.finding.days.upperBound <= then)
+            #expect(!item.text.sentence.contains("Last night") && !item.text.detail.hasPrefix("Last"))
+        }
+        // Asking about the past must not replace the answer for today.
+        let now = await model.findings([Metric.sleep.id], view: 365)
+        #expect(now.allSatisfy { !$0.text.detail.contains(" to ") })
+        #expect(await !model.findings([Metric.sleep.id], view: 7, through: then - 400).contains { $0.finding.label != nil })
+    }
+
+    @Test func theViewForChosenDatesIsTheLongestThatFits() {
+        #expect([1, 3, 6, 7, 29, 45, 200, 4000].map(TrendEngine.view(fitting:)) == [3, 3, 3, 7, 14, 30, 180, 365])
+    }
 }

@@ -10,6 +10,8 @@ struct DetailScreen: View {
     @State private var current: MetricID?
     @State private var timeframe: Timeframe?
     @State private var end: Day?
+    /// The first day, when the owner chose both dates.
+    @State private var from: Day?
     @State private var selected: Day?
     @State private var sheet: DetailSheet?
 
@@ -21,6 +23,7 @@ struct DetailScreen: View {
     private var id: MetricID { current ?? start }
     private var period: Timeframe { timeframe ?? model.document.style(id).timeframe ?? .month }
     private var last: Day { end ?? model.today }
+    private var length: Int { from.map { last.ordinal - $0.ordinal + 1 } ?? period.days ?? 365 }
 
     var body: some View {
         if let metric = model.metric(id) {
@@ -55,12 +58,18 @@ struct DetailScreen: View {
             .sheet(item: $sheet) { sheet in
                 switch sheet {
                 case .source: GuidelineSheet(metric: metric)
-                case .date: DateSheet(title: "Go to a date", day: last, today: model.today) { end = min($0, model.today); selected = nil }
+                case .date: DatesSheet(from: from ?? model.plot(id, period, end: last)?.days.lowerBound ?? last, to: last, isRange: from != nil, today: model.today, choose: choose)
                 case .add: if metric.apple == .sleep { AddSleepSheet() } else { AddReadingSheet(metric: metric) }
                 case .note(let note): NoteSheet(note: note, day: selected ?? last, metric: id)
                 }
             }
         }
+    }
+
+    private func choose(_ first: Day?, _ final: Day) {
+        from = first; selected = nil
+        if first != nil, period == .day { timeframe = .month }
+        if period == .day { selected = final } else { end = final == model.today ? nil : final }
     }
 
     private func canAdd(_ metric: Metric) -> Bool {
@@ -81,6 +90,9 @@ struct DetailScreen: View {
                 VStack(alignment: .leading, spacing: 8) { value(shown); status(shown, guide, .leading) }
             }
             goal(metric, shown)
+            if let range = model.document.custom.first(where: { $0.id == id })?.printedRange {
+                Label("Range printed by your lab: \(range)", systemImage: "doc.text").type(14, .semibold, Theme.sub)
+            }
             if let guide {
                 Button { sheet = .source } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -128,15 +140,15 @@ struct DetailScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             if period == .day {
                 DayView(metric: metric, day: selected ?? last, tint: tint)
-            } else if let plot = model.plot(id, period, end: last) {
+            } else if let plot = model.plot(id, period, end: last, from: from) {
                 key(metric, plot, tint)
                 MetricChart(plot: plot, format: model.format(metric), tint: tint, look: model.look(metric), guideline: model.guideline(id),
                             notes: notes.filter { $0.shows(on: id, in: plot.days) }, name: model.name(id), selected: $selected)
                     .sensoryFeedback(.selection, trigger: selected)
             }
-            Segments("Timeframe", Timeframe.allCases, selection: Binding(get: { period }, set: { timeframe = $0; if $0 != .day { selected = nil } }), spoken: \.name)
+            Segments("Timeframe", Timeframe.allCases, selection: Binding(get: { period }, set: { timeframe = $0; from = nil; if $0 != .day { selected = nil } }), spoken: \.name, isOff: from != nil)
             steps(metric)
-            let shown = model.plot(id, period, end: last).map(\.days).map { days in notes.filter { $0.shows(on: id, in: days) } } ?? []
+            let shown = model.plot(id, period, end: last, from: from).map(\.days).map { days in notes.filter { $0.shows(on: id, in: days) } } ?? []
             if !shown.isEmpty {
                 ListCard("Notes on this chart") {
                     ForEach(shown) { note in
@@ -175,18 +187,24 @@ struct DetailScreen: View {
     private func steps(_ metric: Metric) -> some View {
         let first = model.series(id)?.first ?? model.today, day = period == .day ? selected ?? last : last
         func move(_ by: Int) {
+            if let from {
+                // Steps by its own length, stopping at today.
+                let days = min(by * length, model.today.ordinal - last.ordinal)
+                self.from = from + days; end = last + days == model.today ? nil : last + days; selected = nil
+                return
+            }
             let next = period.moved(day, by: by, today: model.today, first: first)
             if period == .day { selected = next } else { end = next == model.today ? nil : next; selected = nil }
         }
         return HStack {
-            RoundButton(symbol: "chevron.left", label: "Earlier", isOn: period.canMove(day, by: -1, today: model.today, first: first)) { move(-1) }
+            RoundButton(symbol: "chevron.left", label: "Earlier", isOn: from.map { $0 > first } ?? period.canMove(day, by: -1, today: model.today, first: first)) { move(-1) }
             Spacer()
             Button { sheet = .date } label: {
-                Label(period == .day ? day.withWeekday : model.plot(id, period, end: last)?.title ?? "", systemImage: "calendar").type(15, .semibold).frame(minHeight: 44)
+                Label(period == .day ? day.withWeekday : model.plot(id, period, end: last, from: from)?.title ?? "", systemImage: "calendar").type(15, .semibold).frame(minHeight: 44)
             }
-            .buttonStyle(.plain).accessibilityHint("Choose a date")
+            .buttonStyle(.plain).accessibilityHint("Choose a date, or your own start and end")
             Spacer()
-            RoundButton(symbol: "chevron.right", label: "Later", isOn: period.canMove(day, by: 1, today: model.today, first: first)) { move(1) }
+            RoundButton(symbol: "chevron.right", label: "Later", isOn: from == nil ? period.canMove(day, by: 1, today: model.today, first: first) : last < model.today) { move(1) }
         }
     }
 
@@ -201,8 +219,8 @@ struct DetailScreen: View {
                 Paragraph("Too soon to say. Trends compare two equal periods, so they need a little more history.").card()
             }
         } else {
-            let view = max(period.days ?? 365, 7)
-            VStack(alignment: .leading, spacing: 4) { MetricChanges(id: id, view: view, title: model.name(id)) }
+            let view = TrendEngine.view(fitting: max(length, 7))
+            VStack(alignment: .leading, spacing: 4) { MetricChanges(id: id, view: view, title: model.name(id), end: period == .day ? selected ?? last : last) }
         }
     }
 
@@ -245,7 +263,7 @@ struct DetailScreen: View {
 }
 
 struct MetricChanges: View {
-    let id: MetricID, view: Int, title: String
+    let id: MetricID, view: Int, title: String, end: Day
     @Environment(AppModel.self) private var model
     @State private var found: [ShownFinding]?
     var body: some View {
@@ -253,8 +271,8 @@ struct MetricChanges: View {
             .overlay(alignment: .trailing) {
                 NavigationLink((found?.count ?? 0) > 3 ? "All \(found!.count)" : "All", value: Route.changes([id], title: title)).type(15, .semibold, Tint.teal.colour).frame(minHeight: 44)
             }
-        FindingList(found: found.map { Array($0.prefix(3)) }, quiet: "Nothing stands out. \(title) moved within its normal spread.", when: "Last \(view) days")
-            .task(id: FindingKey(ids: [id], view: view, newest: [model.latest(id)?.value], sensitivity: model.document.sensitivity(id))) { found = await model.findings([id], view: view) }
+        FindingList(found: found.map { Array($0.prefix(3)) }, quiet: "Nothing stands out. \(title) moved within its normal spread.", when: end < model.today ? "The \(view) days to \(end.long)" : "Last \(view) days")
+            .task(id: FindingKey(ids: [id], view: view, newest: [model.latest(id)?.value], sensitivity: model.document.sensitivity(id), end: end)) { found = await model.findings([id], view: view, through: end) }
     }
 }
 
@@ -629,26 +647,39 @@ struct SourcesList: View {
     }
 }
 
-struct DateSheet: View {
-    let title: String
-    @State private var date: Date
+/// Goes to one date, or shows the days between two.
+struct DatesSheet: View {
+    @State private var isRange: Bool
+    @State private var from: Date
+    @State private var to: Date
     let latest: Date
-    let zone: TimeZone
-    let choose: (Day) -> Void
+    let choose: (Day?, Day) -> Void
     @Environment(\.dismiss) private var dismiss
-    init(title: String, day: Day, today: Day, choose: @escaping (Day) -> Void) {
-        self.title = title; zone = .gmt; self.choose = choose
+    init(from: Day, to: Day, isRange: Bool, today: Day, choose: @escaping (Day?, Day) -> Void) {
         // Handled in one fixed time zone, so the day picked is the day returned.
-        _date = State(initialValue: day.start(in: .gmt)); latest = today.start(in: .gmt)
+        _from = State(initialValue: from.start(in: .gmt)); _to = State(initialValue: to.start(in: .gmt)); _isRange = State(initialValue: isRange)
+        latest = today.start(in: .gmt); self.choose = choose
     }
     var body: some View {
         Stack {
-            DatePicker(title, selection: $date, in: ...latest, displayedComponents: .date).datePickerStyle(.graphical).environment(\.timeZone, zone).padding()
-                .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                    ToolbarItem(placement: .confirmationAction) { Button("Done") { choose(Day(date, in: zone)); dismiss() } }
+            Screen {
+                Segments(options: [(false, "One date", "One date"), (true, "Start and end", "Start and end")], selection: $isRange, label: "Dates")
+                if isRange {
+                    ListCard {
+                        DatePicker("From", selection: $from, in: ...to, displayedComponents: .date).frame(minHeight: 52)
+                        DatePicker("To", selection: $to, in: from...latest, displayedComponents: .date).frame(minHeight: 52)
+                    }
+                    .datePickerStyle(.compact)
+                } else {
+                    DatePicker("Date", selection: $to, in: ...latest, displayedComponents: .date).datePickerStyle(.graphical).labelsHidden()
                 }
+            }
+            .environment(\.timeZone, .gmt)
+            .navigationTitle("Choose dates").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { choose(isRange ? Day(min(from, to), in: .gmt) : nil, Day(isRange ? max(from, to) : to, in: .gmt)); dismiss() } }
+            }
         }
         .presentationDetents([.medium, .large])
     }

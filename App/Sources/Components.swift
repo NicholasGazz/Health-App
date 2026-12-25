@@ -150,15 +150,19 @@ struct Segments<Value: Hashable>: View {
     let options: [(value: Value, name: String, spoken: String)]
     @Binding var selection: Value
     let label: String
+    /// Nothing is marked as chosen, because something else decides.
+    var isOff = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        if typeSize.isAccessibilitySize {
+        if typeSize.isAccessibilitySize, isOff {
+            Menu { ForEach(options, id: \.value) { option in Button(option.spoken) { selection = option.value } } } label: { Text(label) }.frame(minHeight: 44)
+        } else if typeSize.isAccessibilitySize {
             Picker(label, selection: $selection) { ForEach(options, id: \.value) { Text($0.spoken).tag($0.value) } }.pickerStyle(.menu)
         } else {
             HStack(spacing: 2) {
                 ForEach(options, id: \.value) { option in
-                    let isOn = option.value == selection
+                    let isOn = option.value == selection && !isOff
                     Button { selection = option.value } label: {
                         Text(option.name).type(14, .semibold, isOn ? Theme.text : Theme.sub).lineLimit(1).minimumScaleFactor(0.7)
                             .frame(maxWidth: .infinity, minHeight: 36).background(isOn ? Theme.selected : .clear, in: .capsule).contentShape(.rect)
@@ -172,8 +176,8 @@ struct Segments<Value: Hashable>: View {
 }
 
 extension Segments where Value: RawRepresentable, Value.RawValue == String {
-    init(_ label: String, _ values: [Value], selection: Binding<Value>, spoken: @escaping (Value) -> String = { $0.rawValue }) {
-        self.init(options: values.map { ($0, $0.rawValue, spoken($0)) }, selection: selection, label: label)
+    init(_ label: String, _ values: [Value], selection: Binding<Value>, spoken: @escaping (Value) -> String = { $0.rawValue }, isOff: Bool = false) {
+        self.init(options: values.map { ($0, $0.rawValue, spoken($0)) }, selection: selection, label: label, isOff: isOff)
     }
 }
 

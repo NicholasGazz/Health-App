@@ -79,9 +79,11 @@ public struct CustomMetric: Hashable, Codable, Sendable, Identifiable {
     public var unit: String
     public var decimals: Int
     public var kind: Kind
-    public init(id: MetricID? = nil, name: String, unit: String, decimals: Int = 1, kind: Kind) {
+    /// Copied from a lab report. Shown beside the value, never used to judge it.
+    public var printedRange: String?
+    public init(id: MetricID? = nil, name: String, unit: String, decimals: Int = 1, kind: Kind, printedRange: String? = nil) {
         self.id = id ?? MetricID(rawValue: "custom.\(UInt64.random(in: .min ... .max))")
-        self.name = name; self.unit = unit; self.decimals = decimals; self.kind = kind
+        self.name = name; self.unit = unit; self.decimals = decimals; self.kind = kind; self.printedRange = printedRange
     }
 
     /// No measurement error is known for it, so the smallest change is 5% of its level.

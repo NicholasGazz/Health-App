@@ -142,7 +142,8 @@ public struct FindingText: Hashable, Sendable {
     public var sentence: String
     public var detail: String
 
-    public init(_ finding: Finding, name: String, format: ValueFormat) {
+    /// `isPast` is for a period that ended before today, which is then named by its dates.
+    public init(_ finding: Finding, name: String, format: ValueFormat, isPast: Bool = false) {
         let metric = format.metric, up = finding.change > 0, size = format.amount(finding.change)
         let count = finding.days.upperBound.ordinal - finding.days.lowerBound.ordinal + 1
         let night = metric.isNightly, isSleep = metric.id == Metric.sleep.id, sentenceName = Metric.inSentence(name)
@@ -155,6 +156,8 @@ public struct FindingText: Hashable, Sendable {
             sentence = isSleep ? "You slept \(size) \(up ? "more" : "less") a night than in \(before)."
                 : metric.isClockTime ? "\(name) has been about \(size) \(up ? "later" : "earlier") than in \(before)."
                 : "\(name) \(isAre) \(up ? "up" : "down") \(size) on \(before)."
+        case .jump where isPast:
+            sentence = "\(name) on \(finding.days.upperBound.short) \(plural ? "were" : "was") \(size) \(isSleep ? (up ? "longer" : "shorter") : metric.isClockTime ? (up ? "later" : "earlier") : (up ? "higher" : "lower")) than usual at the time."
         case .jump:
             sentence = isSleep ? "Last night’s sleep was \(size) \(up ? "longer" : "shorter") than your usual."
                 : metric.isClockTime ? "\(metric.id == Metric.bedtime.id ? "Last night’s bedtime" : "Today’s wake time") was \(size) \(up ? "later" : "earlier") than your usual."
@@ -168,7 +171,7 @@ public struct FindingText: Hashable, Sendable {
             let over = count == 365 ? "the year" : count == 180 ? "the 6 months" : "\(count) days"
             sentence = "\(name) \(has) drifted \(metric.isClockTime ? (up ? "later" : "earlier") : (up ? "up" : "down")) by about \(size) over \(over)."
         case .sameTimeLastYear:
-            sentence = "\(name) \(isAre) \(size) \(metric.isClockTime ? (up ? "later" : "earlier") : (up ? "higher" : "lower")) than this time last year."
+            sentence = "\(name) \(isPast ? (plural ? "were" : "was") : isAre) \(size) \(metric.isClockTime ? (up ? "later" : "earlier") : (up ? "higher" : "lower")) than \(isPast ? "a year earlier" : "this time last year")."
         case .season(let month):
             sentence = "\(name) \(plural ? "tend" : "tends") to \(metric.isClockTime ? "be latest" : "peak") around \(Day.months[month - 1]) each year."
         case .lowestWeek, .highestWeek:
@@ -178,7 +181,8 @@ public struct FindingText: Hashable, Sendable {
             sentence = "Your \(kind) week for \(sentenceName) was \(dates)."
         }
 
-        let span = count == 1 ? (night ? "One night" : "One day") : count == 365 ? "Last 12 months" : count == 180 ? "Last 6 months"
+        let span = isPast ? (count == 1 ? finding.days.upperBound.short : count > 200 ? "\(finding.days.lowerBound.long) to \(finding.days.upperBound.long)" : "\(finding.days.lowerBound.short) to \(finding.days.upperBound.short)")
+            : count == 1 ? (night ? "One night" : "One day") : count == 365 ? "Last 12 months" : count == 180 ? "Last 6 months"
             : count == 90 ? "Last 3 months" : count == 730 ? "Last 2 years" : "Last \(count) days"
         detail = switch (finding.kind, finding.label) {
         case (_, nil): "A record, not a trend"

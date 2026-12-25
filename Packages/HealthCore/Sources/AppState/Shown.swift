@@ -77,6 +77,14 @@ extension AppModel {
         }
     }
 
+    /// Nil without a date of birth, or when no heart rate was recorded during it.
+    public func effort(in workout: HealthRecord) async -> WorkoutEffort? {
+        let zones = device.zones, day = Day(workout.start, in: zones.zone(at: workout.start))
+        let recorded = (try? await readings(Metric.heartRate.id, days: day...Day(workout.end, in: zones.zone(at: workout.end)))) ?? []
+        return WorkoutEffort(recorded.map(\.reading), from: workout.start, to: workout.end, age: profile.person(on: day).age)
+    }
+    public var cycleEstimate: CycleEstimate { CycleEstimate.from(summaries(Metric.menstrualFlow.id).map(\.day), today: today) }
+
     /// Up to today, or up to the last finished day for finding trends. Nil when nothing is recorded.
     public func series(_ id: MetricID, forTrends: Bool = false) -> DailySeries? {
         remembered("series \(id.rawValue) \(forTrends)") { () -> DailySeries? in
@@ -114,12 +122,12 @@ extension AppModel {
         return recorded.count >= min(7, days) ? typical(recorded) : nil
     }
 
-    public func plot(_ id: MetricID, _ timeframe: Timeframe, end: Day) -> Plot? {
+    public func plot(_ id: MetricID, _ timeframe: Timeframe, end: Day, from: Day? = nil) -> Plot? {
         guard let metric = metric(id), let series = series(id) else { return nil }
-        return remembered("plot \(id.rawValue) \(timeframe.rawValue) \(end.ordinal)") {
+        return remembered("plot \(id.rawValue) \(timeframe.rawValue) \(end.ordinal) \(from?.ordinal ?? 0)") {
             let guide = self.guideline(id)
             let band = guide?.band ?? guide?.typical.map { GuidelineBand(low: $0.lowerBound, high: $0.upperBound) }
-            return Plot(series, metric: metric, timeframe: timeframe, end: end, band: band, format: self.format(metric))
+            return Plot(series, metric: metric, timeframe: timeframe, end: end, from: from, band: band, format: self.format(metric))
         }
     }
 
@@ -195,17 +203,19 @@ extension AppModel {
     }
 
     /// Ranked across all of these metrics. Worked out away from the screen, because it reads years of history.
-    public func findings(_ ids: [MetricID], view: Int) async -> [ShownFinding] {
-        let key = "findings \(ids.map(\.rawValue).joined(separator: ",")) \(view)"
+    /// `through` is the last day of an earlier period, using only what was known by then.
+    public func findings(_ ids: [MetricID], view: Int, through end: Day? = nil) async -> [ShownFinding] {
+        let past = end.flatMap { $0 < today ? $0 : nil }
+        let key = "findings \(ids.map(\.rawValue).joined(separator: ",")) \(view) \(past?.ordinal ?? 0)"
         if let found = cache[key] as? [ShownFinding] { return found }
         let work = ids.compactMap { id -> (Metric, DailySeries, Sensitivity, String, ValueFormat)? in
-            guard let metric = metric(id), let series = series(id, forTrends: true) else { return nil }
+            guard let metric = metric(id), let all = series(id, forTrends: true), let series = past.map({ all.through($0) }) ?? all else { return nil }
             return (metric, series, document.sensitivity(id), document.name(metric), format(metric))
         }
         let found = await Task.detached(priority: .userInitiated) {
             let info = Dictionary(work.map { ($0.0.id, $0) }, uniquingKeysWith: { a, _ in a })
             let all = work.flatMap { TrendEngine(metric: $0.0, sensitivity: $0.2).findings($0.1, view: view) }
-            return Finding.ranked(all).map { ShownFinding(metric: info[$0.metric]!.0, finding: $0, text: FindingText($0, name: info[$0.metric]!.3, format: info[$0.metric]!.4)) }
+            return Finding.ranked(all).map { ShownFinding(metric: info[$0.metric]!.0, finding: $0, text: FindingText($0, name: info[$0.metric]!.3, format: info[$0.metric]!.4, isPast: past != nil)) }
         }.value
         cache[key] = found
         return found

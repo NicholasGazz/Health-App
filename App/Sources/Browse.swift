@@ -132,6 +132,7 @@ struct RecordsScreen: View {
         Screen {
             SampleLabel()
             if let caution = kind.caution { Label { Paragraph(caution, 15) } icon: { Image(systemName: "info.circle").foregroundStyle(Theme.caution) }.card() }
+            if kind == .cycle { CycleCard() }
             if isTooNew {
                 Paragraph("Needs iOS \(Int(kind.needsOS ?? 0)) or later.", 16, Theme.sub).card()
             } else if problem {
@@ -147,6 +148,7 @@ struct RecordsScreen: View {
                                     ForEach(record.facts + [HealthRecord.Fact("Recorded by", record.source)], id: \.self) { fact in
                                         HStack(alignment: .firstTextBaseline) { Text(fact.name).type(15, .regular, Theme.sub); Spacer(); Text(fact.value).type(15, .medium).multilineTextAlignment(.trailing) }.accessibilityElement(children: .combine)
                                     }
+                                    if kind == .workouts { EffortRows(workout: record) }
                                 }
                                 .padding(.bottom, 12)
                             } label: { RecordRow(record: record) }.tint(Theme.faint)
@@ -158,6 +160,49 @@ struct RecordsScreen: View {
         }
         .navigationTitle(kind.rawValue).navigationBarTitleDisplayMode(.inline)
         .task { if !isTooNew { do { found = try await model.records(kind) } catch { problem = true } } }
+    }
+}
+
+/// Read only when a workout is opened, because one can hold hundreds of readings.
+struct EffortRows: View {
+    let workout: HealthRecord
+    @Environment(AppModel.self) private var model
+    @State private var effort: WorkoutEffort?
+    @State private var isDone = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let effort {
+                Text("Heart rate effort").type(15, .semibold).padding(.top, 8).accessibilityAddTraits(.isHeader)
+                ForEach(WorkoutEffort.Band.allCases, id: \.self) { band in
+                    HStack { Text(band.rawValue).type(15, .regular, Theme.sub); Spacer(); Text(ValueFormat.duration(effort.minutes[band] ?? 0).text).type(15, .medium) }.accessibilityElement(children: .combine)
+                }
+                Paragraph("Moderate is \(Int(effort.moderate.lowerBound)) to \(Int(effort.moderate.upperBound)) bpm for you: 50 to 70% of an estimated maximum of \(Int(effort.maximum)), which is 220 minus your age. It is a rough guide. \(WorkoutEffort.source).", 13, Theme.sub)
+            } else if isDone {
+                Paragraph("Effort needs heart rate readings during the workout, and your date of birth in Apple Health.", 13, Theme.sub)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .task { effort = await model.effort(in: workout); isDone = true }
+    }
+}
+
+struct CycleCard: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Next period, estimated").type(15, .semibold, Theme.sub).accessibilityAddTraits(.isHeader)
+            switch model.cycleEstimate {
+            case .next(let days, let typical, let cycles):
+                Text("\(days.lowerBound.short) to \(days.upperBound.short)").type(24, .bold)
+                Paragraph("Your last \(cycles) cycles were usually \(typical) days. This only repeats that pattern.", 15, Theme.sub)
+            case .needs(let more):
+                Paragraph("Needs \(more) more complete \(more == 1 ? "cycle" : "cycles") in your log.", 16)
+            case .tooVaried:
+                Paragraph("Your logged cycles vary too much for a useful guess. If they are often shorter than 21 days, longer than 35, or have changed, talk to a doctor.", 16)
+            }
+            Paragraph("Do not use this to avoid or plan a pregnancy. Fertile days are left out on purpose. \(CycleEstimate.source).", 13, Theme.sub)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).card()
     }
 }
 

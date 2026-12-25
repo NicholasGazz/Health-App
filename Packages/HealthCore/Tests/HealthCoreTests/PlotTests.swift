@@ -13,6 +13,12 @@ import Testing
         #expect(p.points.count == 30 && p.days == (end - 29)...end && p.points.last?.value == 399)
     }
 
+    @Test func chosenDatesReplaceTheTimeframe() {
+        let p = Plot(series(400) { Double($0) }, metric: .restingHeartRate, timeframe: .year, end: end, from: end - 44, band: nil)
+        #expect(p.days == (end - 44)...end && p.points.count == 45 && p.before.isEmpty)
+        #expect(p.labels.count == 4)
+    }
+
     @Test func aYearHasOnePointAWeekAndTheYearBefore() {
         let p = Plot(series(800) { _ in 60 }, metric: .restingHeartRate, timeframe: .year, end: end, band: nil)
         #expect(p.points.count == 53 && p.points.last!.days.upperBound == end)

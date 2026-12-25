@@ -443,7 +443,7 @@ struct ChangedCard: View {
 }
 
 /// Changes whenever findings should be worked out again.
-struct FindingKey: Hashable { var ids: [MetricID]; var view: Int; var newest: [Double?]; var sensitivity: Sensitivity? }
+struct FindingKey: Hashable { var ids: [MetricID]; var view: Int; var newest: [Double?]; var sensitivity: Sensitivity?; var end: Day? }
 
 struct FindingList: View {
     /// Nil while they are being worked out.

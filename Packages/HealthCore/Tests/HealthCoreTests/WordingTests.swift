@@ -42,6 +42,18 @@ import Testing
 
 @Suite struct FindingTextTests {
     private let last = Day(2026, 12, 25)
+
+    @Test func anEarlierPeriodIsNamedByItsDates() {
+        func past(_ metric: Metric, _ kind: Finding.Kind, _ change: Double, days: Int) -> FindingText {
+            FindingText(Finding(metric: metric.id, kind: kind, label: .early, change: change, size: 1, days: (last - (days - 1))...last, comparedWith: nil),
+                        name: metric.name, format: ValueFormat(metric), isPast: true)
+        }
+        #expect(past(.sleep, .jump, -90, days: 1).sentence == "Sleep on 25 Dec was 1 h 30 min shorter than usual at the time.")
+        #expect(past(.bedtime, .jump, 60, days: 1).sentence == "Bedtime on 25 Dec was 1 h 0 min later than usual at the time.")
+        #expect(past(.sleep, .change(shifted: nil), 30, days: 7).detail == "19 Dec to 25 Dec, may be noise")
+        #expect(past(.weight, .sameTimeLastYear, 2, days: 30).sentence == "Weight was 2.0 kg higher than a year earlier.")
+    }
+
     private func text(_ metric: Metric, _ kind: Finding.Kind, _ label: Finding.Label?, _ change: Double, days: Int, before: Int? = nil) -> FindingText {
         FindingText(Finding(metric: metric.id, kind: kind, label: label, change: change, size: 1, days: (last - (days - 1))...last,
                             comparedWith: before.map { (last - days - ($0 - 1))...(last - days) }), name: metric.name, format: ValueFormat(metric))

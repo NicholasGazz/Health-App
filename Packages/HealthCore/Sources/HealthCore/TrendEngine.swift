@@ -82,6 +82,8 @@ public struct TrendEngine: Sendable {
     public init(metric: Metric, sensitivity: Sensitivity) { self.init(metric: metric, strictness: sensitivity.strictness) }
 
     public static let periods = [3, 7, 14, 30, 90, 180, 365]
+    /// The longest of these that fits in so many days.
+    public static func view(fitting days: Int) -> Int { periods.last { $0 <= days } ?? periods[0] }
 
     /// Recorded days needed in each of the two periods.
     static let cover = [3: 3, 7: 5, 14: 9, 30: 18, 90: 54, 180: 108, 365: 219]

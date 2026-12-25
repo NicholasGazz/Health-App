@@ -1,6 +1,6 @@
 name: Phase 0 Health access test
 
-# macOS minutes are billed on private repositories, so nothing runs until this one is
+# macOS minutes are billed on private repositories, so this runs only while this one is
 # public. A skipped job uses no minutes.
 on:
   push:

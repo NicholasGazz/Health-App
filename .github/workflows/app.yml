@@ -1,6 +1,6 @@
 name: App
 
-# Nothing runs while the repository is private, because macOS minutes are then billed.
+# Runs only while the repository is public. macOS minutes are billed on a private one.
 # A skipped job uses no minutes.
 on:
   push:

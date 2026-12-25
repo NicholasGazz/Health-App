@@ -25,10 +25,15 @@ public protocol HealthSource: Sendable {
     func sleep(in span: DateInterval) async throws -> [SleepSegment]
     /// Daily totals the source works out itself, or nil if it cannot. Apple's own totals match the Health app.
     func totals(of metric: Metric, days: ClosedRange<Day>, zones: TimeZoneHistory) async throws -> [DailySummary]?
+    /// Newest first.
+    func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord]
+    func profile() async throws -> Profile
 }
 
 extension HealthSource {
     public func totals(of metric: Metric, days: ClosedRange<Day>, zones: TimeZoneHistory) async throws -> [DailySummary]? { nil }
+    public func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord] { [] }
+    public func profile() async throws -> Profile { Profile() }
 }
 
 /// Where daily summaries, corrections and progress are kept.

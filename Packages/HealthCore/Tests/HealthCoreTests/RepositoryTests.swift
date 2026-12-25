@@ -124,9 +124,9 @@ actor TestSource: HealthSource {
         let repository = repository
         try await repository.refresh(.weight, today: today)
         let day = (today - 2)...(today - 2)
-        try await repository.correct(all[2], to: .replace(70), reason: "Typing mistake", now: .now)
+        try await repository.correct(all[2], of: .weight, to: .replace(70), reason: "Typing mistake", now: .now)
         #expect(try await store.summaries(of: Metric.weight.id, in: day).map(\.value) == [70])
-        try await repository.undoCorrection(of: all[2])
+        try await repository.undoCorrection(of: all[2], of: .weight)
         #expect(try await store.summaries(of: Metric.weight.id, in: day).map(\.value) == [82])
     }
 
@@ -137,7 +137,7 @@ actor TestSource: HealthSource {
         let repository = repository
         try await repository.refresh(.steps, today: today)
         #expect(try await store.summaries(of: Metric.steps.id, in: (today - 1)...today).map(\.value) == [1234, 1234])
-        try await repository.correct(walk, to: .replace(500), reason: "", now: .now)
+        try await repository.correct(walk, of: .steps, to: .replace(500), reason: "", now: .now)
         await source.next(Changes(scope: .days([today - 1, today]), anchor: Data([3])))
         try await repository.refresh(.steps, today: today)
         #expect(try await store.summaries(of: Metric.steps.id, in: (today - 1)...today).map(\.value) == [500, 1234])

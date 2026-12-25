@@ -35,7 +35,36 @@ public struct SampleSource: HealthSource {
         days(touching: span).flatMap(night).filter { $0.end > span.start && $0.start < span.end }
     }
 
+    /// An invented birthday that keeps the invented person at 42.
+    public func profile() async throws -> Profile { Profile(born: Day(today.parts.year - 42, 1, 1), sex: .male) }
+
+    public func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord] {
+        guard kind == .workouts else { return [] }
+        return days(touching: span).reversed().compactMap { day in
+            var r = random("workout", day)
+            let choice: (title: String, minutes: Double, burn: Double, strength: Bool)? = switch day.weekday {
+            case 2: ("Lower body strength", 47, 6.2, true)
+            case 4: ("Outdoor walk", 38, 4.8, false)
+            case 5: ("Upper body strength", 52, 6.1, true)
+            case 7: r.fraction() < 0.5 ? ("Outdoor walk", 55, 4.7, false) : nil
+            default: nil
+            }
+            guard let choice, r.fraction() > 0.12 else { return nil }
+            let minutes = max(15, r.normal(choice.minutes, 6)).rounded(), start = day.start(in: zone).addingTimeInterval(17.2 * 3600)
+            var facts = [HealthRecord.Fact("Duration", "\(Int(minutes)) min"), .init("Active energy", "\(Int(minutes * choice.burn)) kcal"),
+                         .init("Average heart rate", "\(Int(r.normal(choice.strength ? 112 : 104, 5))) bpm")]
+            if !choice.strength { facts.append(.init("Distance", String(format: "%.1f km", minutes * 0.083))) }
+            return HealthRecord(id: UUID(uuid: identity(&r)), kind: .workouts, title: choice.title, start: start, end: start.addingTimeInterval(minutes * 60),
+                                facts: facts, source: "Sample watch", isStrength: choice.strength)
+        }
+    }
+
     // MARK: Making it up
+
+    private func identity(_ r: inout SeededRandom) -> uuid_t {
+        let bytes = (r.next(), r.next())
+        return withUnsafeBytes(of: bytes) { $0.load(as: uuid_t.self) }
+    }
 
     private func days(touching span: DateInterval) -> [Day] {
         let from = max(first, Day(span.start, in: zone).previous), to = min(today, Day(span.end, in: zone).next)
@@ -77,8 +106,7 @@ public struct SampleSource: HealthSource {
         var r = random(metric.id.rawValue, day)
         let midnight = day.start(in: zone), age = Double(today.ordinal - day.ordinal)
         func make(_ value: Double, _ hour: Double, _ length: Double = 0, _ source: Source = Self.watch, _ r: inout SeededRandom) -> Reading {
-            let bytes = (r.next(), r.next())
-            let id = withUnsafeBytes(of: bytes) { UUID(uuid: $0.load(as: uuid_t.self)) }
+            let id = UUID(uuid: identity(&r))
             let start = midnight.addingTimeInterval(hour * 3600)
             return Reading(id: id, metric: metric.id, value: value, start: start, end: start.addingTimeInterval(length * 3600), source: source)
         }
@@ -115,6 +143,36 @@ public struct SampleSource: HealthSource {
         case Metric.weight.id: return r.fraction() < 0.75 ? one(r.normal(78 + 0.7 * sin(age / 140), 0.35), 7, Self.scale) : []
         case Metric.bodyFat.id: return r.fraction() < 0.75 ? one(r.normal(19.8, 0.6), 7, Self.scale) : []
         case Metric.waist.id: return day.ordinal % 14 == 0 ? one(r.normal(86, 0.7), 7.2, Self.tape) : []
+        case Metric.height.id: return day == first ? one(178, 9, Self.tape) : []
+        case Metric.leanMass.id: return r.fraction() < 0.75 ? one(r.normal(62.4, 0.4), 7, Self.scale) : []
+        case Metric.allDayHRV.id:
+            let level = r.normal(42, 4)
+            return worn ? [2, 8, 13, 20].map { make(max(18, r.normal(level, 6)), $0, 0, Self.watch, &r) } : []
+        case Metric.heartRate.id:
+            return worn ? (0..<24).map { h in make(r.normal(h < 6 ? 58 : h == 17 ? 104 : 74, 6).rounded(), Double(h), 0, Self.watch, &r) } : []
+        case Metric.heartRateRecovery.id: return [2, 5].contains(day.weekday) ? one(r.normal(24, 3).rounded(), 18.5) : []
+        case Metric.systolic.id, Metric.diastolic.id:
+            // The same mornings for both numbers.
+            guard day.ordinal % 5 == 0 else { return [] }
+            return one((metric.id == Metric.systolic.id ? r.normal(124, 5) : r.normal(79, 3)).rounded(), 7.5, Self.tape)
+        case Metric.wristTemperature.id: return worn ? [make(r.normal(35.6, 0.15), 0.5, 5, Self.watch, &r)] : []
+        case Metric.bloodOxygen.id: return worn ? [2, 4, 14].map { make(min(100, r.normal(97, 0.8)).rounded(), $0, 0, Self.watch, &r) } : []
+        case Metric.breathingDisturbances.id: return worn ? [make(max(0, r.normal(3, 1)), 0.5, 5, Self.watch, &r)] : []
+        case Metric.restingEnergy.id: return worn ? spread(over: 0...23, total: r.normal(1720, 25)) : []
+        case Metric.flights.id: return worn ? spread(over: 7...21, total: 7 * active).map { var f = $0; f.value = f.value.rounded(); return f } : []
+        case Metric.standHours.id: return worn ? (7...21).filter { $0 < 14 || day < today }.filter { _ in r.fraction() < 0.75 }.map { make(1, Double($0), 1, Self.watch, &r) } : []
+        case Metric.daylight.id: return worn ? spread(over: 8...17, total: max(5, r.normal(62 + 20 * season(day), 25))) : []
+        case Metric.walkingSpeed.id: return worn ? one(r.normal(4.8, 0.2), 12, Self.phone) : []
+        case Metric.stepLength.id: return worn ? one(r.normal(73, 1.5), 12, Self.phone) : []
+        case Metric.walkingSteadiness.id: return day.weekday == 7 ? one(r.normal(88, 2), 12, Self.phone) : []
+        case Metric.headphoneSound.id: return r.fraction() < 0.7 ? one(r.normal(71, 5), 8.5, Self.phone) : []
+        case Metric.environmentSound.id: return worn ? one(r.normal(64, 5), 13) : []
+        case Metric.water.id: return r.fraction() < 0.8 ? spread(over: 7...20, total: max(400, r.normal(1800, 350))) : []
+        case Metric.caffeine.id: return r.fraction() < 0.9 ? [make((95 * (r.fraction() * 2 + 0.5)).rounded(), 7.7, 0, Self.tape, &r)] : []
+        case Metric.fibre.id: return r.fraction() < 0.7 ? one(max(8, r.normal(26, 6)).rounded(), 19, Self.tape) : []
+        case Metric.protein.id: return r.fraction() < 0.7 ? one(max(40, r.normal(112, 18)).rounded(), 19, Self.tape) : []
+        case Metric.mindfulMinutes.id: return r.fraction() < 0.3 ? one(10, 21, Self.phone) : []
+        case Metric.headache.id: return r.fraction() < 0.04 ? one(1, 15, Self.tape) : []
         default: return []
         }
     }

@@ -41,18 +41,18 @@ public actor HealthRepository {
     }
 
     /// Changes a reading inside this app only.
-    public func correct(_ reading: Reading, to change: Correction.Change, reason: String, now: Date) async throws {
+    public func correct(_ reading: Reading, of metric: Metric, to change: Correction.Change, reason: String, now: Date) async throws {
         try await store.save(Correction(reading: reading.id, metric: reading.metric, change: change, reason: reason, madeOn: now))
-        try await updateDays(of: reading)
+        try await update(metric, touchedBy: reading)
     }
 
-    public func undoCorrection(of reading: Reading) async throws {
+    public func undoCorrection(of reading: Reading, of metric: Metric) async throws {
         try await store.removeCorrection(of: reading.id)
-        try await updateDays(of: reading)
+        try await update(metric, touchedBy: reading)
     }
 
-    private func updateDays(of reading: Reading) async throws {
-        guard let metric = Metric.byID[reading.metric] else { return }
+    /// Works out again the days that one reading falls on.
+    public func update(_ metric: Metric, touchedBy reading: Reading) async throws {
         for range in Self.ranges(widened(days(of: reading), metric)) { try await update(metric, range) }
     }
 
@@ -74,7 +74,7 @@ public actor HealthRepository {
                                          corrections: try await store.corrections(for: metric.id), zones: zones)
         case .average, .total:
             let corrections = try await store.corrections(for: metric.id)
-            let own = metric.rule == .total ? try await source.totals(of: metric, days: days, zones: zones) : nil
+            let own = try await source.totals(of: metric, days: days, zones: zones)
             if let own, corrections.isEmpty {
                 found = own
             } else {

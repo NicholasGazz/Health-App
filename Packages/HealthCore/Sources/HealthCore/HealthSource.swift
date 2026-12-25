@@ -25,15 +25,28 @@ public protocol HealthSource: Sendable {
     func sleep(in span: DateInterval) async throws -> [SleepSegment]
     /// Daily totals the source works out itself, or nil if it cannot. Apple's own totals match the Health app.
     func totals(of metric: Metric, days: ClosedRange<Day>, zones: TimeZoneHistory) async throws -> [DailySummary]?
+    /// Asks for access to records of this kind, the first time they are opened.
+    func requestRecords(_ kind: RecordKind) async throws
     /// Newest first.
     func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord]
     func profile() async throws -> Profile
+    func canSave(_ metric: Metric) -> Bool
+    /// Readings given together belong together, such as both numbers of a blood pressure.
+    func save(_ readings: [Reading]) async throws
+    /// Only for readings this app added.
+    func delete(_ reading: Reading) async throws
 }
+
+public enum SourceProblem: Error, Equatable { case readOnly }
 
 extension HealthSource {
     public func totals(of metric: Metric, days: ClosedRange<Day>, zones: TimeZoneHistory) async throws -> [DailySummary]? { nil }
+    public func requestRecords(_ kind: RecordKind) async throws {}
     public func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord] { [] }
     public func profile() async throws -> Profile { Profile() }
+    public func canSave(_ metric: Metric) -> Bool { false }
+    public func save(_ readings: [Reading]) async throws { throw SourceProblem.readOnly }
+    public func delete(_ reading: Reading) async throws { throw SourceProblem.readOnly }
 }
 
 /// Where daily summaries, corrections and progress are kept.

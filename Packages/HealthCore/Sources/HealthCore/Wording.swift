@@ -90,7 +90,7 @@ public struct ValueFormat: Hashable, Sendable {
         }
     }
 
-    static func duration(_ minutes: Double) -> Parts {
+    public static func duration(_ minutes: Double) -> Parts {
         let total = Int(minutes.rounded())
         return total < 60 ? Parts(number: "\(total)", unit: "min") : Parts(number: "\(total / 60) h \(total % 60)", unit: "min")
     }

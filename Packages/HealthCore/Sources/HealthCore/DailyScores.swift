@@ -90,3 +90,54 @@ public struct Readiness: Hashable, Sendable {
         return (today, usual, (badWhenHigh ? today - usual : usual - today) / scatter)
     }
 }
+
+// MARK: Plain sentences
+
+extension SleepScore {
+    public var line: String {
+        let start = total >= 85 ? "A strong night." : total >= 70 ? "A solid night." : total >= 50 ? "A mixed night." : "A rough night."
+        guard let worst = parts.max(by: { $0.lost < $1.lost }), worst.lost >= 3 else { return start }
+        return "\(start) \(worst.name.rawValue) took the most off."
+    }
+    /// For a small card, such as "Late bedtime cost 6".
+    public var shortLine: String {
+        guard let worst = parts.max(by: { $0.lost < $1.lost }), worst.lost >= 1 else { return "Full points" }
+        let name = switch worst.name {
+        case .duration: asleep < 420 ? "Short sleep" : "Long sleep"
+        case .regularity: abs(bedtimeShift) >= abs(wakeShift) ? (bedtimeShift > 0 ? "Late bedtime" : "Early bedtime") : (wakeShift > 0 ? "Late wake time" : "Early wake time")
+        case .continuity: "Time awake"
+        }
+        return "\(name) cost \(Int(worst.lost.rounded()))"
+    }
+    public func detail(_ part: Part) -> String {
+        switch part.name {
+        case .duration: "\(ValueFormat.duration(asleep).text), full points from 7 h"
+        case .regularity:
+            abs(bedtimeShift) < 1 ? "Bedtime at your two-week usual" : "Bedtime \(ValueFormat.duration(abs(bedtimeShift)).text) \(bedtimeShift > 0 ? "past" : "before") your two-week usual"
+        case .continuity: "\(ValueFormat.duration(awake).text) awake, full points up to 20 min"
+        }
+    }
+}
+
+extension Readiness {
+    public var worst: Part? { parts.max { $0.lost < $1.lost }.flatMap { $0.lost >= 2 ? $0 : nil } }
+    public var line: String {
+        let start = total >= 85 ? "Well placed for a hard day." : total >= 65 ? "Fine for a normal day." : total >= 45 ? "Take it a little easier today." : "A good day to go gently."
+        guard let worst else { return start }
+        let name = switch worst.name { case .sleep: "Sleep"; case .pulse: "A higher resting heart rate"; case .variability: "Lower overnight HRV"; case .load: "Recent activity" }
+        return "\(start) \(name) took the most off."
+    }
+    public var shortLine: String {
+        switch worst?.name { case .sleep: "Sleep pulled it down"; case .pulse: "Resting HR pulled it down"; case .variability: "HRV pulled it down"; case .load: "Recent activity pulled it down"; case nil: "Close to your usual" }
+    }
+    public func detail(_ part: Part) -> String {
+        switch part.name {
+        case .sleep: return "Sleep score \(Int(part.today.rounded()))"
+        case .pulse: return "\(ValueFormat(.restingHeartRate).text(part.today)), usually \(Int(part.usual.rounded()))"
+        case .variability: return "\(ValueFormat(.overnightHRV).text(part.today)), usually \(Int(part.usual.rounded()))"
+        case .load:
+            let ratio = part.today / part.usual
+            return ratio > 1.5 ? "Well above your last 4 weeks" : ratio > 1.1 ? "A little above your last 4 weeks" : ratio >= 0.9 ? "Close to your last 4 weeks" : "Below your last 4 weeks"
+        }
+    }
+}

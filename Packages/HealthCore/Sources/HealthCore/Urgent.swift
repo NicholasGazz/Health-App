@@ -9,6 +9,16 @@ public struct UrgentAdvice: Hashable, Sendable {
 
     static let worse = "Do not wait for a second reading if you have chest pain, trouble breathing, confusion or fainting. Call 000."
 
+    /// Which reading of the day to check. Watches often misread blood oxygen for a moment, so that uses the day's average.
+    /// Things measured by hand use the worst reading of the day.
+    public static func value(_ day: DailySummary) -> Double {
+        switch day.metric {
+        case Metric.systolic.id, Metric.diastolic.id: day.high
+        case Metric.bodyTemperature.id, Metric.bloodGlucose.id: day.low
+        default: day.value
+        }
+    }
+
     /// `recentDays` are the last recorded days, oldest first, ending with the latest.
     public static func check(_ metric: MetricID, latest: Double, recentDays: [Double]) -> UrgentAdvice? {
         switch metric {

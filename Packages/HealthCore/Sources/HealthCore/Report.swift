@@ -12,13 +12,13 @@ public struct HealthAlert: Hashable, Sendable, Identifiable {
 
     static let nightsOutside = 5
 
-    /// The series ends on today, or on yesterday for daily totals.
-    public static func check(_ series: DailySeries, metric: Metric, style: MetricStyle, person: Person, sensitivity: Sensitivity, today: Day,
+    /// The series ends on today, or on yesterday for daily totals. `latest` adds the range within the newest day.
+    public static func check(_ series: DailySeries, latest newest: DailySummary? = nil, metric: Metric, style: MetricStyle, person: Person, sensitivity: Sensitivity, today: Day,
                              name: String, format: ValueFormat, book: GuidelineBook = .standard) -> [HealthAlert] {
         var found: [HealthAlert] = []
         let recorded = series.values.enumerated().compactMap { i, v in v.map { (day: series.first + i, value: $0) } }
         guard let latest = recorded.last else { return [] }
-        if latest.day >= today - 1, let advice = UrgentAdvice.check(metric.id, latest: latest.value, recentDays: recorded.suffix(7).map(\.value)) {
+        if latest.day >= today - 1, let advice = UrgentAdvice.check(metric.id, latest: newest.map(UrgentAdvice.value) ?? latest.value, recentDays: recorded.suffix(7).map(\.value)) {
             found.append(HealthAlert(metric: metric.id, title: advice.title, body: advice.steps.joined(separator: " "), urgent: advice,
                                      key: "\(metric.id.rawValue).urgent.\(latest.day.ordinal)"))
         }

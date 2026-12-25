@@ -116,8 +116,14 @@ public struct CombinedSource: HealthSource {
         (isBuiltIn(metric) ? try await base.readings(of: metric, in: span) : []) + (await local.of(metric.id, in: span))
     }
     public func sleep(in span: DateInterval) async throws -> [SleepSegment] { try await base.sleep(in: span) }
+    public func requestRecords(_ kind: RecordKind) async throws { try await base.requestRecords(kind) }
     public func records(_ kind: RecordKind, in span: DateInterval) async throws -> [HealthRecord] { try await base.records(kind, in: span) }
     public func profile() async throws -> Profile { try await base.profile() }
+    public func canSave(_ metric: Metric) -> Bool { isBuiltIn(metric) && base.canSave(metric) }
+    public func save(_ readings: [Reading]) async throws { try await base.save(readings) }
+    public func delete(_ reading: Reading) async throws {
+        if reading.source == .typedHere { await local.remove(reading.id) } else { try await base.delete(reading) }
+    }
     /// Not used where there are typed readings, because the source's own totals would miss them.
     public func totals(of metric: Metric, days: ClosedRange<Day>, zones: TimeZoneHistory) async throws -> [DailySummary]? {
         guard isBuiltIn(metric), await local.of(metric.id, in: zones.interval(days)).isEmpty else { return nil }

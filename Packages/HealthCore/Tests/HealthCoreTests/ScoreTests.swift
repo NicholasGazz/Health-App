@@ -108,3 +108,24 @@ private func flat(_ value: Double, _ days: Int, then changes: [Double?] = []) ->
         #expect(Readiness.on(day, sleepScore: 90, pulse: flat(60, 14), variability: flat(45, 40), activeEnergy: flat(400, 40)) == nil)
     }
 }
+
+@Suite struct ScoreWordingTests {
+    private let day = Day(2026, 6, 30)
+    private func flat(_ value: Double, today: Double? = nil) -> DailySeries {
+        DailySeries(first: day - 39, values: Array(repeating: value, count: 39) + [today ?? value])
+    }
+    @Test func sleepScoreNamesWhatCostTheMost() throws {
+        let s = try #require(SleepScore.on(day, asleep: flat(450, today: 384), awake: flat(15), bedtime: flat(-60, today: -20), wakeTime: flat(400), age: 42))
+        #expect(s.line.hasSuffix("Duration took the most off.") && s.shortLine.hasPrefix("Short sleep cost"))
+        #expect(s.detail(s.parts[0]) == "6 h 24 min, full points from 7 h" && s.detail(s.parts[1]) == "Bedtime 40 min past your two-week usual")
+    }
+    @Test func readinessNamesWhatCostTheMost() throws {
+        let r = try #require(Readiness.on(day, sleepScore: 95, pulse: flat(60, today: 68), variability: flat(42), activeEnergy: flat(500)))
+        #expect(r.line.hasSuffix("A higher resting heart rate took the most off.") && r.shortLine == "Resting HR pulled it down")
+        #expect(r.detail(r.parts[1]) == "68 bpm, usually 60" && r.detail(r.parts[3]) == "Close to your last 4 weeks")
+    }
+    @Test func handMeasuredReadingsUseTheWorstOfTheDay() {
+        func d(_ m: Metric) -> DailySummary { DailySummary(metric: m.id, day: day, value: 5, low: 1, high: 9, count: 2) }
+        #expect(UrgentAdvice.value(d(.systolic)) == 9 && UrgentAdvice.value(d(.bloodGlucose)) == 1 && UrgentAdvice.value(d(.bloodOxygen)) == 5)
+    }
+}

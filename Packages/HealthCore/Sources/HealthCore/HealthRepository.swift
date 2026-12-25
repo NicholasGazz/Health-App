@@ -56,6 +56,31 @@ public actor HealthRepository {
         for range in Self.ranges(widened(days(of: reading), metric)) { try await update(metric, range) }
     }
 
+    public struct Recorded: Hashable, Sendable, Identifiable {
+        public var reading: Reading
+        public var correction: Correction?
+        public var id: UUID { reading.id }
+        /// What charts and scores use. Nil when left out.
+        public var counted: Double? {
+            switch correction?.change { case .leaveOut: nil; case .replace(let value): value; case nil: reading.value }
+        }
+    }
+
+    /// Single readings with any corrections beside them, newest first.
+    public func readings(of metric: Metric, in days: ClosedRange<Day>) async throws -> [Recorded] {
+        let corrections = Dictionary(try await store.corrections(for: metric.id).map { ($0.reading, $0) }, uniquingKeysWith: { $1 })
+        return try await source.readings(of: metric, in: zones.interval(days)).sorted { $0.start > $1.start }.map { Recorded(reading: $0, correction: corrections[$0.id]) }
+    }
+
+    /// Newest first.
+    public func nights(in days: ClosedRange<Day>) async throws -> [Night] {
+        try await nights(around: zones.interval(days)).filter { days.contains($0.day) }.sorted { $0.day > $1.day }
+    }
+    /// The pieces of one night, for its stage chart.
+    public func stages(of night: Night) async throws -> [SleepSegment] {
+        try await source.sleep(in: DateInterval(start: night.fellAsleep, end: night.wokeUp)).filter { $0.source == night.source && $0.stage != .inBed }.sorted { $0.start < $1.start }
+    }
+
     private func days(of reading: Reading) -> Set<Day> {
         let zone = zones.zone(at: reading.start)
         return Set(Day(reading.start, in: zone)...Day(reading.end, in: zone))
@@ -74,7 +99,8 @@ public actor HealthRepository {
                                          corrections: try await store.corrections(for: metric.id), zones: zones)
         case .average, .total:
             let corrections = try await store.corrections(for: metric.id)
-            let own = try await source.totals(of: metric, days: days, zones: zones)
+            // A source's own totals ignore the owner's choice of device.
+            let own = summariser.resolver.preferred.isEmpty ? try await source.totals(of: metric, days: days, zones: zones) : nil
             if let own, corrections.isEmpty {
                 found = own
             } else {

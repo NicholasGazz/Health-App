@@ -20,7 +20,7 @@ struct WelcomeFlow: View {
                 VStack(alignment: .leading, spacing: 22) {
                     ForEach(Self.points, id: \.1) { symbol, title, text in
                         HStack(alignment: .top, spacing: 16) {
-                            Image(systemName: symbol).type(25, .medium, Tint.teal.colour).frame(width: 34).accessibilityHidden(true)
+                            Image(systemName: symbol).type(25, .medium, Tint.teal.colour).fixedSize().frame(minWidth: 34).accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) { Text(title).type(17, .semibold); Text(text).type(15, .regular, Theme.sub) }
                         }
                         .accessibilityElement(children: .combine)

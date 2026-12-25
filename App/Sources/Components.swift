@@ -290,7 +290,7 @@ struct Row<Trailing: View>: View {
     }
     var body: some View {
         HStack(spacing: 12) {
-            if let symbol { Image(systemName: symbol).type(19, .medium, tint).frame(width: 26).accessibilityHidden(true) }
+            if let symbol { Image(systemName: symbol).type(19, .medium, tint).fixedSize().frame(minWidth: 26).accessibilityHidden(true) }
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).type(16, .medium, titleColour)
                 if let detail, !detail.isEmpty { Text(detail).type(13, .regular, Theme.sub) }

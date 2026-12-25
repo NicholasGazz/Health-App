@@ -25,6 +25,13 @@ public struct HealthAge: Hashable, Sendable {
     public var confidence: Confidence
     public var years: Double { parts.reduce(0) { $0 + $1.years } }
 
+    /// Use the same reference date and precision for both ages and the headline.
+    public var comparison: String {
+        let reference = (age * 10).rounded()
+        let difference = (years * 10).rounded()
+        return "Estimated age \(ValueFormat.number((reference + difference) / 10, 1)) · Actual age \(ValueFormat.number(reference / 10, 1))"
+    }
+
     // Published effects on the yearly risk of death.
     static let perYear = log(1.10), perMET = log(0.86), per10Beats = log(1.09), perHourShort = log(1.06)
     /// Lowest quarter against the rest carries 1.56 times the risk, and those groups sit 1.69 standard deviations apart.

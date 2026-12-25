@@ -35,7 +35,7 @@ struct HealthAgeScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(AgeText.headline(age)).type(34, .bold)
-                Text("About \(Int((age.age + age.years).rounded())), and your real age is \(model.person.age ?? Int(age.age))").type(16, .regular, Theme.sub)
+                Text(age.comparison).type(16, .regular, Theme.sub)
             }
             .accessibilityElement(children: .combine)
             AgeRange(age: age)

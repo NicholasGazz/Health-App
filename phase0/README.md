@@ -1,8 +1,8 @@
 # Phase 0: Health access test
 
-Question: can an app installed with SideStore and a free Apple ID read Apple Health?
+Question: can an app installed with your chosen signer and certificate read Apple Health?
 
-Status, 25 December 2026: **test app written, not yet built.** Builds run only while the repository is public. No device result yet.
+Status, 25 December 2026: **[test build succeeded](https://github.com/NicholasGazz/Health-App/actions/runs/51767522644).** Builds run only while the repository is public. No device result yet.
 
 ## What the research found
 
@@ -13,17 +13,17 @@ Status, 25 December 2026: **test app written, not yet built.** Builds run only w
 | SideStore then removes it from the signature | `CodeSignerAPI.swift` signs only with entitlements that are in Apple's profile. | High |
 | SideStore should keep HealthKit if the App ID already has it | It reuses an existing App ID and sends Apple only the capabilities it knows about. Another project reports this for the increased-memory capability. | Medium. Needs a device test. |
 
-No public report was found of HealthKit confirmed on a device with SideStore and a free Apple ID.
+No public report was found of HealthKit confirmed on a device with your chosen signer and certificate.
 
 ## Expected result
 
-The standard install will probably report the entitlement as missing. The test confirms that on the real phone before any workaround is considered.
+Standard SideStore may report the entitlement as missing. FlareStore depends on the selected profile and signing settings. The test confirms that on the real phone before any workaround is considered.
 
 ## Installing
 
 1. On the iPhone, open the latest **Phase 0 Health access test** run under the repository's Actions tab in Safari, signed in to GitHub.
 2. Under Artifacts, tap **HealthAccessTest.ipa** and download it to Files.
-3. In SideStore, open **My Apps**, tap **+** and choose the file. A free Apple ID allows three sideloaded apps at once, and SideStore is one of them.
+3. For FlareStore, follow the [signing instructions](../docs/INSTALL.md#signing-with-flarestore). In SideStore, open **My Apps**, tap **+** and choose the file. A free Apple ID allows three sideloaded apps at once, and SideStore is one of them.
 4. Open **Health Test**, tap **Request Health access** and allow Steps if the sheet appears.
 5. Tap **Copy report** and paste it into the chat. It leaves out the step count.
 

@@ -38,7 +38,7 @@ struct EditTabsScreen: View {
                         guard let start = from.first else { return }
                         model.change("Move a tab") { $0.movePinned(from: start, to: to > start ? to - 1 : to) }
                     }
-                HStack { Image(systemName: "square.grid.2x2").foregroundStyle(Theme.sub).frame(width: 26); Text("Browse"); Spacer(); Image(systemName: "lock").foregroundStyle(Theme.faint).accessibilityLabel("Always last") }.moveDisabled(true)
+                HStack { Image(systemName: "square.grid.2x2").foregroundStyle(Theme.sub).fixedSize().frame(minWidth: 26); Text("Browse"); Spacer(); Image(systemName: "lock").foregroundStyle(Theme.faint).accessibilityLabel("Always last") }.moveDisabled(true)
             } header: { Text("In the tab bar, \(document.pinned.count) of \(UserDocument.mostPinned)") } footer: {
                 Text(document.pinned.count == UserDocument.mostPinned ? "Drag to reorder. Unpin one to make room for another." : "Drag to reorder.")
             }
@@ -67,7 +67,7 @@ struct EditTabsScreen: View {
                 Image(systemName: isPinned ? "minus.circle.fill" : "plus.circle.fill").font(.title3).foregroundStyle(isPinned ? Theme.warning : Tint.teal.colour).frame(minWidth: 32, minHeight: 44)
             }
             .buttonStyle(.plain).disabled(!isPinned && model.document.pinned.count >= UserDocument.mostPinned).accessibilityLabel(isPinned ? "Unpin \(page.name)" : "Pin \(page.name)")
-            Image(systemName: page.symbol).foregroundStyle(page.colour.colour).frame(width: 26).accessibilityHidden(true)
+            Image(systemName: page.symbol).foregroundStyle(page.colour.colour).fixedSize().frame(minWidth: 26).accessibilityHidden(true)
             VStack(alignment: .leading) { Text(page.name); Text(cardCount(page)).font(.footnote).foregroundStyle(Theme.sub) }
         }
         .contextMenu {

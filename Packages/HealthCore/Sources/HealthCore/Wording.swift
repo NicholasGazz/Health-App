@@ -53,6 +53,17 @@ public struct ValueFormat: Hashable, Sendable {
     }
     public func text(_ stored: Double) -> String { parts(stored).text }
 
+    /// A nightly wrist reading can be just a few hundredths away from usual.
+    /// Convert the difference without the Fahrenheit offset. A rounded zero
+    /// is described in words so it cannot be mistaken for an absolute reading.
+    public func wristDeviation(_ reading: Double, from usual: Double) -> Parts {
+        let delta = unit.shownChange(reading - usual)
+        let precision = max(2, decimals)
+        let number = Self.number(delta, precision)
+        guard number != Self.number(0, precision) else { return Parts(number: "At usual", unit: "") }
+        return Parts(number: (delta > 0 ? "+" : "") + number, unit: unit.symbol)
+    }
+
     /// The size of a difference, without a sign. Shows one more decimal than a value would, so small changes are visible.
     public func amount(_ change: Double) -> String {
         switch style {

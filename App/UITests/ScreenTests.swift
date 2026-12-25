@@ -10,6 +10,7 @@ import XCTest
 
     func testWelcome() {
         app = XCUIApplication()
+        app.launchArguments = ["-testWelcome"]
         app.launch()
         XCTAssertTrue(app.staticTexts["Your health, made clear"].waitForExistence(timeout: 30))
         keep("Welcome")
@@ -66,7 +67,7 @@ import XCTest
     }
 
     private func walk(_ name: String) {
-        start(name)
+        start(name, name == "Dark" ? ["-testDark"] : [])
         firstTab()
         if openMetric() {
             keep("Detail")
@@ -86,13 +87,13 @@ import XCTest
         open("Backup and restore"); keep("Backup"); back()
     }
 
-    private func firstTab() { app.tabBars.buttons.firstMatch.tap(); keep("First tab"); app.swipeUp(); keep("First tab, lower"); app.swipeDown(); app.swipeDown() }
+    private func firstTab() { app.tabBars.buttons["Today"].tap(); keep("First tab"); app.swipeUp(); keep("First tab, lower"); app.swipeDown(); app.swipeDown() }
     private func openBrowse() { app.tabBars.buttons["Browse"].tap() }
     private func browse() { openBrowse(); keep("Browse") }
 
     private func openMetric() -> Bool {
-        app.tabBars.buttons.firstMatch.tap()
-        let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sleep'")).firstMatch
+        app.tabBars.buttons["Today"].tap()
+        let card = app.buttons["metric-card.sleep"].firstMatch
         guard card.waitForExistence(timeout: 15) else { XCTFail("No sleep card on the first tab"); return false }
         card.tap()
         let opened = app.buttons["Options"].waitForExistence(timeout: 10)

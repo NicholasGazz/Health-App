@@ -1,11 +1,17 @@
 # Installing Cairn
 
-You need your iPhone, SideStore already working, and this repository's Actions page. No Mac is needed.
+You need an iPhone running iOS 18 or later, a working signer such as FlareStore or SideStore, and this repository's Actions page. No Mac is needed.
+
+## Signing with FlareStore
+
+Import each IPA from Files into FlareStore, sign it with your chosen certificate and install the signed app. Use the same signing settings for Health Test and Cairn. If offered a choice, keep the HealthKit entitlement. The certificate's provisioning profile must also allow HealthKit. Check the actual result on your phone before relying on direct access.
+
+Only give Health access to a build and signer you trust. Never upload a Health export to a signing service. Check your certificate's expiry in FlareStore. The free Apple ID limits below apply to SideStore.
 
 ## Before you start
 
-- **A free Apple ID allows three sideloaded apps at once.** SideStore counts as one. With Next Set that leaves room for one more, so remove Health Test before you install Cairn.
-- **Apps stop opening after 7 days** unless SideStore refreshes them. Your data stays as long as you do not delete the app.
+- **With SideStore, a free Apple ID allows three sideloaded apps at once.** SideStore counts as one. Remove Health Test first if you need the space.
+- **Free SideStore installs stop opening after 7 days** unless SideStore refreshes them. Your data stays as long as you do not delete the app.
 - **Deleting the app deletes your tabs, notes and corrections.** Make a backup first, in Settings, Backup and restore. Apple Health itself is never affected.
 
 ## 1. Test Health access first
@@ -14,21 +20,21 @@ This decides whether Cairn can read Apple Health directly.
 
 1. In Safari on the iPhone, sign in to GitHub and open this repository's **Actions** tab.
 2. Open the newest **Phase 0 Health access test** run. Under **Artifacts**, touch **HealthAccessTest.ipa** and save it to Files.
-3. In SideStore, open **My Apps**, touch **+** and choose the file.
+3. In FlareStore, sign and install the IPA as above. In SideStore, open **My Apps**, touch **+** and choose the file.
 4. Open **Health Test** and touch **Request Health access**. Allow Steps if Apple's sheet appears.
 5. Touch **Copy report** and paste it into the chat. It leaves out your step count.
 
-I expect standard SideStore to drop Health access, because its signing code has no entry for it. See [phase0](../phase0/README.md). If it does, Cairn still works from an export file.
+A successful step read confirms access for Health Test. Cairn will need its own permission. An empty result can also mean there are no steps or access is off. If the entitlement is missing, use the export instructions below. See [the test details](../phase0/README.md).
 
 ## 2. Install Cairn
 
-1. Delete Health Test, so there is a free place.
-2. Open the newest **App** run in the **Actions** tab and save **Cairn.ipa** to Files.
-3. In SideStore, open **My Apps**, touch **+** and choose the file.
-4. SideStore may ask whether to keep or remove the app's extension. That is the widget. Keep it if you want it. It uses a second App ID, and a free Apple ID can make ten in any 7 days. Everything else works without it.
+1. Remove Health Test if needed after saving its report.
+2. Open the latest successful **App** run for the intended branch and commit in the **Actions** tab and save **Cairn.ipa** to Files.
+3. In FlareStore, sign and install the IPA as above. In SideStore, open **My Apps**, touch **+** and choose the file.
+4. If the signer asks whether to keep the extension, that is the widget. It needs a shared App Group to receive data from Cairn. Keep it if supported. With SideStore it uses a second App ID, and a free Apple ID can make ten in any 7 days. Everything else works without it.
 5. Open Cairn and follow the welcome.
 
-To update later, install the new file over the old one. Do not delete the app first.
+To update later, keep the same app identifier and signing team, make a backup and install the new file over the old one. Do not delete the app first.
 
 ## 3. If Apple Health access does not work
 

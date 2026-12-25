@@ -18,6 +18,16 @@ import Testing
         #expect(ValueFormat(.weight).text(-0.02) == "0.0 kg")
     }
 
+    @Test func wristDeviationUsesTheChosenScaleWithoutAnOffset() {
+        let c = ValueFormat(.wristTemperature)
+        #expect(c.wristDeviation(35.63, from: 35.6).text == "+0.03 °C")
+        #expect(c.wristDeviation(35.57, from: 35.6).text == "−0.03 °C")
+        #expect(c.wristDeviation(35.599, from: 35.6).text == "At usual")
+        #expect(c.wristDeviation(35.6, from: 35.6).text == "At usual")
+        let f = ValueFormat(.wristTemperature, unit: "°F")
+        #expect(f.wristDeviation(35.7, from: 35.6).text == "+0.18 °F")
+    }
+
     @Test func changesCarryASign() {
         #expect(ValueFormat(.sleep).change(-29) == "−29 min")
         #expect(ValueFormat(.sleep).change(72) == "+1 h 12 min")

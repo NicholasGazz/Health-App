@@ -137,7 +137,7 @@ struct CardTitle: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: symbol).type(15, .medium, tint).accessibilityHidden(true)
-            Text(name).type(14, .semibold, Theme.sub).lineLimit(2)
+            Text(name).type(14, .semibold, Theme.sub).fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -152,6 +152,7 @@ struct MetricCard: View {
     let tab: UUID
     @Environment(AppModel.self) private var model
     @State private var none: Day?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         if let metric = model.metric(id) {
@@ -160,22 +161,32 @@ struct MetricCard: View {
                     .card(model.document.settings.density.padding)
             }
             .buttonStyle(Pressed()).accessibilityElement(children: .combine)
+            .accessibilityIdentifier("metric-card.\(id.rawValue)")
         }
     }
 
     @ViewBuilder private func inside(_ metric: Metric) -> some View {
         let tint = model.tint(id, card: card), latest = model.latest(id), wide = card.size != .half
         if wide {
-            HStack(alignment: .firstTextBaseline) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+            layout {
                 CardTitle(symbol: metric.symbol, name: model.document.name(metric), tint: tint)
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 if card.showsStatus, let status = latest?.assessment?.status { StatusLabel(status: status) }
             }
         } else {
             CardTitle(symbol: metric.symbol, name: model.shortName(id), tint: tint)
         }
         if let latest {
-            BigValue(parts: model.cardParts(metric, latest), size: wide ? 40 : 28)
+            if id == Metric.wristTemperature.id, let usual = model.usual(id) {
+                let deviation = model.format(metric).wristDeviation(latest.value, from: usual)
+                BigValue(parts: deviation, size: wide ? 40 : 28)
+                if !deviation.unit.isEmpty { Text("From usual").type(13, .semibold, Theme.sub) }
+            } else {
+                BigValue(parts: latest.parts, size: wide ? 40 : 28)
+            }
             if wide || latest.day < model.today - 1 { Text(latest.when).type(13, .regular, Theme.sub) }
             picture(metric, latest, tint)
             if !wide { Spacer(minLength: 0); foot(metric, latest) } else if let usual = model.usual(id) {
@@ -220,12 +231,6 @@ struct MetricCard: View {
 }
 
 extension AppModel {
-    /// Wrist temperature means little by itself, so its card shows the distance from usual.
-    func cardParts(_ metric: Metric, _ latest: Latest) -> ValueFormat.Parts {
-        guard metric.id == Metric.wristTemperature.id, let usual = usual(metric.id) else { return latest.parts }
-        let change = format(metric).change(latest.value - usual), unit = latest.parts.unit
-        return ValueFormat.Parts(number: change.replacingOccurrences(of: " " + unit, with: ""), unit: unit)
-    }
     func look(_ metric: Metric) -> MetricStyle.ChartLook { document.style(metric.id).chart ?? (metric.rule == .total ? .bars : .line) }
 }
 
@@ -281,7 +286,7 @@ enum AgeText {
     static func difference(_ years: Double) -> String { signed(years) }
     static func range(_ age: HealthAge) -> String { "Likely \(signed(age.years - age.margin)) to \(signed(age.years + age.margin))" }
     static func headline(_ age: HealthAge) -> String {
-        let size = String(format: "%.1f", abs(age.years))
+        let size = String(format: "%.1f", (abs(age.years) * 10).rounded() / 10)
         return size == "0.0" ? "About your real age" : "\(size) years \(age.years < 0 ? "younger" : "older")"
     }
 }
@@ -466,7 +471,7 @@ struct FindingList: View {
     }
     private func row(_ symbol: String, _ tint: Color, _ sentence: String, _ label: Finding.Label?, _ detail: String, steady: Bool = false) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).type(17, .medium, tint).frame(width: 24).padding(.top, 2).accessibilityHidden(true)
+            Image(systemName: symbol).type(17, .medium, tint).fixedSize().frame(minWidth: 24).padding(.top, 2).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 5) {
                 Text(sentence).type(16, .medium).fixedSize(horizontal: false, vertical: true)
                 Flow(spacing: 8) { TrendTag(label: label, isSteady: steady); Text(detail).type(12, .regular, Theme.sub) }

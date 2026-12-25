@@ -10,6 +10,14 @@ private func flat(_ value: Double, _ days: Int, then changes: [Double?] = []) ->
 }
 
 @Suite struct HealthAgeTests {
+    @Test func comparisonUsesTheSameTenthsAsTheAgeDifference() {
+        var result = HealthAge.estimate(age: 42.96, sex: .male, fitness: 43, pulse: 60, sleepHours: nil, variability: nil)
+        result.parts = [.init(input: .fitness, years: -0.26, value: 43, reference: 42)]
+        #expect(result.comparison == "Estimated age 42.7 · Actual age 43.0")
+        result.parts[0].years = 0.04
+        #expect(result.comparison == "Estimated age 43.0 · Actual age 43.0")
+    }
+
     @Test func matchesTheMethodCheckedInPhase1() throws {
         let url = try #require(Bundle.module.url(forResource: "Fixtures/health-age", withExtension: "json"))
         for c in try JSONDecoder().decode([Case].self, from: Data(contentsOf: url)) {

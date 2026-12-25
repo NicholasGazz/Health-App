@@ -13,6 +13,9 @@ struct HealthApp: App {
     var body: some Scene {
         WindowGroup {
             RootView().environment(model).tint(model.document.settings.accent.colour)
+                #if DEBUG
+                .preferredColorScheme(ProcessInfo.processInfo.arguments.contains("-testDark") ? .dark : nil)
+                #endif
         }
         .onChange(of: scene) { _, now in
             switch now {
@@ -28,7 +31,14 @@ struct HealthApp: App {
 
 extension AppModel.Setup {
     static var live: AppModel.Setup {
-        let folder = URL.applicationSupportDirectory.appending(path: "Health")
+        var directory = "Health"
+        #if DEBUG
+        // UI tests must never read or overwrite the owner's saved source.
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-sample") { directory = "UITestSample" }
+        if arguments.contains("-testWelcome") { directory = "UITestWelcome-\(UUID().uuidString)" }
+        #endif
+        let folder = URL.applicationSupportDirectory.appending(path: directory)
         return AppModel.Setup(folder: folder, health: {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             return (HealthKitSource(), try SwiftDataStore.open(at: folder.appending(path: "summaries.store")))

@@ -9,7 +9,7 @@ An iPhone app that shows Apple Health data more clearly, finds small and long tr
 |---|---|
 | `App` | The app, its widget, and tests that need an iPhone simulator |
 | `Packages/HealthCore` | All calculations, guidelines and explanations, with their tests |
-| `phase0` | A small app that tests whether SideStore keeps Apple Health access |
+| `phase0` | A small app that tests whether your signer keeps Apple Health access |
 | `docs` | [Installing](docs/INSTALL.md), [methods](docs/phase1/methods.md), [guidelines](docs/phase1/guidelines.md) and [coverage](docs/phase1/coverage.md) |
 
 GitHub builds the app on a Mac each time the code changes, but only while this repository is public.

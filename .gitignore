@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+
+# Never commit real health data
+export.zip
+export*.xml
+apple_health_export/

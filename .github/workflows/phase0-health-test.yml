@@ -1,0 +1,93 @@
+name: Phase 0 Health access test
+
+on:
+  push:
+    paths:
+      - "phase0/HealthAccessTest/**"
+      - ".github/workflows/phase0-health-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase0-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: phase0/HealthAccessTest
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate the Xcode project
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
+          xcodegen generate
+
+      - name: Build for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild build -project HealthAccessTest.xcodeproj -target HealthAccessTest \
+            -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO | xcbeautify --quieter
+
+      - name: Embed the HealthKit entitlement and package
+        run: |
+          app=build/Release-iphoneos/HealthAccessTest.app
+          cp -R "$app" build/Stripped.app
+          # Placeholder signature. SideStore reads the wanted entitlements from it, then re-signs.
+          codesign --force --sign - --generate-entitlement-der --entitlements HealthAccessTest.entitlements "$app"
+          codesign --force --sign - build/Stripped.app
+          mkdir -p build/Payload
+          cp -R "$app" build/Payload/
+          (cd build && zip -qry HealthAccessTest.ipa Payload)
+
+      - name: Check the signature reader against both copies
+        run: |
+          xcrun swiftc App/SignatureReader.swift Tools/main.swift -o build/check-signature
+          rm -rf build/unpacked && mkdir build/unpacked
+          unzip -q build/HealthAccessTest.ipa -d build/unpacked
+          codesign -d --entitlements - --xml build/unpacked/Payload/HealthAccessTest.app
+          entitled=$(build/check-signature build/unpacked/Payload/HealthAccessTest.app/HealthAccessTest)
+          stripped=$(build/check-signature build/Stripped.app/HealthAccessTest)
+          echo; echo "entitled: $entitled"; echo "stripped: $stripped"
+          test "$entitled" = "xml=true der=true"
+          test "$stripped" = "xml=false der=false"
+          plutil -p build/unpacked/Payload/HealthAccessTest.app/Info.plist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: phase0/HealthAccessTest/build/HealthAccessTest.ipa
+          archive: false
+
+      - name: Run both variants in the simulator
+        run: |
+          set -o pipefail
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          found = [(runtime, d['name'], d['udid']) for runtime, ds in json.load(sys.stdin)['devices'].items()
+                   if '.iOS-' in runtime for d in ds if d['name'].startswith('iPhone')]
+          print(sorted(found)[-1][2])")
+          args=(-project HealthAccessTest.xcodeproj -scheme HealthAccessTest -destination "id=$udid" -derivedDataPath build/dd)
+          xcodebuild build-for-testing "${args[@]}" | xcbeautify --quieter
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" build/dd/Build/Products/Debug-iphonesimulator/HealthAccessTestStripped.app
+          xcodebuild test-without-building "${args[@]}" -resultBundlePath build/Tests.xcresult | xcbeautify
+
+      - name: Collect screenshots
+        if: always()
+        run: |
+          mkdir -p build/screens
+          xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/screens || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: simulator-screenshots
+          path: phase0/HealthAccessTest/build/screens

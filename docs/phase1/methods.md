@@ -1,0 +1,186 @@
+# Health Age, Sleep score, Readiness and trend methods (draft for approval)
+
+No app code uses these yet. The Health Age and trend calculations were tried out in `method_check.py` on invented people and invented readings. The Sleep score and Readiness have not been tested.
+
+## Decisions for you
+
+| # | Question | My recommendation |
+|---|---|---|
+| 1 | Health Age counts only fitness, resting heart rate and short sleep. HRV and sleep regularity are shown with zero weight. Is that acceptable? | Yes. Giving HRV a weight now would mean inventing one. |
+| 2 | Reference pulse is lowered by 6.5 bpm because a watch reads lower than a seated clinic check. | Yes, listed openly as an assumption. It moves the result by about 0.3 years. |
+| 3 | Readiness compares today with your own recent readings. You asked for no health ranges from your own history. | Allow it for Readiness only, labelled "compared with your usual", never as healthy or unhealthy. Otherwise leave Readiness out, because published ranges cannot describe a single day. |
+| 4 | Trend labels are strict, so short timeframes will often say "Steady". | Keep Standard strict and use Nitpicky for the metrics you care about most. |
+
+## 1. Health Age
+
+**What it says:** "Your fitness, pulse and sleep are typical of someone X years younger or older." It is a wellness estimate. It is not a lifespan prediction, a medical result or Apple's figure.
+
+### Method
+
+Across adults, the yearly risk of death rises about 10% with each year of age. A habit or measurement linked to a different risk can therefore be expressed in years: `years = ln(relative risk) / ln(1.10)` ([Spiegelhalter 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4974726/)).
+
+| Input | Compared with | Published effect on all-cause death risk | Share kept |
+|---|---|---|---|
+| Cardio fitness (VO2 max) | Median for age and sex, [FRIEND registry 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4919021/) | 14% lower per 1 MET (3.5 mL/kg/min) higher ([review](https://pubmed.ncbi.nlm.nih.gov/39271056/)) | 75% |
+| Resting heart rate | Median for age and sex, [US national survey](https://www.cdc.gov/nchs/data/nhsr/nhsr041.pdf), less 6.5 bpm | 9% higher per 10 bpm (Zhang 2016, CMAJ) | 50% |
+| Sleep duration | 7 hours | 6% higher per hour under 7 ([Yin 2017](https://pubmed.ncbi.nlm.nih.gov/28889101/)) | 50% |
+
+**Avoiding double counting.** Fit people tend to have a lower pulse and sleep better, so adding the full effects would count the same benefit twice. Each effect is reduced by the share shown. The shares are my judgement, not published figures.
+
+**Rules**
+
+- Needs date of birth, sex, a VO2 max reading from the last 90 days, and resting heart rate on 14 of the last 28 days. Without them it shows what is missing and no number.
+- Without enough sleep data, sleep is left out and confidence drops.
+- Fitness is capped at the 5th and 95th percentile for age, so extreme readings cannot run away.
+- Sleeping longer than 7 hours is not penalised. Long sleep is linked to higher risk, but it may be a sign of illness and not a cause.
+- Recalculated weekly. It is always shown with an 80% likely range.
+- Confidence is Low or Medium, never High.
+- "Which change would help most" recalculates with one realistic change at a time, such as 1 MET more fitness, and shows the difference.
+
+### Results on invented people
+
+| Person | Fitness | Pulse | Sleep | Health Age difference | Likely range |
+|---|---|---|---|---|---|
+| Man 45, everything at reference | 0.0 | 0.0 | 0.0 | 0.0 | −2.7 to +2.7 |
+| Man 45, fitter, pulse 54 | −2.8 | −0.4 | 0.0 | −3.1 | −5.8 to −0.4 |
+| Man 45, unfit, pulse 76, 6 h sleep | +3.3 | +0.6 | +0.3 | +4.3 | +1.6 to +7.0 |
+| Woman 35, fitter, pulse 58 | −2.6 | −0.4 | 0.0 | −3.0 | −5.7 to −0.3 |
+| Woman 60, average fitness, 6 h sleep | 0.0 | +0.1 | +0.3 | +0.4 | −2.3 to +3.1 |
+| Man 30, very fit (capped) | −6.1 | −0.8 | 0.0 | −6.8 | −9.5 to −4.1 |
+
+### Weak points
+
+1. **Watch fitness readings are the biggest problem.** In a [30-person test](https://pubmed.ncbi.nlm.nih.gov/40373042/), Apple Watch read VO2 max about 6 mL/kg/min too low on average. That alone would add about 2 years. I do not correct for it, because one small study is not enough to base a correction on, but the page must say so. The likely range covers random error, not this bias.
+2. **It leaves out smoking, blood pressure, cholesterol, diabetes and weight**, which matter a great deal.
+3. **Links are not causes.** The studies follow populations. Changing one number does not guarantee the matching change in risk.
+4. **Reference people are mostly from the US**, and the fitness group volunteered for testing.
+5. **It is mostly a fitness score.** Pulse and sleep usually move it by less than a year.
+
+### Why HRV and regularity have no weight
+
+- **HRV:** low HRV is linked to higher risk, but those studies used short clinic recordings of a different measure (RMSSD). Apple Watch on iOS 18 stores SDNN, with an average error near [29%](https://pubmed.ncbi.nlm.nih.gov/39409260/), and I found no matching reference by age and sex. iOS 27 adds RMSSD, so this can be revisited.
+- **Sleep regularity:** the evidence is strong ([Windred 2024](https://pubmed.ncbi.nlm.nih.gov/37738616/), Cribb 2023), but two papers using the same group of people report quite different score scales. A watch-based score cannot be placed on either reliably. It counts in the Sleep score instead.
+
+## 2. Sleep score (0 to 100, nightly)
+
+| Part | Points | Full points | No points | Basis |
+|---|---|---|---|---|
+| Duration | 45 | 7 to 9 h (7 to 8 h from 65) | 4 h or less, or 12 h or more | Australian guideline |
+| Regularity | 35 | Bed and wake times within 30 min of your two-week typical | 2 h or more away | [National Sleep Foundation consensus 2023](https://pubmed.ncbi.nlm.nih.gov/37684151/) says it matters, but gives no cut-off |
+| Continuity | 20 | Awake 20 min or less, and efficiency 85% or more | Awake 90 min or more | National Sleep Foundation 2017 |
+
+Points fall in a straight line between the two ends.
+
+**Weak points:** the full-point limits for duration and continuity are published. The points split, the zero-point limits and both regularity limits are my judgement. Watches tend to miss time awake, so continuity gets the fewest points. Sleep stages are left out because experts have not agreed on targets. The score needs 7 recorded nights in 14 for regularity; until then it is not shown.
+
+## 3. Readiness (0 to 100, daily)
+
+| Part | Points | Loses points when |
+|---|---|---|
+| Last night's sleep | 35 | The Sleep score is low |
+| Resting heart rate | 30 | Above your usual |
+| Overnight HRV | 20 | Below your usual |
+| Recent activity load | 15 | The last 3 days are well above your last 4 weeks |
+
+"Usual" is your typical value over the previous 28 days, with at least 14 recorded. Each part loses points in proportion to how unusual today is, not how high or low it is compared with other people.
+
+**Weak points:** this is the least proven of the three. A [review of training guided by HRV](https://pubmed.ncbi.nlm.nih.gov/34639599/) found small benefits that were mostly not statistically significant. The weights are my judgement. The wording must stay light ("Go easier if you can"), and it must never suggest that you are ill or safe to train. Workouts from Next Set count towards load only if Next Set saves them to Apple Health.
+
+## 4. Trend engine
+
+The engine describes change. It never says whether a change is healthy.
+
+### How a comparison works
+
+1. Take the period on screen and the same length of time before it.
+2. Drop the highest and lowest fifth of each, then average the rest, so odd days cannot distort it.
+3. Check the difference against that metric's **smallest meaningful change**.
+4. Check it against normal day-to-day variation.
+5. Label it.
+
+| Label | Size needed (× smallest meaningful change) | Other rules |
+|---|---|---|
+| Early sign | 0.5 | Always says "may be noise" |
+| Likely trend | 1 | 7 days or longer |
+| Established trend | 1 | 30 days or longer, and both halves of the period moved the same way |
+
+| Period | Recorded days needed in each period |
+|---|---|
+| 3 days | 3 |
+| 7 days | 5 |
+| 14 days | 9 |
+| 30 days | 18 |
+| 90 days | 54 |
+| 1 year | 219 |
+
+Below that, the app says how many more days it needs.
+
+### Smallest meaningful change (starting values)
+
+| Metric | Value | Basis |
+|---|---|---|
+| Sleep duration | 20 min | Judgement |
+| Resting heart rate | 3 bpm | Watch error averages about 3.7 bpm per reading; averaging days reduces it |
+| Overnight HRV | 15% | Watch error near 29% per reading |
+| Weight | 0.5% | Normal swing within a week is about [0.35%](https://pubmed.ncbi.nlm.nih.gov/32353079/) |
+| Steps | 1,000 a day | Judgement |
+| VO2 max | 2 mL/kg/min | Judgement; single watch readings vary by more |
+
+Remaining metrics get values when each category is built. Every value is visible and editable in the app.
+
+### How often it is wrong
+
+I ran invented sleep-like data through it thousands of times, with 45 minutes of normal nightly spread, 10% of nights missing and occasional odd nights. "False alarm" means a label appeared when nothing had changed. "Found" means a real 40-minute change got any label.
+
+| Period | False early sign | False likely or established | Real 40 min change found |
+|---|---|---|---|
+| 3 days | 6.8% | 0% | 14% |
+| 7 days | 5.3% | 1.0% | 19% |
+| 14 days | 5.7% | 0.6% | 33% |
+| 30 days | 5.1% | 0.8% | 64% |
+| 90 days | 2.6% | 1.2% | 97% |
+| 1 year | 3.6% | 0% | 100% |
+
+On 14-day views, Relaxed cuts false alarms to about 2% but finds only 18% of real changes. Nitpicky finds 53%, with about 14% false alarms.
+
+**What this means**
+
+- With 50 metrics checked, expect two or three false early signs at any time on Standard. Today should therefore lead with likely and established trends, and show early signs below them.
+- Short views genuinely cannot see moderate changes in noisy metrics. That is a limit of the data.
+- My first version raised false early signs up to 21% of the time. I made it stricter for that reason.
+
+### Other findings
+
+| View | Finding | Rule |
+|---|---|---|
+| Short | Sudden jump | One reading far outside the previous 28 days |
+| Short | Run | 6 or more recorded days in a row rising or falling. By chance this is about 1 in 360 for any given 6 days |
+| Short | More variable | Day-to-day spread up by half or more, over at least 14 days |
+| Short | Timing change | Bed or wake time compared with the same method as above |
+| Medium | Weekly averages and slope | A line that resists outliers (Theil-Sen) through weekly averages |
+| Medium | When it shifted | The split date that best separates before from after, shown only if the change is likely or established |
+| Long | Seasons | Needs 2 years of data. Before that, only "same period last year" |
+| Long | Records | Highest and lowest readings, ignoring those you marked as wrong |
+
+These rules have not been tested yet. Each gets the same false-alarm check in Phase 3 before it reaches a screen.
+
+**Ranking:** stronger label first, then size relative to the smallest meaningful change, then most recent. One finding per metric is shown before a second appears.
+
+**Links between metrics:** shown only with 60 or more shared days and a clear correlation after removing each metric's own trend. The wording is always "often move together", never "causes".
+
+### Weak points
+
+- Real readings are messier than my invented ones, so real false-alarm rates will differ.
+- The smallest meaningful changes marked "judgement" have no published basis.
+- Holidays, illness, a new watch or a software update can all look like a trend. The app can mark a new device, but cannot know the rest.
+
+## 5. Urgent readings
+
+The app uses fixed wording from the guideline sources, not its own judgement.
+
+- Blood oxygen under 90%, or temperature under 35.0 °C: repeat the reading. If it stays there, or you feel unwell, seek urgent care or call 000.
+- Resting heart rate that stays over 100: see a doctor.
+- Chest pain, breathlessness or fainting with any reading: call 000.
+- Any answer about self-harm on PHQ-9: Lifeline 13 11 14, or 000 if in danger.
+
+The app may not see a reading until you open it, so it must never be presented as an alarm.

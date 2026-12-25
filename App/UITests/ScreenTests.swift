@@ -24,7 +24,12 @@ import XCTest
 
     func testLight() { walk("Light") }
     func testDark() { XCUIDevice.shared.appearance = .dark; walk("Dark") }
-    func testLargestText() { start("Large text", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]); firstTab(); if openMetric() { keep("Detail"); guidance(); back() }; browse() }
+    func testLargestText() { start("Large text", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]); firstTab(); if openMetric() {
+            keep("Detail")
+            let label = app.staticTexts["Sample data. None of this is yours."].firstMatch
+            XCTAssertGreaterThanOrEqual(label.frame.minX, 0, "The screen is wider than the phone")
+            guidance(); back()
+        }; browse() }
 
     /// Apple's own check for clipped text, contrast, small targets and missing labels. What it finds is listed, not failed, so it can be reviewed.
     func testAccessibilityAudit() throws {

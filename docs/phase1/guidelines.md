@@ -40,7 +40,7 @@ Only a health guideline with a limit can set a status. The other kinds are liste
 | How Apple decides what is elevated | Definition | Checked over 30 days, with at least 10 nights |  |  | [Apple Support](https://support.apple.com/en-gb/120031), December 2026 | Read |
 | Sleep apnoea, as measured in a sleep study | Definition | Mild 5 to 14, moderate 15 to 29 an hour |  |  | [Healthdirect](https://www.healthdirect.gov.au/sleep-apnoea), April 2026 | Read |
 
-- **Sleep duration, 18 to 64:** The 7 to 9 h range is confirmed and matches the Sleep Health Foundation. The 6 h and 10 h outer limits come from the National Sleep Foundation 2015 tables, which I could not open.
+- **Sleep duration, 18 to 64:** The 7 to 9 h range is confirmed and matches the Sleep Health Foundation. The 6 h and 10 h outer limits are attributed to the National Sleep Foundation 2015 tables, which were not checked directly.
 - **Sleep regularity:** No number is given, so the app describes regularity without a status.
 - **Time to fall asleep:** A watch estimates this poorly.
 - **Sleep stages (REM, core, deep):** The panel reported less or no agreement on stages, so no target is shown.

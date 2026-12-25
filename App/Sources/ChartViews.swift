@@ -153,7 +153,7 @@ struct MetricChart: View {
     @ChartContentBuilder private func usualLine(_ usual: Double) -> some ChartContent {
         RuleMark(y: .value("Usual", usual)).foregroundStyle(Theme.text).lineStyle(StrokeStyle(lineWidth: 1.6, lineCap: .round, dash: [2, 5]))
             .annotation(position: (usual - low) > (high - low) * 0.75 ? .bottom : .top, alignment: .leading, spacing: 4) {
-                Text("Your usual \(format.text(usual))").font(.system(size: labelSize, weight: .semibold)).foregroundStyle(Theme.background)
+                Text("Your usual \(format.text(usual))").font(.system(size: axisSize, weight: .semibold)).foregroundStyle(Theme.background)
                     .padding(.horizontal, 9).padding(.vertical, 3).background(Theme.text, in: .capsule)
             }
     }

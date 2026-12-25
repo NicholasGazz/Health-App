@@ -12,7 +12,7 @@
    "source_date": "March 2026",
    "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
    "checked": "Read, republished copy",
-   "note": "The 7 to 9 h range is confirmed and matches the Sleep Health Foundation. The 6 h and 10 h outer limits come from the National Sleep Foundation 2015 tables, which I could not open.",
+   "note": "The 7 to 9 h range is confirmed and matches the Sleep Health Foundation. The 6 h and 10 h outer limits are attributed to the National Sleep Foundation 2015 tables, which were not checked directly.",
    "limits": [
     {
      "metric": "sleep",
@@ -2161,11 +2161,11 @@
    "limits": [
     {
      "metric": "monounsaturatedFat",
-     "reason": "No daily amount was found in a source I could read. Advice is to choose these in place of saturated fat."
+     "reason": "No Australian daily amount was confirmed. Advice is to choose these in place of saturated fat."
     },
     {
      "metric": "polyunsaturatedFat",
-     "reason": "No daily amount was found in a source I could read. Advice is to choose these in place of saturated fat."
+     "reason": "No Australian daily amount was confirmed. Advice is to choose these in place of saturated fat."
     }
    ]
   },
@@ -2203,7 +2203,7 @@
    "limits": [
     {
      "metric": "chloride",
-     "reason": "No daily figure was found in a source I could read. Most chloride comes with sodium in salt."
+     "reason": "No Australian daily figure was confirmed. Most chloride comes with sodium in salt."
     }
    ]
   },

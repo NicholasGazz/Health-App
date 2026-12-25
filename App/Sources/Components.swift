@@ -233,7 +233,9 @@ struct Flow: Layout {
     private func rows(_ width: CGFloat, _ subviews: Subviews) -> (places: [CGPoint], size: CGSize) {
         var places: [CGPoint] = [], x: CGFloat = 0, y: CGFloat = 0, tall: CGFloat = 0, widest: CGFloat = 0
         for view in subviews {
-            let size = view.sizeThatFits(.unspecified)
+            var size = view.sizeThatFits(.unspecified)
+            // Long text wraps inside the row. Otherwise it would push the whole screen wider than the phone.
+            if size.width > width { size = view.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
             if x > 0, x + size.width > width { x = 0; y += tall + spacing; tall = 0 }
             places.append(CGPoint(x: x, y: y))
             x += size.width + spacing; tall = max(tall, size.height); widest = max(widest, x - spacing)
@@ -243,7 +245,7 @@ struct Flow: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize { rows(proposal.width ?? .infinity, subviews).size }
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         for (view, place) in zip(subviews, rows(bounds.width, subviews).places) {
-            view.place(at: CGPoint(x: bounds.minX + place.x, y: bounds.minY + place.y), proposal: .unspecified)
+            view.place(at: CGPoint(x: bounds.minX + place.x, y: bounds.minY + place.y), proposal: ProposedViewSize(width: bounds.width, height: nil))
         }
     }
 }
@@ -412,11 +414,12 @@ struct SourceLine: View {
 struct Bullets: View {
     let items: [String]
     var tint: Color = Theme.sub
+    @ScaledMetric private var dot: CGFloat = 6
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ForEach(items, id: \.self) { item in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Circle().fill(tint).frame(width: 6, height: 6).alignmentGuide(.firstTextBaseline) { $0[.bottom] + 3 }.accessibilityHidden(true)
+                    Circle().fill(tint).frame(width: dot, height: dot).alignmentGuide(.firstTextBaseline) { $0[.bottom] + dot / 2 }.accessibilityHidden(true)
                     Paragraph(item)
                 }
             }

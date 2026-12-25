@@ -8,7 +8,7 @@ private extension Day { var x: Double { Double(ordinal) } }
 
 /// The main chart: guideline shading, readings, gaps and the usual level.
 struct MetricChart: View {
-    let plot: Plot
+    let plot: MetricPlot
     let format: ValueFormat
     let tint: Color
     var look = MetricStyle.ChartLook.line
@@ -102,7 +102,7 @@ struct MetricChart: View {
     }
 
     @ChartContentBuilder private var earlier: some ChartContent {
-        ForEach(Array(Plot.runs(plot.before).enumerated()), id: \.offset) { run in
+        ForEach(Array(MetricPlot.runs(plot.before).enumerated()), id: \.offset) { run in
             ForEach(run.element) { point in
                 LineMark(x: .value("Day", point.day.x), y: .value("Year before", point.value ?? 0), series: .value("Line", "before \(run.offset)"))
                     .foregroundStyle(Theme.faint).lineStyle(StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [1, 5]))

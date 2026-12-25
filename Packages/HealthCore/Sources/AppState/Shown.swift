@@ -122,12 +122,12 @@ extension AppModel {
         return recorded.count >= min(7, days) ? typical(recorded) : nil
     }
 
-    public func plot(_ id: MetricID, _ timeframe: Timeframe, end: Day, from: Day? = nil) -> Plot? {
+    public func plot(_ id: MetricID, _ timeframe: Timeframe, end: Day, from: Day? = nil) -> MetricPlot? {
         guard let metric = metric(id), let series = series(id) else { return nil }
         return remembered("plot \(id.rawValue) \(timeframe.rawValue) \(end.ordinal) \(from?.ordinal ?? 0)") {
             let guide = self.guideline(id)
             let band = guide?.band ?? guide?.typical.map { GuidelineBand(low: $0.lowerBound, high: $0.upperBound) }
-            return Plot(series, metric: metric, timeframe: timeframe, end: end, from: from, band: band, format: self.format(metric))
+            return MetricPlot(series, metric: metric, timeframe: timeframe, end: end, from: from, band: band, format: self.format(metric))
         }
     }
 

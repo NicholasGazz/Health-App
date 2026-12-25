@@ -9,18 +9,18 @@ import Testing
     }
 
     @Test func aMonthHasOnePointADay() {
-        let p = Plot(series(400) { Double($0) }, metric: .restingHeartRate, timeframe: .month, end: end, band: nil)
+        let p = MetricPlot(series(400) { Double($0) }, metric: .restingHeartRate, timeframe: .month, end: end, band: nil)
         #expect(p.points.count == 30 && p.days == (end - 29)...end && p.points.last?.value == 399)
     }
 
     @Test func chosenDatesReplaceTheTimeframe() {
-        let p = Plot(series(400) { Double($0) }, metric: .restingHeartRate, timeframe: .year, end: end, from: end - 44, band: nil)
+        let p = MetricPlot(series(400) { Double($0) }, metric: .restingHeartRate, timeframe: .year, end: end, from: end - 44, band: nil)
         #expect(p.days == (end - 44)...end && p.points.count == 45 && p.before.isEmpty)
         #expect(p.labels.count == 4)
     }
 
     @Test func aYearHasOnePointAWeekAndTheYearBefore() {
-        let p = Plot(series(800) { _ in 60 }, metric: .restingHeartRate, timeframe: .year, end: end, band: nil)
+        let p = MetricPlot(series(800) { _ in 60 }, metric: .restingHeartRate, timeframe: .year, end: end, band: nil)
         #expect(p.points.count == 53 && p.points.last!.days.upperBound == end)
         #expect(p.before.compactMap(\.value).count >= 52)
         // The year before lines up with this year.
@@ -28,35 +28,35 @@ import Testing
     }
 
     @Test func everythingStartsAtTheFirstReading() {
-        #expect(Plot(series(200) { _ in 1 }, metric: .weight, timeframe: .all, end: end, band: nil).days.lowerBound == end - 199)
+        #expect(MetricPlot(series(200) { _ in 1 }, metric: .weight, timeframe: .all, end: end, band: nil).days.lowerBound == end - 199)
         // Ten years are drawn as months.
-        let long = Plot(series(3650) { _ in 1 }, metric: .weight, timeframe: .all, end: end, band: nil)
+        let long = MetricPlot(series(3650) { _ in 1 }, metric: .weight, timeframe: .all, end: end, band: nil)
         #expect((100...130).contains(long.points.count))
     }
 
     @Test func gapsAreStretchesWithNoReadings() {
-        let p = Plot(series(30) { (10...12).contains($0) ? nil : 60 }, metric: .restingHeartRate, timeframe: .month, end: end, band: nil)
+        let p = MetricPlot(series(30) { (10...12).contains($0) ? nil : 60 }, metric: .restingHeartRate, timeframe: .month, end: end, band: nil)
         #expect(p.gaps == [(end - 19)...(end - 17)])
         #expect(p.runs.map(\.count) == [10, 17])
         #expect(p.usual == 60 && p.recorded == 27)
     }
 
     @Test func theScaleShowsANearbyGuidelineButNotADistantOne() {
-        let near = Plot(series(30) { _ in 400 }, metric: .sleep, timeframe: .month, end: end, band: GuidelineBand(low: 420, high: 540))
+        let near = MetricPlot(series(30) { _ in 400 }, metric: .sleep, timeframe: .month, end: end, band: GuidelineBand(low: 420, high: 540))
         #expect(near.axis.low <= 400 && near.axis.high >= 540)
-        let far = Plot(series(30) { 58 + Double($0 % 5) }, metric: .restingHeartRate, timeframe: .month, end: end, band: GuidelineBand(low: 60, high: 100))
+        let far = MetricPlot(series(30) { 58 + Double($0 % 5) }, metric: .restingHeartRate, timeframe: .month, end: end, band: GuidelineBand(low: 60, high: 100))
         #expect(far.axis.high < 90)
     }
 
     @Test func axisMarksAreRoundInTheUnitShown() {
         let pounds = ValueFormat(.weight, unit: "lb")
-        let p = Plot(series(30) { 78 + Double($0 % 3) }, metric: .weight, timeframe: .month, end: end, band: nil, format: pounds)
+        let p = MetricPlot(series(30) { 78 + Double($0 % 3) }, metric: .weight, timeframe: .month, end: end, band: nil, format: pounds)
         #expect(p.axis.marks.map(pounds.axis).allSatisfy { !$0.contains(".") })
         #expect(p.axis.low <= 78 && p.axis.high >= 80)
     }
 
     @Test func totalsStartAtZero() {
-        #expect(Plot(series(30) { _ in 9000 }, metric: .steps, timeframe: .month, end: end, band: nil).axis.low == 0)
+        #expect(MetricPlot(series(30) { _ in 9000 }, metric: .steps, timeframe: .month, end: end, band: nil).axis.low == 0)
     }
 
     @Test func periodsStepBackAndStopAtToday() {
@@ -68,16 +68,16 @@ import Testing
     }
 
     @Test func labelsAreSpreadAcross() {
-        let week = Plot(series(30) { _ in 1 }, metric: .weight, timeframe: .week, end: end, band: nil)
+        let week = MetricPlot(series(30) { _ in 1 }, metric: .weight, timeframe: .week, end: end, band: nil)
         #expect(week.labels.map(\.text) == ["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"])
-        let month = Plot(series(30) { _ in 1 }, metric: .weight, timeframe: .month, end: end, band: nil)
+        let month = MetricPlot(series(30) { _ in 1 }, metric: .weight, timeframe: .month, end: end, band: nil)
         #expect(month.labels.count == 4 && month.labels.first?.text == "1 Jun" && month.labels.last?.text == "30 Jun")
-        let year = Plot(series(800) { _ in 1 }, metric: .weight, timeframe: .year, end: end, band: nil)
+        let year = MetricPlot(series(800) { _ in 1 }, metric: .weight, timeframe: .year, end: end, band: nil)
         #expect(year.labels.count == 4 && year.labels.last?.text == "Jun 26")
     }
 
     @Test func aPeriodIsDescribedForVoiceOver() {
-        let p = Plot(series(60) { $0 < 30 ? 60 : 70 }, metric: .restingHeartRate, timeframe: .month, end: end, band: nil)
+        let p = MetricPlot(series(60) { $0 < 30 ? 60 : 70 }, metric: .restingHeartRate, timeframe: .month, end: end, band: nil)
         #expect(p.spoken(name: "Resting heart rate", format: ValueFormat(.restingHeartRate), guideline: "60 to 100 bpm")
             == "Resting heart rate, 1 Jun to 30 Jun. 30 of 30 days recorded. Usually 70 bpm, from 70 bpm to 70 bpm. Guideline 60 to 100 bpm.")
     }

@@ -162,7 +162,7 @@ struct DetailScreen: View {
         note.from.withWeekday + (note.to == note.from ? "" : " to \(note.to.withWeekday)") + (note.text.isEmpty || note.tags.isEmpty ? "" : ", \(note.tags.joined(separator: ", "))")
     }
 
-    @ViewBuilder private func key(_ metric: Metric, _ plot: Plot, _ tint: Color) -> some View {
+    @ViewBuilder private func key(_ metric: Metric, _ plot: MetricPlot, _ tint: Color) -> some View {
         let guide = model.guideline(id)
         Flow(spacing: 14) {
             if plot.band != nil, let guide {

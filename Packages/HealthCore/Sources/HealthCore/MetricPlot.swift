@@ -1,7 +1,7 @@
 import Foundation
 
 /// Everything a chart draws for one metric over one period.
-public struct Plot: Hashable, Sendable {
+public struct MetricPlot: Hashable, Sendable {
     public struct Point: Hashable, Sendable, Identifiable {
         /// Where it is drawn: the last day it covers.
         public var day: Day

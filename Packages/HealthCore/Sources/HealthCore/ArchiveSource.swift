@@ -244,7 +244,7 @@ public struct ExportImporter: Sendable {
                     try add("sleepAnalysis", Double(number), start, end, source(e))
                 } else if type.hasPrefix("HKCategoryTypeIdentifier") {
                     let name = Self.ourName(type.dropFirst(24)), value = e["value"] ?? ""
-                    guard units[name] != nil, !value.hasSuffix("NotPresent"), !value.hasSuffix("None"), !value.hasSuffix("StandHourIdle") else { return }
+                    guard units[name] != nil, !value.hasSuffix("NotPresent"), !value.hasSuffix("None"), !value.hasSuffix("StandHourIdle"), !value.hasSuffix("NoChange") else { return }
                     try add(name, 1, start, end, source(e))
                 }
             case "Workout":

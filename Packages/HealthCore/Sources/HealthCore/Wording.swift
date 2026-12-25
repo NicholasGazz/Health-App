@@ -33,6 +33,8 @@ public struct ValueFormat: Hashable, Sendable {
         self.decimals = decimals ?? (unit == .kilojoules ? 0 : metric.decimals)
     }
 
+    var isDuration: Bool { style != .plain }
+
     public var unitChoices: [String] {
         metric.isClockTime ? [] : metric.unit == .minutes ? Self.durationChoices : metric.unit.choices.map(\.symbol)
     }
@@ -84,7 +86,7 @@ public struct ValueFormat: Hashable, Sendable {
             let hours = stored / 60
             return stored == 0 ? "0" : hours == hours.rounded() ? "\(Int(hours)) h" : stored < 60 ? "\(Int(stored))" : String(format: "%.1f h", hours)
         case .plain:
-            let v = unit.shown(stored)
+            let v = (unit.shown(stored) * 1e6).rounded() / 1e6
             if abs(v) >= 10_000 { return Self.number(v / 1000, v.truncatingRemainder(dividingBy: 1000) == 0 ? 0 : 1) + "k" }
             return Self.number(v, v == v.rounded() ? 0 : max(decimals, 1))
         }

@@ -25,7 +25,7 @@ public struct Plot: Hashable, Sendable {
     public let recorded: Int
     public var daysEach: Int { points.last.map { $0.days.upperBound.ordinal - $0.days.lowerBound.ordinal + 1 } ?? 1 }
 
-    public init(_ series: DailySeries, metric: Metric, timeframe: Timeframe, end: Day, band: GuidelineBand?) {
+    public init(_ series: DailySeries, metric: Metric, timeframe: Timeframe, end: Day, band: GuidelineBand?, format: ValueFormat? = nil) {
         let first = timeframe.days.map { end - ($0 - 1) } ?? min(series.first, end)
         let days = first...end, length = end.ordinal - first.ordinal + 1
         let each = length <= 200 ? 1 : length <= 1100 ? 7 : 30
@@ -44,18 +44,22 @@ public struct Plot: Hashable, Sendable {
         recorded = values.count
         usual = values.isEmpty ? nil : typical(values)
         lowest = values.min(); highest = values.max()
-        axis = Self.axis((self.points + before).compactMap(\.value), metric, band)
+        axis = Self.axis((self.points + before).compactMap(\.value), format ?? ValueFormat(metric), band)
     }
 
     /// Shows the guideline only when it is close enough not to flatten the readings.
-    static func axis(_ values: [Double], _ metric: Metric, _ band: GuidelineBand?) -> ChartAxis {
+    static func axis(_ values: [Double], _ format: ValueFormat, _ band: GuidelineBand?) -> ChartAxis {
+        let metric = format.metric
         var low = values.min() ?? band?.low ?? 0, high = values.max() ?? band?.high ?? 1
         if metric.rule == .total { low = min(0, low) }
         let least = max(4 * metric.smallestChange.size(from: high), (high - low))
         for edge in [band?.low, band?.high].compactMap({ $0 }) where max(high, edge) - min(low, edge) <= 3 * least {
             low = min(low, edge); high = max(high, edge)
         }
-        return ChartAxis(low: low, high: high, durations: metric.unit == .minutes)
+        // Marks are round in the unit on screen, then turned back into the stored unit.
+        var axis = ChartAxis(low: format.shown(low), high: format.shown(high), durations: format.isDuration)
+        axis.low = format.stored(axis.low); axis.high = format.stored(axis.high); axis.marks = axis.marks.map(format.stored)
+        return axis
     }
 
     public var gaps: [ClosedRange<Day>] {

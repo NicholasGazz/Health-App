@@ -30,6 +30,26 @@ public enum AppleType: Hashable, Sendable {
     public enum Counting: Hashable, Sendable { case times, minutes }
 }
 
+extension AppleType {
+    /// Such as HKQuantityTypeIdentifierStepCount.
+    public var identifier: String {
+        let (prefix, name) = switch self {
+        case .quantity(let name, _, _): ("HKQuantityTypeIdentifier", name)
+        case .category(let name, _): ("HKCategoryTypeIdentifier", name)
+        case .sleep: ("HKCategoryTypeIdentifier", "sleepAnalysis")
+        }
+        return prefix + (name.hasPrefix("vo2") ? "VO2" + name.dropFirst(3) : name.prefix(1).uppercased() + name.dropFirst())
+    }
+    /// False for entries that say a symptom was absent or a stand hour was missed.
+    public static func happened(_ name: String, value: Int) -> Bool {
+        switch name {
+        case "menstrualFlow": value != 5
+        case "mindfulSession", "handwashingEvent", "toothbrushingEvent", "intermenstrualBleeding": true
+        default: value != 1
+        }
+    }
+}
+
 public struct Metric: Hashable, Sendable, Identifiable {
     /// How a day's readings become one number.
     public enum DailyRule: Hashable, Sendable {

@@ -46,3 +46,18 @@ import Testing
         #expect(days.map(\.day) == [Day(2026, 6, 1)])
     }
 }
+
+@Suite struct AppleNameTests {
+    @Test func identifiersMatchApples() {
+        #expect(Metric.steps.apple?.identifier == "HKQuantityTypeIdentifierStepCount")
+        #expect(Metric.cardioFitness.apple?.identifier == "HKQuantityTypeIdentifierVO2Max")
+        #expect(Metric.byID["headache"]!.apple?.identifier == "HKCategoryTypeIdentifierHeadache")
+    }
+    @Test func entriesThatSayNothingHappenedAreNotCounted() {
+        // Apple's values: severity 1 is "not present", appetite 1 is "no change", stand hour 1 is "idle", flow 5 is "none".
+        #expect(AppleType.happened("headache", value: 2) && !AppleType.happened("headache", value: 1))
+        #expect(!AppleType.happened("appetiteChanges", value: 1) && !AppleType.happened("appleStandHour", value: 1))
+        #expect(!AppleType.happened("menstrualFlow", value: 5) && AppleType.happened("menstrualFlow", value: 1))
+        #expect(AppleType.happened("mindfulSession", value: 0) && AppleType.happened("fainting", value: 0))
+    }
+}

@@ -119,7 +119,7 @@ extension AppModel {
         return remembered("plot \(id.rawValue) \(timeframe.rawValue) \(end.ordinal)") {
             let guide = self.guideline(id)
             let band = guide?.band ?? guide?.typical.map { GuidelineBand(low: $0.lowerBound, high: $0.upperBound) }
-            return Plot(series, metric: metric, timeframe: timeframe, end: end, band: band)
+            return Plot(series, metric: metric, timeframe: timeframe, end: end, band: band, format: self.format(metric))
         }
     }
 

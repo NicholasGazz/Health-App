@@ -42,6 +42,13 @@ import Testing
         #expect(far.axis.high < 90)
     }
 
+    @Test func axisMarksAreRoundInTheUnitShown() {
+        let pounds = ValueFormat(.weight, unit: "lb")
+        let p = Plot(series(30) { 78 + Double($0 % 3) }, metric: .weight, timeframe: .month, end: end, band: nil, format: pounds)
+        #expect(p.axis.marks.map(pounds.axis).allSatisfy { !$0.contains(".") })
+        #expect(p.axis.low <= 78 && p.axis.high >= 80)
+    }
+
     @Test func totalsStartAtZero() {
         #expect(Plot(series(30) { _ in 9000 }, metric: .steps, timeframe: .month, end: end, band: nil).axis.low == 0)
     }

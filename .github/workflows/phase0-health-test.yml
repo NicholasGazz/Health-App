@@ -1,9 +1,12 @@
 name: Phase 0 Health access test
 
+# macOS minutes are billed on private repositories, so documentation changes do not
+# trigger a build.
 on:
   push:
     paths:
       - "phase0/HealthAccessTest/**"
+      - "!phase0/**/*.md"
       - ".github/workflows/phase0-health-test.yml"
   workflow_dispatch:
 

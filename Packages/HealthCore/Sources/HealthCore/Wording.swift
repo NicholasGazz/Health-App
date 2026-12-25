@@ -56,7 +56,7 @@ public struct ValueFormat: Hashable, Sendable {
         switch style {
         case .clock, .duration: Self.duration(abs(change)).text
         case .plain:
-            Parts(number: Self.number(abs(unit.shownChange(change)), changeDecimals(change)), unit: unit.symbol).text
+            Parts(number: changeNumber(abs(unit.shownChange(change))), unit: unit.symbol).text
         }
     }
     public func change(_ change: Double) -> String {
@@ -64,7 +64,11 @@ public struct ValueFormat: Hashable, Sendable {
         guard size.contains(where: { $0.isNumber && $0 != "0" }) else { return size }
         return (change > 0 ? "+" : "−") + size
     }
-    private func changeDecimals(_ change: Double) -> Int { decimals == 0 && abs(unit.shownChange(change)) < 100 && metric.rule != .total ? 1 : decimals }
+    private func changeNumber(_ size: Double) -> String {
+        guard decimals == 0, size < 100, metric.rule != .total else { return Self.number(size, decimals) }
+        let text = Self.number(size, 1)
+        return text.hasSuffix(".0") ? String(text.dropLast(2)) : text
+    }
 
     /// Reads a typed number back into the stored unit.
     public func stored(_ shown: Double) -> Double { unit.stored(shown) }

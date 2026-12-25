@@ -24,7 +24,7 @@ import Testing
         #expect(ValueFormat(.bedtime).change(35) == "+35 min")
         #expect(ValueFormat(.restingHeartRate).change(1.24) == "+1.2 bpm")
         #expect(ValueFormat(.steps).change(-812) == "−812")
-        #expect(ValueFormat(.restingHeartRate).change(0.01) == "0.0 bpm")
+        #expect(ValueFormat(.restingHeartRate).change(0.01) == "0 bpm")
     }
 
     @Test func followsTheUnitAndRoundingYouChose() {
@@ -53,7 +53,7 @@ import Testing
         #expect(text(.restingHeartRate, .change(shifted: nil), .early, 2.4, days: 14, before: 14).sentence == "Resting heart rate is up 2.4 bpm on the fortnight before.")
         #expect(text(.sleep, .jump, .early, -150, days: 1, before: 28).sentence == "Last night’s sleep was 2 h 30 min shorter than your usual.")
         #expect(text(.bedtime, .jump, .early, 74, days: 1, before: 28).sentence == "Last night’s bedtime was 1 h 14 min later than your usual.")
-        #expect(text(.restingHeartRate, .jump, .early, 9, days: 1, before: 28).sentence == "Resting heart rate was 9.0 bpm higher than your usual.")
+        #expect(text(.restingHeartRate, .jump, .early, 9, days: 1, before: 28).sentence == "Resting heart rate was 9 bpm higher than your usual.")
         #expect(text(.weight, .run(days: 6), .early, -0.8, days: 7).sentence == "Weight has fallen for 6 recorded days in a row.")
         #expect(text(.steps, .moreVariable(times: 1.8), .early, 900, days: 30, before: 30).sentence == "Steps have varied more from day to day than usual.")
         #expect(text(.restingHeartRate, .drift(perWeek: -0.1), .established, -4.1, days: 365).sentence == "Resting heart rate has drifted down by about 4.1 bpm over the year.")

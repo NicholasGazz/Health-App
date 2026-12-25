@@ -1,0 +1,2633 @@
+{
+ "sleep": {
+  "what": "Time asleep, not time in bed. Sleeping too little for months is linked with poorer heart health, mood and concentration.",
+  "how": "Your watch estimates sleep from movement and heart rate. Total sleep is reasonably good. Short wake-ups are often missed, so real sleep may be a little less.",
+  "lower": [
+   "Late caffeine, alcohol or a heavy meal",
+   "Illness, stress or travel",
+   "Bright screens and irregular hours"
+  ],
+  "higher": [
+   "A steady schedule",
+   "Daylight early in the day",
+   "Regular exercise"
+  ],
+  "act": [
+   "Move bedtime 30 minutes earlier for one week.",
+   "Keep the same wake time, including days off.",
+   "Stop caffeine after lunch and see whether you fall asleep faster."
+  ],
+  "doctor": "If you regularly sleep under 6 hours without choosing to, snore loudly or stop breathing in your sleep, or feel sleepy while driving."
+ },
+ "bedtime": {
+  "what": "When you fell asleep. Going to sleep at a similar time each night helps your body clock, which affects how well you sleep.",
+  "how": "This is the first sleep your watch recorded, so lying awake first is not counted.",
+  "lower": [
+   "An early start the next day",
+   "A tiring day"
+  ],
+  "higher": [
+   "Late screens, work or socialising",
+   "Caffeine or a late nap",
+   "Travel across time zones"
+  ],
+  "act": [
+   "Pick a bedtime you can keep most nights, within about 30 minutes.",
+   "Dim lights and put your phone away in the hour before it."
+  ],
+  "doctor": "If you cannot fall asleep at a normal hour for weeks and it affects your days."
+ },
+ "wakeTime": {
+  "what": "When you last woke up. A steady wake time is the strongest anchor for your body clock.",
+  "how": "This is the end of the last sleep your watch recorded.",
+  "lower": [
+   "Early light, noise or an alarm",
+   "Alcohol the night before"
+  ],
+  "higher": [
+   "A late night",
+   "Catching up on lost sleep"
+  ],
+  "act": [
+   "Keep your wake time within about 30 minutes, including days off.",
+   "Get outside light soon after you wake."
+  ],
+  "doctor": "If you wake very early most days, cannot get back to sleep and feel low or worn out."
+ },
+ "timeAwake": {
+  "what": "Minutes awake between falling asleep and getting up. Brief wake-ups are normal.",
+  "how": "Watches often miss short wake-ups while you lie still, so the real figure is usually higher.",
+  "lower": [
+   "A cool, dark, quiet room",
+   "Regular hours"
+  ],
+  "higher": [
+   "Alcohol, caffeine or a full bladder",
+   "Heat, noise or pain",
+   "Stress"
+  ],
+  "act": [
+   "Keep the bedroom cool and dark.",
+   "Avoid alcohol close to bedtime.",
+   "If you lie awake for about 20 minutes, get up and do something quiet until you feel sleepy."
+  ],
+  "doctor": "If you wake often gasping, or are awake for long periods most nights."
+ },
+ "deepSleep": {
+  "what": "Deep sleep is the hardest to wake from and is thought to support physical recovery. Most of it comes early in the night.",
+  "how": "Sleep stages are the least certain thing your watch records. Compare weeks, not single nights.",
+  "lower": [
+   "Short or broken sleep",
+   "Alcohol",
+   "Getting older, for deep sleep"
+  ],
+  "higher": [
+   "Enough total sleep",
+   "A regular schedule"
+  ],
+  "act": [
+   "There is no target to chase. Aim for enough total sleep at regular hours."
+  ],
+  "doctor": "If you regularly sleep under 6 hours without choosing to, snore loudly or stop breathing in your sleep, or feel sleepy while driving."
+ },
+ "coreSleep": {
+  "what": "Apple’s name for lighter sleep. It normally makes up about half of the night or more.",
+  "how": "Sleep stages are the least certain thing your watch records. Compare weeks, not single nights.",
+  "lower": [
+   "Short or broken sleep",
+   "Alcohol",
+   "Getting older, for deep sleep"
+  ],
+  "higher": [
+   "Enough total sleep",
+   "A regular schedule"
+  ],
+  "act": [
+   "There is no target to chase. Aim for enough total sleep at regular hours."
+  ],
+  "doctor": "If you regularly sleep under 6 hours without choosing to, snore loudly or stop breathing in your sleep, or feel sleepy while driving."
+ },
+ "remSleep": {
+  "what": "The stage with most dreaming, thought to support memory and mood. Most of it comes late in the night.",
+  "how": "Sleep stages are the least certain thing your watch records. Compare weeks, not single nights.",
+  "lower": [
+   "Short or broken sleep",
+   "Alcohol",
+   "Getting older, for deep sleep"
+  ],
+  "higher": [
+   "Enough total sleep",
+   "A regular schedule"
+  ],
+  "act": [
+   "There is no target to chase. Aim for enough total sleep at regular hours."
+  ],
+  "doctor": "If you regularly sleep under 6 hours without choosing to, snore loudly or stop breathing in your sleep, or feel sleepy while driving."
+ },
+ "wristTemperature": {
+  "what": "The skin temperature of your wrist while you sleep. It can shift with illness, the menstrual cycle, alcohol or a warm room.",
+  "how": "Your watch samples it overnight. It is not the same as body temperature and cannot show a fever.",
+  "lower": [
+   "A cool room",
+   "Loose bedding"
+  ],
+  "higher": [
+   "Illness",
+   "Alcohol",
+   "A warm room or heavy bedding",
+   "The second half of a menstrual cycle"
+  ],
+  "act": [
+   "Look for several nights away from your usual, not one."
+  ],
+  "doctor": "If you feel unwell. Use a thermometer to check for fever."
+ },
+ "breathingDisturbances": {
+  "what": "How often your breathing was briefly interrupted during sleep. Frequent interruptions can be a sign of sleep apnoea.",
+  "how": "Your watch infers it from small wrist movements. Apple Health decides whether the pattern is elevated.",
+  "lower": [
+   "Sleeping on your side",
+   "Less alcohol"
+  ],
+  "higher": [
+   "Alcohol",
+   "Sleeping on your back",
+   "A blocked nose or illness"
+  ],
+  "act": [
+   "Look at the pattern over a month.",
+   "Sleep on your side and avoid alcohol before bed."
+  ],
+  "doctor": "If Apple Health reports elevated disturbances, or if you snore loudly, gasp at night or feel sleepy during the day."
+ },
+ "restingHeartRate": {
+  "what": "How many times your heart beats each minute at rest. A lower figure often goes with better fitness.",
+  "how": "Your watch works it out from quiet moments through the day. It is usually close to a chest strap when you are still.",
+  "lower": [
+   "Better aerobic fitness",
+   "Good sleep",
+   "Some medicines"
+  ],
+  "higher": [
+   "Illness or fever",
+   "Alcohol, caffeine or smoking",
+   "Stress, heat or poor sleep",
+   "Hard training in recent days"
+  ],
+  "act": [
+   "Build up to 30 minutes of brisk activity on most days.",
+   "If it is above your usual, take the day easier and sleep well."
+  ],
+  "doctor": "If it stays above 100 at rest, or if you have an irregular pulse, dizziness or fainting. Call 000 for chest pain or trouble breathing."
+ },
+ "overnightHRV": {
+  "what": "The small differences in time between heartbeats while you sleep. Higher usually means your body is more rested, but healthy people differ widely.",
+  "how": "Your watch takes short samples, so single readings jump around a lot. Weekly averages are much more useful. Figures from other brands are not comparable.",
+  "lower": [
+   "Alcohol",
+   "Illness",
+   "Hard training",
+   "Short or late sleep",
+   "Stress"
+  ],
+  "higher": [
+   "Regular sleep",
+   "Steady aerobic exercise",
+   "Less alcohol"
+  ],
+  "act": [
+   "Follow your own direction over weeks, not one night.",
+   "Keep sleep times regular and limit alcohol."
+  ],
+  "doctor": "HRV alone is not a reason to see a doctor. See one if you feel unwell or have palpitations."
+ },
+ "allDayHRV": {
+  "what": "The small differences in time between heartbeats across the whole day.",
+  "how": "Your watch takes short samples, so single readings jump around a lot. Weekly averages are much more useful. Figures from other brands are not comparable.",
+  "lower": [
+   "Stress and illness",
+   "Alcohol",
+   "Hard training",
+   "Getting older"
+  ],
+  "higher": [
+   "Regular sleep",
+   "Steady aerobic exercise"
+  ],
+  "act": [
+   "Look at months, not days."
+  ],
+  "doctor": "HRV alone is not a reason to see a doctor. See one if you feel unwell or have palpitations."
+ },
+ "heartRate": {
+  "what": "How fast your heart was beating through the day, averaged. The low and high show the range.",
+  "how": "Your watch reads light through the skin. Tattoos, a loose band or cold skin can make it wrong.",
+  "lower": [
+   "Rest and sleep",
+   "Better fitness"
+  ],
+  "higher": [
+   "Exercise",
+   "Stress, caffeine or heat",
+   "Illness"
+  ],
+  "act": [
+   "Wear the watch snugly above the wrist bone.",
+   "Look at resting heart rate for a fairer comparison."
+  ],
+  "doctor": "If it stays above 100 at rest, or if you have an irregular pulse, dizziness or fainting. Call 000 for chest pain or trouble breathing."
+ },
+ "walkingHeartRate": {
+  "what": "Your average heart rate during steady walks. If it falls at the same pace, your fitness is probably improving.",
+  "how": "Your watch picks out steady walks by itself. Hills, heat and pace all change it.",
+  "lower": [
+   "Better fitness",
+   "A slower pace"
+  ],
+  "higher": [
+   "Hills, heat or a faster pace",
+   "Illness or poor sleep"
+  ],
+  "act": [
+   "Walk a similar route at a similar pace if you want to compare."
+  ],
+  "doctor": "If it stays above 100 at rest, or if you have an irregular pulse, dizziness or fainting. Call 000 for chest pain or trouble breathing."
+ },
+ "heartRateRecovery": {
+  "what": "How far your heart rate falls in the first minute after exercise. A larger drop is generally a sign of fitness.",
+  "how": "It is only meaningful after hard exercise. An easy workout gives a low figure that means little.",
+  "lower": [
+   "An easy workout",
+   "Fatigue, heat or illness"
+  ],
+  "higher": [
+   "Better aerobic fitness",
+   "Stopping suddenly after a hard effort"
+  ],
+  "act": [
+   "Compare it only between similar hard sessions."
+  ],
+  "doctor": "If it stays low after hard efforts and you feel unusually breathless or tired."
+ },
+ "systolic": {
+  "what": "The pressure in your arteries as the heart beats (upper number) and rests (lower number). High pressure over years raises the risk of heart attack, stroke and kidney disease.",
+  "how": "It needs an upper arm cuff. Sit quietly for 5 minutes, feet flat, arm supported, and take two readings.",
+  "lower": [
+   "Regular exercise",
+   "Less salt and alcohol",
+   "Losing weight if you carry extra"
+  ],
+  "higher": [
+   "Stress, caffeine or smoking just before",
+   "A full bladder or talking",
+   "Salt and alcohol",
+   "A cuff that is too small"
+  ],
+  "act": [
+   "Measure at the same time of day for a week and look at the average.",
+   "Cut back on salty packaged food.",
+   "Do not change medicines without your doctor."
+  ],
+  "doctor": "If readings stay at 140/90 or more over several days. Call 000 for chest pain, trouble breathing, weakness or trouble speaking."
+ },
+ "diastolic": {
+  "what": "The pressure in your arteries as the heart beats (upper number) and rests (lower number). High pressure over years raises the risk of heart attack, stroke and kidney disease.",
+  "how": "It needs an upper arm cuff. Sit quietly for 5 minutes, feet flat, arm supported, and take two readings.",
+  "lower": [
+   "Regular exercise",
+   "Less salt and alcohol",
+   "Losing weight if you carry extra"
+  ],
+  "higher": [
+   "Stress, caffeine or smoking just before",
+   "A full bladder or talking",
+   "Salt and alcohol",
+   "A cuff that is too small"
+  ],
+  "act": [
+   "Measure at the same time of day for a week and look at the average.",
+   "Cut back on salty packaged food.",
+   "Do not change medicines without your doctor."
+  ],
+  "doctor": "If readings stay at 140/90 or more over several days. Call 000 for chest pain, trouble breathing, weakness or trouble speaking."
+ },
+ "afibBurden": {
+  "what": "An estimate of how much time your heart spent in atrial fibrillation, for people already diagnosed with it.",
+  "how": "Apple Health calculates it only if you turned on AFib History. It is an estimate and cannot rule AFib out.",
+  "lower": [
+   "Follow your care plan"
+  ],
+  "higher": [
+   "Alcohol",
+   "Poor sleep or sleep apnoea",
+   "Stress or illness"
+  ],
+  "act": [
+   "Share the trend with your doctor."
+  ],
+  "doctor": "If it rises, or if you have palpitations. Call 000 for chest pain, fainting or signs of stroke."
+ },
+ "cardioFitness": {
+  "what": "An estimate of VO2 max, the most oxygen your body can use during hard exercise. Higher fitness is strongly linked with better long-term health.",
+  "how": "Your watch estimates it from outdoor walks, runs and hikes. In one small study Apple Watch read about 6 too low on average, so the direction matters more than the number.",
+  "lower": [
+   "Time off exercise",
+   "Illness",
+   "Heat, hills or a heavy load during a walk"
+  ],
+  "higher": [
+   "Regular brisk or hard sessions",
+   "Losing weight if you carry extra"
+  ],
+  "act": [
+   "Add two or three brisk sessions a week, built up slowly.",
+   "Once that feels comfortable, include some short harder efforts."
+  ],
+  "doctor": "Before starting hard exercise if you have a heart condition or have been inactive for a long time."
+ },
+ "peripheralPerfusion": {
+  "what": "How strong the blood flow is at the point being measured, usually a fingertip.",
+  "how": "It comes from a pulse oximeter. Cold hands lower it.",
+  "lower": [
+   "Cold hands",
+   "A loose sensor"
+  ],
+  "higher": [
+   "Warm hands"
+  ],
+  "act": [
+   "Warm your hands and measure again."
+  ],
+  "doctor": "If your fingers are often cold, pale or numb."
+ },
+ "steps": {
+  "what": "How much you walked. Walking more is linked with better heart health, mood and sleep.",
+  "how": "Your phone and watch both count. The app matches them up so nothing is counted twice. Time without either is missed.",
+  "lower": [
+   "Desk days and driving",
+   "Leaving your phone and watch off"
+  ],
+  "higher": [
+   "Walking short trips",
+   "Errands and active hobbies"
+  ],
+  "act": [
+   "Add a 10 minute walk after one meal a day.",
+   "Get off one stop early or park further away."
+  ],
+  "doctor": "If walking brings on chest pain, breathlessness or leg pain that stops when you rest."
+ },
+ "distance": {
+  "what": "How far you walked and ran.",
+  "how": "Outdoors your device uses GPS. Indoors it estimates from steps and stride.",
+  "lower": [
+   "Desk days",
+   "Not wearing your watch"
+  ],
+  "higher": [
+   "Longer walks and runs"
+  ],
+  "act": [
+   "Increase weekly distance slowly, by about a tenth at a time."
+  ],
+  "doctor": "If walking brings on chest pain, breathlessness or leg pain that stops when you rest."
+ },
+ "activeEnergy": {
+  "what": "Energy used by moving, on top of what your body needs at rest.",
+  "how": "Your watch estimates it from movement, heart rate and your height, weight, age and sex. It can be well off for any one day, so compare weeks.",
+  "lower": [
+   "Rest days",
+   "Not wearing your watch"
+  ],
+  "higher": [
+   "Workouts and brisk walking",
+   "A physical job"
+  ],
+  "act": [
+   "Use it to compare your own weeks, not to decide how much to eat."
+  ],
+  "doctor": "Before a big change in exercise if you have a health condition."
+ },
+ "restingEnergy": {
+  "what": "Energy your body uses to keep running at rest.",
+  "how": "It is calculated from your height, weight, age and sex, not measured.",
+  "lower": [
+   "Losing weight",
+   "Getting older"
+  ],
+  "higher": [
+   "More muscle",
+   "A larger body"
+  ],
+  "act": [
+   "There is nothing to act on here."
+  ],
+  "doctor": "There is no need to see a doctor about this figure alone."
+ },
+ "exercise": {
+  "what": "Minutes of movement at a brisk pace or harder. Half an hour on most days is a common guideline.",
+  "how": "Your watch counts a minute when your heart rate or movement reaches a brisk walk.",
+  "lower": [
+   "Desk days",
+   "Gentle walking, which may not count"
+  ],
+  "higher": [
+   "Brisk walks, sport and workouts"
+  ],
+  "act": [
+   "Split it into three 10 minute blocks if that is easier.",
+   "Walk fast enough that talking takes some effort."
+  ],
+  "doctor": "Before hard exercise if you have a heart condition or have been inactive for a long time."
+ },
+ "moveTime": {
+  "what": "Minutes of movement at a brisk pace or harder. Half an hour on most days is a common guideline.",
+  "how": "Your watch counts a minute when your heart rate or movement reaches a brisk walk.",
+  "lower": [
+   "Desk days",
+   "Gentle walking, which may not count"
+  ],
+  "higher": [
+   "Brisk walks, sport and workouts"
+  ],
+  "act": [
+   "Split it into three 10 minute blocks if that is easier.",
+   "Walk fast enough that talking takes some effort."
+  ],
+  "doctor": "Before hard exercise if you have a heart condition or have been inactive for a long time."
+ },
+ "standTime": {
+  "what": "How often you got up during the day. Long unbroken sitting is linked with poorer health.",
+  "how": "Your watch counts an hour when you stood and moved for at least a minute.",
+  "lower": [
+   "Long meetings, driving or desk work"
+  ],
+  "higher": [
+   "Short breaks to walk around"
+  ],
+  "act": [
+   "Stand up and move for a minute or two each hour."
+  ],
+  "doctor": "If standing makes you dizzy or faint."
+ },
+ "standHours": {
+  "what": "How often you got up during the day. Long unbroken sitting is linked with poorer health.",
+  "how": "Your watch counts an hour when you stood and moved for at least a minute.",
+  "lower": [
+   "Long meetings, driving or desk work"
+  ],
+  "higher": [
+   "Short breaks to walk around"
+  ],
+  "act": [
+   "Stand up and move for a minute or two each hour."
+  ],
+  "doctor": "If standing makes you dizzy or faint."
+ },
+ "flights": {
+  "what": "Floors climbed, at about 3 metres each.",
+  "how": "It uses air pressure and movement. Lifts and escalators are not counted.",
+  "lower": [
+   "Lifts and escalators"
+  ],
+  "higher": [
+   "Stairs and hills"
+  ],
+  "act": [
+   "Take the stairs for one or two floors."
+  ],
+  "doctor": "If climbing one flight leaves you very breathless or brings on chest pain."
+ },
+ "cyclingDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "swimmingDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "downhillDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "crossCountryDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "paddleDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "rowingDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "skatingDistance": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "swimmingStrokes": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "runningSpeed": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "runningPower": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "runningStride": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "runningGroundContact": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "runningOscillation": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "cyclingSpeed": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "cyclingPower": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "cyclingCadence": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "cyclingThreshold": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "crossCountrySpeed": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "paddleSpeed": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "rowingSpeed": {
+  "what": "A measurement from your workouts.",
+  "how": "Your watch or a sensor records it while a workout is running.",
+  "lower": [
+   "Fatigue, heat or time off"
+  ],
+  "higher": [
+   "Regular training",
+   "Rest and good sleep"
+  ],
+  "act": [
+   "Compare it between similar sessions.",
+   "Change one thing at a time."
+  ],
+  "doctor": "If exercise brings on chest pain, fainting or unusual breathlessness."
+ },
+ "workoutEffort": {
+  "what": "How hard your activity felt or was estimated to be.",
+  "how": "You rate workouts yourself, or your watch estimates them from heart rate and your details.",
+  "lower": [
+   "Easy days"
+  ],
+  "higher": [
+   "Hard sessions, heat or poor sleep"
+  ],
+  "act": [
+   "Follow a hard day with an easier one."
+  ],
+  "doctor": "If ordinary activity feels much harder than usual for more than a week or two."
+ },
+ "estimatedEffort": {
+  "what": "How hard your activity felt or was estimated to be.",
+  "how": "You rate workouts yourself, or your watch estimates them from heart rate and your details.",
+  "lower": [
+   "Easy days"
+  ],
+  "higher": [
+   "Hard sessions, heat or poor sleep"
+  ],
+  "act": [
+   "Follow a hard day with an easier one."
+  ],
+  "doctor": "If ordinary activity feels much harder than usual for more than a week or two."
+ },
+ "physicalEffort": {
+  "what": "How hard your activity felt or was estimated to be.",
+  "how": "You rate workouts yourself, or your watch estimates them from heart rate and your details.",
+  "lower": [
+   "Easy days"
+  ],
+  "higher": [
+   "Hard sessions, heat or poor sleep"
+  ],
+  "act": [
+   "Follow a hard day with an easier one."
+  ],
+  "doctor": "If ordinary activity feels much harder than usual for more than a week or two."
+ },
+ "weight": {
+  "what": "Your body weight. It moves by a kilogram or more from day to day because of water, food and salt.",
+  "how": "Home scales are fairly consistent. Weigh at the same time of day, on the same hard floor.",
+  "lower": [
+   "Eating less than you use",
+   "Illness",
+   "Water loss after exercise"
+  ],
+  "higher": [
+   "Eating more than you use",
+   "Salty meals and more water",
+   "Some medicines"
+  ],
+  "act": [
+   "Follow the weekly average, not single days.",
+   "For slow loss, aim for small lasting changes in food and activity."
+  ],
+  "doctor": "If you lose weight without trying, or gain quickly with swelling or breathlessness."
+ },
+ "bodyMassIndex": {
+  "what": "Weight compared with height. It is a rough guide for groups of people and says nothing about muscle or where fat sits.",
+  "how": "It is calculated from your weight and height. It suits muscular people, older people and some ethnic groups less well.",
+  "lower": [
+   "Losing weight"
+  ],
+  "higher": [
+   "Gaining fat or muscle"
+  ],
+  "act": [
+   "Read it together with your waist measurement."
+  ],
+  "doctor": "If it is outside the guideline and you want help, or you are losing weight without trying."
+ },
+ "waist": {
+  "what": "Your waist size, a guide to fat around the organs. That kind of fat is linked with heart disease and type 2 diabetes.",
+  "how": "Measure halfway between your lowest rib and the top of your hip bone, after breathing out.",
+  "lower": [
+   "Losing weight",
+   "Regular exercise"
+  ],
+  "higher": [
+   "Gaining weight",
+   "Measuring after a meal or higher up"
+  ],
+  "act": [
+   "Measure every week or two at the same spot.",
+   "Build up brisk activity and cut back on alcohol and sugary drinks."
+  ],
+  "doctor": "If it is in the higher range, to check blood pressure, glucose and cholesterol."
+ },
+ "hip": {
+  "what": "Your hip size at the widest point. It is used with waist to describe body shape.",
+  "how": "Measure around the widest part of your hips with the tape level.",
+  "lower": [
+   "Losing weight"
+  ],
+  "higher": [
+   "Gaining weight or muscle"
+  ],
+  "act": [
+   "Measure every few weeks at the same spot."
+  ],
+  "doctor": "There is no need to see a doctor about this figure alone."
+ },
+ "bodyFat": {
+  "what": "An estimate of how much of your body is fat and how much is everything else.",
+  "how": "Home scales pass a tiny current through you. Water, food and exercise change it, and scales differ by several points.",
+  "lower": [
+   "Water loss, for body fat scales"
+  ],
+  "higher": [
+   "Eating, drinking or exercising just before"
+  ],
+  "act": [
+   "Measure at the same time of day and follow months, not days.",
+   "Strength training twice a week helps keep muscle."
+  ],
+  "doctor": "If you lose weight or strength without trying."
+ },
+ "leanMass": {
+  "what": "An estimate of how much of your body is fat and how much is everything else.",
+  "how": "Home scales pass a tiny current through you. Water, food and exercise change it, and scales differ by several points.",
+  "lower": [
+   "Water loss, for body fat scales"
+  ],
+  "higher": [
+   "Eating, drinking or exercising just before"
+  ],
+  "act": [
+   "Measure at the same time of day and follow months, not days.",
+   "Strength training twice a week helps keep muscle."
+  ],
+  "doctor": "If you lose weight or strength without trying."
+ },
+ "height": {
+  "what": "Your height.",
+  "how": "Measure without shoes against a wall.",
+  "lower": [
+   "Getting older"
+  ],
+  "higher": [
+   "Growing"
+  ],
+  "act": [
+   "Update it if it changes, because other figures use it."
+  ],
+  "doctor": "If you have become noticeably shorter, which can be a sign of bone loss."
+ },
+ "respiratoryRate": {
+  "what": "Breaths each minute while you sleep. It is usually very steady, so a change stands out.",
+  "how": "Your watch infers it from small wrist movements overnight.",
+  "lower": [
+   "Rest and better fitness"
+  ],
+  "higher": [
+   "Illness or fever",
+   "Alcohol",
+   "High altitude"
+  ],
+  "act": [
+   "If it is above your usual for several nights, check how you feel."
+  ],
+  "doctor": "If you are breathless at rest. Call 000 if you struggle to breathe or speak."
+ },
+ "bloodOxygen": {
+  "what": "How much oxygen your blood is carrying.",
+  "how": "Watch readings can be about 4 points out. Cold hands, movement and a loose band lower them. Skin tone can also affect accuracy.",
+  "lower": [
+   "High altitude",
+   "Lung or heart illness",
+   "A cold wrist or a loose band"
+  ],
+  "higher": [
+   "Rest and a warm, still arm"
+  ],
+  "act": [
+   "Sit still, warm your hand and measure again before worrying."
+  ],
+  "doctor": "If it stays at 94% or lower. Get urgent care under 90%, or call 000 if you struggle to breathe."
+ },
+ "sixMinuteWalk": {
+  "what": "An estimate of how far you could walk in 6 minutes on flat ground.",
+  "how": "Your watch estimates it from everyday walking. It is not the same as a clinic test.",
+  "lower": [
+   "Illness or time off"
+  ],
+  "higher": [
+   "Regular walking"
+  ],
+  "act": [
+   "Walk a little further each week."
+  ],
+  "doctor": "If you can walk noticeably less than a few months ago."
+ },
+ "forcedVitalCapacity": {
+  "what": "How much or how fast you can blow air out. People with asthma or other lung conditions use it to follow their condition.",
+  "how": "It comes from a spirometer or peak flow meter. Technique matters a great deal.",
+  "lower": [
+   "Asthma flaring up",
+   "Smoke, pollen or infection"
+  ],
+  "higher": [
+   "Good technique",
+   "Medicine taken as prescribed"
+  ],
+  "act": [
+   "Take the best of three blows at the same time each day."
+  ],
+  "doctor": "Follow your asthma or lung plan. Call 000 if you struggle to breathe or your reliever is not helping."
+ },
+ "forcedExpiratoryVolume": {
+  "what": "How much or how fast you can blow air out. People with asthma or other lung conditions use it to follow their condition.",
+  "how": "It comes from a spirometer or peak flow meter. Technique matters a great deal.",
+  "lower": [
+   "Asthma flaring up",
+   "Smoke, pollen or infection"
+  ],
+  "higher": [
+   "Good technique",
+   "Medicine taken as prescribed"
+  ],
+  "act": [
+   "Take the best of three blows at the same time each day."
+  ],
+  "doctor": "Follow your asthma or lung plan. Call 000 if you struggle to breathe or your reliever is not helping."
+ },
+ "peakFlow": {
+  "what": "How much or how fast you can blow air out. People with asthma or other lung conditions use it to follow their condition.",
+  "how": "It comes from a spirometer or peak flow meter. Technique matters a great deal.",
+  "lower": [
+   "Asthma flaring up",
+   "Smoke, pollen or infection"
+  ],
+  "higher": [
+   "Good technique",
+   "Medicine taken as prescribed"
+  ],
+  "act": [
+   "Take the best of three blows at the same time each day."
+  ],
+  "doctor": "Follow your asthma or lung plan. Call 000 if you struggle to breathe or your reliever is not helping."
+ },
+ "inhalerUses": {
+  "what": "How often you used an inhaler.",
+  "how": "It is logged by you or by a connected inhaler.",
+  "lower": [
+   "Good control"
+  ],
+  "higher": [
+   "Pollen, smoke, cold air or infection"
+  ],
+  "act": [
+   "Note what set it off.",
+   "Do not change medicines without your doctor."
+  ],
+  "doctor": "Follow your asthma or lung plan. Call 000 if you struggle to breathe or your reliever is not helping. See your doctor if you need your reliever more than twice a week."
+ },
+ "bodyTemperature": {
+  "what": "Your body temperature. The average by mouth is about 36.5 °C and it is lowest early in the morning.",
+  "how": "It depends on the thermometer and where you measure. Wait 20 minutes after hot or cold drinks.",
+  "lower": [
+   "Early morning",
+   "Cold surroundings"
+  ],
+  "higher": [
+   "Infection",
+   "Exercise, heat or hot drinks"
+  ],
+  "act": [
+   "Measure again after 20 minutes of rest.",
+   "Rest and drink fluids if you have a fever."
+  ],
+  "doctor": "If a fever lasts more than 3 days or you feel very unwell. Call 000 for confusion, a stiff neck, trouble breathing or a rash that does not fade when pressed."
+ },
+ "bloodGlucose": {
+  "what": "The amount of sugar in your blood. It rises after eating.",
+  "how": "It comes from a finger prick or a sensor under the skin. Sensors lag behind by some minutes.",
+  "lower": [
+   "Exercise",
+   "Insulin and some medicines",
+   "Skipping meals"
+  ],
+  "higher": [
+   "Carbohydrate",
+   "Illness or stress",
+   "Missed medicines"
+  ],
+  "act": [
+   "Follow the targets your care team set.",
+   "Do not change medicines without your doctor."
+  ],
+  "doctor": "If readings are often outside your targets, or you are very thirsty and passing a lot of urine. Call 000 if someone with low glucose is drowsy or cannot swallow."
+ },
+ "insulin": {
+  "what": "Insulin delivered, in units.",
+  "how": "It is logged by you or by a pump.",
+  "lower": [
+   "Following your plan"
+  ],
+  "higher": [
+   "Following your plan"
+  ],
+  "act": [
+   "Talk to your care team about doses. This app never suggests a change."
+  ],
+  "doctor": "If you are unsure about a dose. Call 000 if someone with low glucose is drowsy or cannot swallow."
+ },
+ "bloodAlcohol": {
+  "what": "The share of alcohol in your blood.",
+  "how": "Personal breath testers can be wrong. Never use one to decide whether to drive.",
+  "lower": [
+   "Time. Nothing else speeds it up"
+  ],
+  "higher": [
+   "More drinks, faster drinking or an empty stomach"
+  ],
+  "act": [
+   "If you have been drinking, do not drive."
+  ],
+  "doctor": "Call 000 if someone cannot be woken, is breathing slowly or has cold, pale skin."
+ },
+ "skinConductance": {
+  "what": "How easily a tiny current passes over your skin, which rises with sweating and stress.",
+  "how": "It needs a separate sensor.",
+  "lower": [
+   "Calm and cool surroundings"
+  ],
+  "higher": [
+   "Heat, stress or exercise"
+  ],
+  "act": [
+   "Compare it only under similar conditions."
+  ],
+  "doctor": "There is no need to see a doctor about this figure alone."
+ },
+ "falls": {
+  "what": "Falls you logged or your watch detected.",
+  "how": "A watch misses slow falls and can mistake a hard knock for a fall.",
+  "lower": [
+   "Strength and balance practice",
+   "Good lighting and shoes"
+  ],
+  "higher": [
+   "Dizziness, some medicines or poor sight",
+   "Trip hazards at home"
+  ],
+  "act": [
+   "Do balance and strength exercises three times a week.",
+   "Clear loose rugs and cables."
+  ],
+  "doctor": "After any fall you cannot explain, or if you fall more than once in a year. Call 000 for a head injury, or if you cannot get up."
+ },
+ "walkingSpeed": {
+  "what": "How fast you walk day to day. Walking speed is a good overall sign of health as people age.",
+  "how": "Your iPhone measures it while you walk on flat ground with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Injury, pain or fatigue",
+   "Crowds, or walking with someone slower"
+  ],
+  "higher": [
+   "Regular walking and leg strength"
+  ],
+  "act": [
+   "Include some brisk walking most days.",
+   "Do leg strength exercises twice a week."
+  ],
+  "doctor": "If it drops clearly over weeks without a reason."
+ },
+ "stepLength": {
+  "what": "How evenly and steadily you walk. Changes can follow an injury or a loss of balance.",
+  "how": "Your iPhone measures it while you walk on flat ground with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Strength and balance practice",
+   "For steadiness, pain or fatigue"
+  ],
+  "higher": [
+   "Injury or pain",
+   "Fatigue or new shoes"
+  ],
+  "act": [
+   "Practise standing on one leg near a wall.",
+   "Do leg strength exercises twice a week."
+  ],
+  "doctor": "If you feel unsteady, limp for more than a week or two, or have fallen."
+ },
+ "walkingAsymmetry": {
+  "what": "How evenly and steadily you walk. Changes can follow an injury or a loss of balance.",
+  "how": "Your iPhone measures it while you walk on flat ground with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Strength and balance practice",
+   "For steadiness, pain or fatigue"
+  ],
+  "higher": [
+   "Injury or pain",
+   "Fatigue or new shoes"
+  ],
+  "act": [
+   "Practise standing on one leg near a wall.",
+   "Do leg strength exercises twice a week."
+  ],
+  "doctor": "If you feel unsteady, limp for more than a week or two, or have fallen."
+ },
+ "doubleSupport": {
+  "what": "How evenly and steadily you walk. Changes can follow an injury or a loss of balance.",
+  "how": "Your iPhone measures it while you walk on flat ground with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Strength and balance practice",
+   "For steadiness, pain or fatigue"
+  ],
+  "higher": [
+   "Injury or pain",
+   "Fatigue or new shoes"
+  ],
+  "act": [
+   "Practise standing on one leg near a wall.",
+   "Do leg strength exercises twice a week."
+  ],
+  "doctor": "If you feel unsteady, limp for more than a week or two, or have fallen."
+ },
+ "walkingSteadiness": {
+  "what": "How evenly and steadily you walk. Changes can follow an injury or a loss of balance.",
+  "how": "Your iPhone measures it while you walk on flat ground with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Strength and balance practice",
+   "For steadiness, pain or fatigue"
+  ],
+  "higher": [
+   "Injury or pain",
+   "Fatigue or new shoes"
+  ],
+  "act": [
+   "Practise standing on one leg near a wall.",
+   "Do leg strength exercises twice a week."
+  ],
+  "doctor": "If you feel unsteady, limp for more than a week or two, or have fallen."
+ },
+ "stairsUp": {
+  "what": "How fast you climb or descend stairs.",
+  "how": "Your iPhone measures it while you use the stairs with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Injury, pain or fatigue"
+  ],
+  "higher": [
+   "Leg strength and fitness"
+  ],
+  "act": [
+   "Take the stairs for one or two floors most days."
+  ],
+  "doctor": "If stairs bring on chest pain or unusual breathlessness."
+ },
+ "stairsDown": {
+  "what": "How fast you climb or descend stairs.",
+  "how": "Your iPhone measures it while you use the stairs with the phone at your waist, so it needs to be in a pocket or bag near your hip.",
+  "lower": [
+   "Injury, pain or fatigue"
+  ],
+  "higher": [
+   "Leg strength and fitness"
+  ],
+  "act": [
+   "Take the stairs for one or two floors most days."
+  ],
+  "doctor": "If stairs bring on chest pain or unusual breathlessness."
+ },
+ "headphoneSound": {
+  "what": "How loud your surroundings or headphones are. Loud sound over time damages hearing for good.",
+  "how": "Your watch or headphones measure it. A sleeve over the microphone lowers the reading.",
+  "lower": [
+   "Quieter volume",
+   "Noise-cancelling headphones in noisy places"
+  ],
+  "higher": [
+   "Concerts, power tools and traffic",
+   "Turning up music to cover noise"
+  ],
+  "act": [
+   "Turn headphones down until you can hear someone speaking nearby.",
+   "Wear ear plugs at loud events and take breaks."
+  ],
+  "doctor": "If you have ringing or muffled hearing that lasts more than a day or two."
+ },
+ "environmentSound": {
+  "what": "How loud your surroundings or headphones are. Loud sound over time damages hearing for good.",
+  "how": "Your watch or headphones measure it. A sleeve over the microphone lowers the reading.",
+  "lower": [
+   "Quieter volume",
+   "Noise-cancelling headphones in noisy places"
+  ],
+  "higher": [
+   "Concerts, power tools and traffic",
+   "Turning up music to cover noise"
+  ],
+  "act": [
+   "Turn headphones down until you can hear someone speaking nearby.",
+   "Wear ear plugs at loud events and take breaks."
+  ],
+  "doctor": "If you have ringing or muffled hearing that lasts more than a day or two."
+ },
+ "soundReduction": {
+  "what": "How loud your surroundings or headphones are. Loud sound over time damages hearing for good.",
+  "how": "Your watch or headphones measure it. A sleeve over the microphone lowers the reading.",
+  "lower": [
+   "Quieter volume",
+   "Noise-cancelling headphones in noisy places"
+  ],
+  "higher": [
+   "Concerts, power tools and traffic",
+   "Turning up music to cover noise"
+  ],
+  "act": [
+   "Turn headphones down until you can hear someone speaking nearby.",
+   "Wear ear plugs at loud events and take breaks."
+  ],
+  "doctor": "If you have ringing or muffled hearing that lasts more than a day or two."
+ },
+ "mindfulMinutes": {
+  "what": "Time you logged in mindfulness or meditation apps.",
+  "how": "Apps record it. It shows time, not benefit.",
+  "lower": [
+   "Busy days"
+  ],
+  "higher": [
+   "A regular time and place"
+  ],
+  "act": [
+   "Try 5 minutes at the same time each day."
+  ],
+  "doctor": "If you feel low, anxious or overwhelmed most days for two weeks. Lifeline is on 13 11 14, day or night."
+ },
+ "daylight": {
+  "what": "Time in daylight. Daylight early in the day helps your body clock and mood.",
+  "how": "Your watch estimates it with its light sensor. Long sleeves hide it.",
+  "lower": [
+   "Indoor days and winter"
+  ],
+  "higher": [
+   "Walks, commuting and outdoor lunches"
+  ],
+  "act": [
+   "Spend 10 to 20 minutes outside in the morning.",
+   "Use sun protection when the UV index is 3 or above."
+  ],
+  "doctor": "If your mood drops every winter."
+ },
+ "energyEaten": {
+  "what": "The energy in the food and drink you logged.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Smaller portions",
+   "Meals you did not log"
+  ],
+  "higher": [
+   "Large portions, alcohol and sugary drinks"
+  ],
+  "act": [
+   "Follow a weekly average."
+  ],
+  "doctor": "If you are losing or gaining weight without trying, or eating has become stressful. The Butterfly helpline is 1800 33 4673."
+ },
+ "protein": {
+  "what": "Protein builds and repairs muscle and other tissue.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few beans, eggs, dairy, fish or meat"
+  ],
+  "higher": [
+   "Lean meat, fish, eggs, dairy, tofu and legumes"
+  ],
+  "act": [
+   "Include some protein at each meal."
+  ],
+  "doctor": "If you have kidney disease, before eating more."
+ },
+ "carbohydrate": {
+  "what": "The main fuel for your brain and muscles. The source matters more than the amount.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Fewer grains, fruit and legumes"
+  ],
+  "higher": [
+   "Bread, rice, pasta, fruit and sugary food"
+  ],
+  "act": [
+   "Choose wholegrain bread, oats and legumes more often."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "fibre": {
+  "what": "Fibre keeps your bowel working well and is linked with a lower risk of heart disease and bowel cancer.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "White bread, juice and few vegetables"
+  ],
+  "higher": [
+   "Wholegrains, legumes, vegetables, fruit and nuts"
+  ],
+  "act": [
+   "Swap to wholegrain bread or cereal.",
+   "Add beans or lentils to one meal, and build up slowly."
+  ],
+  "doctor": "If your bowel habit changes for more than a few weeks, or you see blood."
+ },
+ "sugar": {
+  "what": "All sugar in what you logged, including sugar found naturally in fruit and milk.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Water instead of sweet drinks"
+  ],
+  "higher": [
+   "Soft drink, juice, lollies and desserts"
+  ],
+  "act": [
+   "Swap sweet drinks for water.",
+   "Eat fruit whole instead of as juice."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "fat": {
+  "what": "Fat supplies energy and helps absorb vitamins. Replacing saturated fat with unsaturated fat helps lower LDL cholesterol.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Trimmed meat and reduced-fat dairy"
+  ],
+  "higher": [
+   "Fried food, pastries and fatty meat",
+   "Oils, nuts, seeds and avocado, for unsaturated fat"
+  ],
+  "act": [
+   "Cook with olive or canola oil instead of butter.",
+   "Eat fish twice a week."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "saturatedFat": {
+  "what": "Fat supplies energy and helps absorb vitamins. Replacing saturated fat with unsaturated fat helps lower LDL cholesterol.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Trimmed meat and reduced-fat dairy"
+  ],
+  "higher": [
+   "Fried food, pastries and fatty meat",
+   "Oils, nuts, seeds and avocado, for unsaturated fat"
+  ],
+  "act": [
+   "Cook with olive or canola oil instead of butter.",
+   "Eat fish twice a week."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "monounsaturatedFat": {
+  "what": "Fat supplies energy and helps absorb vitamins. Replacing saturated fat with unsaturated fat helps lower LDL cholesterol.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Trimmed meat and reduced-fat dairy"
+  ],
+  "higher": [
+   "Fried food, pastries and fatty meat",
+   "Oils, nuts, seeds and avocado, for unsaturated fat"
+  ],
+  "act": [
+   "Cook with olive or canola oil instead of butter.",
+   "Eat fish twice a week."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "polyunsaturatedFat": {
+  "what": "Fat supplies energy and helps absorb vitamins. Replacing saturated fat with unsaturated fat helps lower LDL cholesterol.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Trimmed meat and reduced-fat dairy"
+  ],
+  "higher": [
+   "Fried food, pastries and fatty meat",
+   "Oils, nuts, seeds and avocado, for unsaturated fat"
+  ],
+  "act": [
+   "Cook with olive or canola oil instead of butter.",
+   "Eat fish twice a week."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "dietaryCholesterol": {
+  "what": "Cholesterol in food. For most people it affects blood cholesterol less than saturated fat does.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "More plant foods"
+  ],
+  "higher": [
+   "Eggs, offal and prawns"
+  ],
+  "act": [
+   "Pay more attention to saturated fat."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have a condition that affects what you can eat."
+ },
+ "sodium": {
+  "what": "Sodium is most of what makes salt a problem. Too much raises blood pressure in many people.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Cooking at home with herbs and spices"
+  ],
+  "higher": [
+   "Bread, sauces, processed meat, takeaway and snacks"
+  ],
+  "act": [
+   "Compare labels and choose under 400 mg per 100 g.",
+   "Taste food before adding salt."
+  ],
+  "doctor": "If you have high blood pressure, heart failure or kidney disease."
+ },
+ "potassium": {
+  "what": "Potassium helps control blood pressure.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few vegetables and fruit"
+  ],
+  "higher": [
+   "Vegetables, fruit, legumes and dairy"
+  ],
+  "act": [
+   "Add one more serve of vegetables a day."
+  ],
+  "doctor": "If you have kidney disease or take blood pressure medicine, before eating more."
+ },
+ "water": {
+  "what": "Water you logged. You also get water from food and other drinks.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Busy days without a drink nearby"
+  ],
+  "higher": [
+   "Heat, exercise and drinking with meals"
+  ],
+  "act": [
+   "Drink when you are thirsty, and more in heat or when active.",
+   "Pale yellow urine usually means you are drinking enough."
+  ],
+  "doctor": "If you are always very thirsty, or a doctor has told you to limit fluids."
+ },
+ "caffeine": {
+  "what": "A stimulant in coffee, tea, cola and energy drinks. It can stay in your body for many hours.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Decaf and herbal tea"
+  ],
+  "higher": [
+   "Coffee, energy drinks and pre-workout powders"
+  ],
+  "act": [
+   "Have your last coffee before lunch if you sleep poorly.",
+   "Cut down gradually to avoid headaches."
+  ],
+  "doctor": "If you have palpitations, are pregnant or feel you cannot cut down."
+ },
+ "alcohol": {
+  "what": "Standard drinks you logged. One contains 10 g of alcohol. The less you drink, the lower your risk of harm.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Alcohol-free days"
+  ],
+  "higher": [
+   "Large pours and rounds"
+  ],
+  "act": [
+   "Plan alcohol-free days each week.",
+   "Swap every second drink for water."
+  ],
+  "doctor": "If you find it hard to cut down. The National Alcohol and Other Drug Hotline is 1800 250 015."
+ },
+ "calcium": {
+  "what": "Calcium builds bones and teeth and helps muscles work.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Dairy, fortified plant milk, tofu and almonds"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "chloride": {
+  "what": "Chloride helps balance fluids. Most comes from salt.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Salt and processed food"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "iron": {
+  "what": "Iron carries oxygen in your blood. Low iron causes tiredness.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Red meat, legumes, fortified cereal and leafy greens"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you. Ask for a blood test before taking iron."
+ },
+ "magnesium": {
+  "what": "Magnesium supports muscles, nerves and bones.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Nuts, wholegrains, legumes and leafy greens"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "phosphorus": {
+  "what": "Phosphorus works with calcium in bones and teeth.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Meat, fish, dairy and nuts"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "zinc": {
+  "what": "Zinc supports healing and immunity.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Meat, shellfish, legumes and seeds"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "copper": {
+  "what": "Copper helps your body use iron.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Nuts, seeds, wholegrains and shellfish"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "manganese": {
+  "what": "Manganese helps your body use energy and build bone.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Wholegrains, nuts and tea"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "chromium": {
+  "what": "Chromium may help insulin work. Needs are very small.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Wholegrains, meat and vegetables"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "iodine": {
+  "what": "Iodine is needed for thyroid hormones.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Fish, dairy, eggs and bread made with iodised salt"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "molybdenum": {
+  "what": "Molybdenum helps several enzymes. Lack of it is very rare.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Legumes, grains and nuts"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "selenium": {
+  "what": "Selenium protects cells and helps the thyroid.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Brazil nuts, fish, meat and eggs"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "biotin": {
+  "what": "Biotin helps turn food into energy.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Eggs, nuts and legumes"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "folate": {
+  "what": "Folate helps make new cells and is vital in early pregnancy.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Leafy greens, legumes and fortified bread"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminA": {
+  "what": "Vitamin A supports sight, skin and immunity. Too much from supplements is harmful.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Orange vegetables, leafy greens, eggs and dairy"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "thiamin": {
+  "what": "Thiamin helps turn food into energy.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Wholegrains, fortified bread, pork and legumes"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "riboflavin": {
+  "what": "Riboflavin helps turn food into energy.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Dairy, eggs and fortified cereal"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "niacin": {
+  "what": "Niacin helps turn food into energy.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Meat, fish, wholegrains and nuts"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "pantothenicAcid": {
+  "what": "Pantothenic acid helps turn food into energy.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Most foods, above all meat, eggs and wholegrains"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminB6": {
+  "what": "Vitamin B6 supports nerves and blood. Too much from supplements can damage nerves.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Meat, fish, potatoes and bananas"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminB12": {
+  "what": "Vitamin B12 keeps nerves and blood healthy. It comes almost only from animal foods.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Meat, fish, dairy, eggs and fortified plant milk"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminC": {
+  "what": "Vitamin C helps healing and iron absorption.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Citrus, capsicum, berries and broccoli"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminD": {
+  "what": "Vitamin D helps your body use calcium. Most comes from sunlight on skin.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Sunlight, oily fish, eggs and fortified margarine"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminE": {
+  "what": "Vitamin E protects cells.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Vegetable oils, nuts and seeds"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you."
+ },
+ "vitaminK": {
+  "what": "Vitamin K helps blood clot.",
+  "how": "It only includes food and drink you logged, so a low figure may mean missing entries.",
+  "lower": [
+   "Few of the foods that contain it"
+  ],
+  "higher": [
+   "Leafy greens and broccoli"
+  ],
+  "act": [
+   "Get it from food where you can."
+  ],
+  "doctor": "Before taking supplements, during pregnancy, or if you have symptoms that worry you. If you take warfarin, ask before changing how much you eat."
+ },
+ "abdominalCramps": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Get urgent care for severe or sudden pain, pain with fever or vomiting, or a hard, swollen belly."
+ },
+ "acne": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "appetiteChanges": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "bladderIncontinence": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "bloating": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "breastPain": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor for a new lump, a change in the skin or nipple, or pain that does not go away."
+ },
+ "chestTightnessOrPain": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Call 000 now if you have chest pain or tightness that is severe, spreads, comes with sweating, breathlessness or nausea, or lasts more than 10 minutes."
+ },
+ "chills": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "constipation": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "coughing": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "diarrhea": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it lasts more than a few days, you see blood or you feel dehydrated."
+ },
+ "dizziness": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Call 000 if it comes with chest pain, weakness, trouble speaking or fainting. See a doctor if it keeps happening."
+ },
+ "drySkin": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "fainting": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor after any faint. Call 000 if it comes with chest pain, breathlessness, a head injury or a seizure."
+ },
+ "fatigue": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "fever": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it lasts more than 3 days or you feel very unwell. Call 000 for confusion, a stiff neck, trouble breathing or a rash that does not fade when pressed."
+ },
+ "generalizedBodyAche": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "hairLoss": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "headache": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Call 000 for a sudden, severe headache, or one with weakness, confusion, a stiff neck or trouble speaking. See a doctor if headaches are new, frequent or getting worse."
+ },
+ "heartburn": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "hotFlashes": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "lossOfSmell": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it lasts more than a few weeks."
+ },
+ "lossOfTaste": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it lasts more than a few weeks."
+ },
+ "lowerBackPain": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "memoryLapse": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is getting worse or affects daily life. Call 000 for sudden confusion, weakness or trouble speaking."
+ },
+ "moodChanges": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if you feel low or anxious most days for two weeks. Lifeline is on 13 11 14. Call 000 if you are in danger."
+ },
+ "nausea": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "nightSweats": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "pelvicPain": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "rapidPoundingOrFlutteringHeartbeat": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it keeps happening. Call 000 if it comes with chest pain, fainting or breathlessness."
+ },
+ "runnyNose": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "shortnessOfBreath": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Call 000 if you struggle to breathe or speak, or it comes with chest pain. See a doctor soon if it is new or getting worse."
+ },
+ "sinusCongestion": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "skippedHeartbeat": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is frequent. Call 000 if it comes with chest pain, fainting or breathlessness."
+ },
+ "sleepChanges": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "soreThroat": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "vaginalDryness": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "See a doctor if it is severe, new, getting worse or lasts more than two weeks."
+ },
+ "vomiting": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Get urgent care if you cannot keep fluids down, see blood, or have severe pain."
+ },
+ "wheezing": {
+  "what": "How often you logged this symptom. A record over weeks can help you and a doctor see a pattern.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Whatever helped. Add a note so you can see it later"
+  ],
+  "higher": [
+   "Possible triggers. Add a note about sleep, food, stress or activity"
+  ],
+  "act": [
+   "Log it on the day it happens, with a short note about what came before."
+  ],
+  "doctor": "Follow your asthma plan if you have one. Call 000 if you struggle to breathe or speak."
+ },
+ "menstrualFlow": {
+  "what": "Days you logged bleeding. A record helps you see your usual cycle and spot a change.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Some contraceptives",
+   "Stress, weight loss or hard training"
+  ],
+  "higher": [
+   "Some contraceptives",
+   "Hormone changes"
+  ],
+  "act": [
+   "Log the first day of each period."
+  ],
+  "doctor": "If periods are heavy enough to soak a pad or tampon every hour or two, come less than 21 days apart, last more than 8 days, stop for 3 months, or you bleed between periods or after menopause."
+ },
+ "intermenstrualBleeding": {
+  "what": "Days you logged bleeding. A record helps you see your usual cycle and spot a change.",
+  "how": "You or another app log it. Days without an entry may mean no symptom or no log.",
+  "lower": [
+   "Some contraceptives",
+   "Stress, weight loss or hard training"
+  ],
+  "higher": [
+   "Some contraceptives",
+   "Hormone changes"
+  ],
+  "act": [
+   "Log the first day of each period."
+  ],
+  "doctor": "If periods are heavy enough to soak a pad or tampon every hour or two, come less than 21 days apart, last more than 8 days, stop for 3 months, or you bleed between periods or after menopause."
+ },
+ "basalBodyTemperature": {
+  "what": "Your temperature at complete rest, taken before getting up. It usually rises slightly after ovulation.",
+  "how": "Use a thermometer with two decimals, at the same time each morning.",
+  "lower": [
+   "The first half of a cycle"
+  ],
+  "higher": [
+   "After ovulation",
+   "Illness, alcohol or poor sleep"
+  ],
+  "act": [
+   "Look at the pattern over several cycles. Do not rely on it alone as contraception."
+  ],
+  "doctor": "If you are trying to get pregnant and have not after a year, or after 6 months if you are over 35."
+ },
+ "wheelchairPushes": {
+  "what": "How much you moved in your wheelchair.",
+  "how": "Your watch counts pushes when Wheelchair is turned on in Health Details.",
+  "lower": [
+   "Rest days"
+  ],
+  "higher": [
+   "Outings, sport and rough ground"
+  ],
+  "act": [
+   "Build up slowly and vary your activity to protect your shoulders."
+  ],
+  "doctor": "If you have shoulder, wrist or skin pain that does not settle."
+ },
+ "wheelchairDistance": {
+  "what": "How much you moved in your wheelchair.",
+  "how": "Your watch counts pushes when Wheelchair is turned on in Health Details.",
+  "lower": [
+   "Rest days"
+  ],
+  "higher": [
+   "Outings, sport and rough ground"
+  ],
+  "act": [
+   "Build up slowly and vary your activity to protect your shoulders."
+  ],
+  "doctor": "If you have shoulder, wrist or skin pain that does not settle."
+ },
+ "uvExposure": {
+  "what": "The UV index you were exposed to.",
+  "how": "It comes from another app or sensor.",
+  "lower": [
+   "Shade, cloud and winter"
+  ],
+  "higher": [
+   "Midday sun, summer and reflection from water or sand"
+  ],
+  "act": [
+   "Use a hat, sunscreen, clothing, shade and sunglasses when the UV index is 3 or above."
+  ],
+  "doctor": "If a spot on your skin is new, changing, bleeding or does not heal."
+ },
+ "waterDepth": {
+  "what": "A record from swims or dives with a watch that measures depth.",
+  "how": "Only some watches record it. Do not use it to plan dives.",
+  "lower": [
+   "Shallower or warmer water"
+  ],
+  "higher": [
+   "Deeper water"
+  ],
+  "act": [
+   "Dive within your training and never alone."
+  ],
+  "doctor": "Call 000 for joint pain, numbness, dizziness or breathlessness after a dive."
+ },
+ "waterTemperature": {
+  "what": "A record from swims or dives with a watch that measures depth.",
+  "how": "Only some watches record it. Do not use it to plan dives.",
+  "lower": [
+   "Shallower or warmer water"
+  ],
+  "higher": [
+   "Deeper water"
+  ],
+  "act": [
+   "Dive within your training and never alone."
+  ],
+  "doctor": "Call 000 for joint pain, numbness, dizziness or breathlessness after a dive."
+ },
+ "handwashing": {
+  "what": "Time spent washing your hands or brushing your teeth.",
+  "how": "Your watch or a connected toothbrush records it.",
+  "lower": [
+   "Busy days"
+  ],
+  "higher": [
+   "A regular routine"
+  ],
+  "act": [
+   "Wash for about 20 seconds. Brush for 2 minutes, twice a day."
+  ],
+  "doctor": "See a dentist if your gums bleed often, and once or twice a year for a check."
+ },
+ "toothbrushing": {
+  "what": "Time spent washing your hands or brushing your teeth.",
+  "how": "Your watch or a connected toothbrush records it.",
+  "lower": [
+   "Busy days"
+  ],
+  "higher": [
+   "A regular routine"
+  ],
+  "act": [
+   "Wash for about 20 seconds. Brush for 2 minutes, twice a day."
+  ],
+  "doctor": "See a dentist if your gums bleed often, and once or twice a year for a check."
+ }
+}

@@ -172,7 +172,7 @@ struct ChooseToAddSheet: View {
         let hidden = model.document.settings.hiddenCategories
         let all = Metric.all.filter { $0.canBeTyped && !hidden.contains($0.category) }
         let matches = text.isEmpty ? [] : model.search(text).metrics.filter { m in all.contains(m) || model.document.custom.contains { $0.id == m.id && $0.canBeTyped } }
-        NavigationStack {
+        Stack {
             Screen {
                 TextBox(prompt: "Search", text: $text, symbol: "magnifyingglass")
                 if text.isEmpty {

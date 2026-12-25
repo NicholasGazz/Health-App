@@ -148,11 +148,12 @@ public final class HealthKitSource: HealthSource {
                                                               options: adds ? .cumulativeSum : [.discreteAverage, .discreteMin, .discreteMax],
                                                               anchorDate: start, intervalComponents: DateComponents(calendar: calendar, timeZone: run.zone, day: 1))
             let collection = try await query.result(for: store)
-            collection.enumerateStatistics(from: start, to: end.addingTimeInterval(-1)) { day, _ in
-                func read(_ quantity: HKQuantity?) -> Double? { quantity.map { $0.doubleValue(for: unit) * scale } }
-                guard let value = read(adds ? day.sumQuantity() : day.averageQuantity()) else { return }
-                found.append(DailySummary(metric: metric.id, day: Day(day.startDate, in: run.zone), value: value,
-                                          low: read(day.minimumQuantity()) ?? value, high: read(day.maximumQuantity()) ?? value, count: 0))
+            func read(_ quantity: HKQuantity?) -> Double? { quantity.map { $0.doubleValue(for: unit) * scale } }
+            for item in collection.statistics() {
+                // A sample that crosses midnight can bring the day before with it, and only part of that day.
+                let day = Day(item.startDate, in: run.zone)
+                guard run.days.contains(day), let value = read(adds ? item.sumQuantity() : item.averageQuantity()) else { continue }
+                found.append(DailySummary(metric: metric.id, day: day, value: value, low: read(item.minimumQuantity()) ?? value, high: read(item.maximumQuantity()) ?? value, count: 0))
             }
         }
         return found

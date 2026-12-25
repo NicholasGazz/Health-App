@@ -1,0 +1,116 @@
+# Turned into an Xcode project by XcodeGen on the build machine: xcodegen generate
+name: Cairn
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en-AU
+packages:
+  HealthCore:
+    path: ../Packages/HealthCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    # SideStore signs the app again on the phone, so the build only needs a placeholder.
+    ENABLE_DEBUG_DYLIB: NO
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+targets:
+  Cairn:
+    type: application
+    platform: iOS
+    sources: [Sources, Assets.xcassets]
+    dependencies:
+      - target: CairnWidget
+      - package: HealthCore
+        product: HealthCore
+      - package: HealthCore
+        product: AppState
+      - package: HealthCore
+        product: AppleHealth
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Cairn
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en-AU
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        # The prefix matters: SideStore renames the app, and renames this with it.
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).check]
+        ITSAppUsesNonExemptEncryption: false
+        NSHealthShareUsageDescription: Shows your readings, trends and scores. Everything is worked out on this iPhone and nothing leaves it.
+        NSHealthUpdateUsageDescription: Saves a reading to Apple Health only when you type one in and choose to save it there.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.cairn.health
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_ENTITLEMENTS: Cairn.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: Tidemark Drift
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  CairnWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Sources/Theme.swift
+      - Sources/WidgetLink.swift
+    dependencies:
+      - package: HealthCore
+        product: HealthCore
+    info:
+      path: Generated/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Cairn
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.cairn.health.widget
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_ENTITLEMENTS: Widget.entitlements
+  UnitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      # The package is not linked again, so the tests share the app's copy of it.
+      - target: Cairn
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.cairn.unittests
+        GENERATE_INFOPLIST_FILE: YES
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Cairn
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.cairn.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Cairn
+schemes:
+  Cairn:
+    build:
+      targets:
+        Cairn: all
+        UnitTests: [test]
+        UITests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: UnitTests
+          parallelizable: false
+        - name: UITests
+          parallelizable: false

@@ -566,7 +566,7 @@ struct GuidelineSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen {
                 if let guide = model.guideline(metric.id) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -642,7 +642,7 @@ struct DateSheet: View {
         _date = State(initialValue: day.start(in: .gmt)); latest = today.start(in: .gmt)
     }
     var body: some View {
-        NavigationStack {
+        Stack {
             DatePicker(title, selection: $date, in: ...latest, displayedComponents: .date).datePickerStyle(.graphical).environment(\.timeZone, zone).padding()
                 .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
                 .toolbar {

@@ -298,7 +298,7 @@ struct UrgentScreen: View {
     @State private var adds = false
     var body: some View {
         if let advice = alert.urgent {
-            NavigationStack {
+            Stack {
                 Screen {
                     Label(model.latest(alert.metric)?.assessment?.status == .wellOutside ? "Well outside guideline" : "Check this reading", systemImage: "exclamationmark.triangle").type(18, .semibold, Theme.warning)
                     Text(advice.title).type(34, .bold).accessibilityAddTraits(.isHeader)

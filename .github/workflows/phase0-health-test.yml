@@ -1,7 +1,7 @@
 name: Phase 0 Health access test
 
-# macOS minutes are billed on private repositories, so documentation changes do not
-# trigger a build.
+# macOS minutes are billed on private repositories, so nothing runs until this one is
+# public. A skipped job uses no minutes.
 on:
   push:
     paths:
@@ -23,6 +23,7 @@ defaults:
 
 jobs:
   build:
+    if: ${{ !github.event.repository.private }}
     runs-on: macos-26
     timeout-minutes: 30
     steps:

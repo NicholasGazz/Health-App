@@ -202,7 +202,7 @@ struct AddReadingSheet: View {
     private var parts: [Metric] { [metric] + [metric.pairedWith.flatMap(model.metric)].compactMap { $0 } }
 
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen(gap: 14) {
                 SampleLabel()
                 if entries.count == parts.count {
@@ -270,7 +270,7 @@ struct AddSleepSheet: View {
     @State private var to = Calendar.current.date(bySettingHour: 7, minute: 0, second: 0, of: .now) ?? .now
     @State private var problem: String?
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen {
                 BigValue(parts: ValueFormat.duration(max(0, to.timeIntervalSince(from) / 60)), size: 50).frame(maxWidth: .infinity)
                 ListCard(note: "Saved to Apple Health as sleep, without stages.") {
@@ -309,7 +309,7 @@ struct ChangeValueSheet: View {
     static let reasons = ["Typing mistake", "Someone else used it", "Device error", "Other"]
     var body: some View {
         let format = model.format(metric)
-        NavigationStack {
+        Stack {
             Screen(gap: 14) {
                 if let entry {
                     EntryDisplay(entry: entry, unit: format.entryUnit).padding(.top, 8)
@@ -355,7 +355,7 @@ struct NoteSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen(gap: 20) {
                 ListCard {
                     DatePicker("From", selection: $from, displayedComponents: .date).type(16, .medium).frame(minHeight: 48)

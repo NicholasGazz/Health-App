@@ -85,7 +85,11 @@ struct ProblemCard: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Could not read Apple Health", systemImage: "exclamationmark.triangle").type(16, .semibold, Theme.caution)
             Paragraph(text, 15, Theme.sub)
-            Button("Try again") { Task { await model.refresh() } }.type(16, .semibold, Tint.teal.colour).frame(minHeight: 44)
+            HStack(spacing: 24) {
+                Button("Try again") { Task { if model.isHealthBlocked { await model.askAgain() } else { await model.refresh() } } }
+                if model.isHealthBlocked { NavigationLink("Use an export file", value: Route.data) }
+            }
+            .type(16, .semibold, Tint.teal.colour).frame(minHeight: 44)
         }
         .card()
     }

@@ -17,7 +17,12 @@ actor FakeHealth: HealthSource {
     struct Locked: Error {}
     func breakIt(_ value: Bool) { broken = value }
 
-    func requestAccess(to metrics: [Metric]) { asked.append(Set(metrics.map(\.id))) }
+    var refuses = false
+    func refuse() { refuses = true; broken = true }
+    func requestAccess(to metrics: [Metric]) throws {
+        if refuses { throw Locked() }
+        asked.append(Set(metrics.map(\.id)))
+    }
     func firstRecord(of metric: Metric) async throws -> Date? { try await sample.firstRecord(of: metric) }
     func changes(to metric: Metric, since anchor: Data?) async throws -> Changes {
         if broken { throw Locked() }
@@ -278,5 +283,25 @@ actor FakeHealth: HealthSource {
         let model = Bench().model()
         await model.open(); await model.begin(with: .sample); await model.refresh(only: [.sleep])
         #expect(model.widgetSnapshot().isSample)
+    }
+
+    /// A signing tool can leave Apple Health out, and then asking for access fails.
+    @Test func saysWhenAppleHealthCannotBeAskedForAtAll() async throws {
+        let bench = Bench()
+        await bench.health.refuse()
+        let model = await bench.ready([.steps])
+        #expect(model.isHealthBlocked)
+        #expect(try #require(model.problem).contains("export file"))
+        await model.begin(with: .sample)
+        await model.refresh(only: [.steps])
+        #expect(!model.isHealthBlocked && model.problem == nil)
+    }
+
+    @Test func aLockedPhoneIsNotCalledBlocked() async throws {
+        let bench = Bench(), model = await bench.ready([.steps])
+        await bench.health.breakIt(true)
+        await model.refresh(only: [.steps])
+        #expect(!model.isHealthBlocked)
+        #expect(try #require(model.problem).contains("locked"))
     }
 }

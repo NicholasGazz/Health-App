@@ -15,7 +15,7 @@ let package = Package(
         // What the screens show and what a tap does, with no interface code.
         .target(name: "AppState", dependencies: ["HealthCore"]),
         // HealthKit and SwiftData adapters. Empty except on Apple platforms.
-        .target(name: "AppleHealth", dependencies: ["HealthCore"]),
+        .target(name: "AppleHealth", dependencies: ["HealthCore"], swiftSettings: [.swiftLanguageMode(.v5)]),
         // Measures how often each trend rule is wrong on invented data.
         .executableTarget(name: "trend-check", dependencies: ["HealthCore"]),
         .testTarget(name: "HealthCoreTests", dependencies: ["HealthCore"], resources: [.copy("Fixtures")]),

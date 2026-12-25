@@ -130,7 +130,7 @@ struct TabDetailsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: TabPage?
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen {
                 if let draft {
                     TabLook(name: Binding(get: { draft.name }, set: { self.draft?.name = $0 }), symbol: Binding(get: { draft.symbol }, set: { self.draft?.symbol = $0 }),
@@ -165,7 +165,7 @@ struct NewTabSheet: View {
     private enum Start: Hashable { case blank, template(Int), copy(UUID) }
 
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen(gap: 20) {
                 TabLook(name: $name, symbol: $symbol, colour: $colour)
                 ListCard("Start from", note: "Templates can be changed completely.") {
@@ -210,7 +210,7 @@ struct TemplateSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen {
                 ListCard(note: "The cards are added to this tab. You can change them all.") {
                     ForEach(Array(TabPage.templates.enumerated()), id: \.offset) { _, item in
@@ -237,7 +237,7 @@ struct PickMetricsSheet: View {
 
     var body: some View {
         let present = Set(model.document.tab(tab)?.cards.map(\.content) ?? [])
-        NavigationStack {
+        Stack {
             Screen(gap: 16) {
                 TextBox(prompt: "Search all metrics", text: $text, symbol: "magnifyingglass")
                 if text.isEmpty {
@@ -346,7 +346,7 @@ struct ArrangeSheet: View {
 
     var body: some View {
         if let page = model.document.tab(id) {
-            NavigationStack {
+            Stack {
                 Screen(gap: 18) {
                     Text("Drag to move. Tap for size and type.").type(15, .regular, Theme.sub).frame(maxWidth: .infinity)
                     SampleLabel()
@@ -438,7 +438,7 @@ struct CardOptionsSheet: View {
 
     var body: some View {
         if let card = model.document.tab(tab)?.cards.first(where: { $0.id == id }), let page = model.document.tab(tab) {
-            NavigationStack {
+            Stack {
                 Screen {
                     SampleLabel()
                     if case .metric(let metric) = card.content {
@@ -512,7 +512,7 @@ struct ChooseMetricSheet: View {
     @State private var text = ""
     var body: some View {
         let all = (text.isEmpty ? (Metric.all + model.document.custom.map(\.metric)).filter { model.latest($0.id) != nil } : model.search(text).metrics).filter { $0.id != leavingOut && only($0) }
-        NavigationStack {
+        Stack {
             Screen {
                 TextBox(prompt: "Search all metrics", text: $text, symbol: "magnifyingglass")
                 if all.isEmpty { Paragraph("No matches", 15, Theme.sub) } else {
@@ -587,7 +587,7 @@ struct GoalSheet: View {
     @State private var clock = Date(timeIntervalSince1970: 22.5 * 3600)
     var body: some View {
         let format = model.format(metric)
-        NavigationStack {
+        Stack {
             Screen {
                 Segments("Direction", Goal.Direction.allCases, selection: $direction)
                 if metric.isClockTime {
@@ -669,7 +669,7 @@ struct CustomMetricSheet: View {
     private var isReady: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && (way == .typed || (formula != nil && !(formula?.metrics.isEmpty ?? true))) }
 
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen {
                 if existing == nil { Segments("Kind", Way.allCases, selection: $way) }
                 Captioned("Name") { TextBox(prompt: "Such as Coffee", text: $name) }
@@ -690,7 +690,7 @@ struct CustomMetricSheet: View {
             }
             .sheet(isPresented: $picks) { ChooseMetricSheet(title: "Insert a metric", leavingOut: existing?.id, only: { m in !model.document.custom.contains { $0.id == m.id && !$0.canBeTyped } }) { tokens.append(.metric($0)) } }
             .sheet(isPresented: $typesNumber) {
-                NavigationStack {
+                Stack {
                     Screen { EntryDisplay(entry: number, unit: ""); Keypad(entry: $number) }.navigationTitle("Number").navigationBarTitleDisplayMode(.inline)
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Insert") { if let value = number.value { tokens.append(.number(value)) }; number = NumberEntry(decimals: 4); typesNumber = false } } }
                 }

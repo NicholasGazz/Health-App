@@ -24,3 +24,29 @@ public struct WidgetSnapshot: Hashable, Codable, Sendable {
     public func data() throws -> Data { try JSONEncoder().encode(self) }
     public static func read(_ data: Data) -> WidgetSnapshot? { try? JSONDecoder().decode(WidgetSnapshot.self, from: data) }
 }
+
+extension WidgetSnapshot {
+    /// The app writes this only when it runs, so figures from an earlier day must not still say "Today".
+    public func when(_ item: Item, on today: Day) -> String { day == today ? item.when : "As of \(day.short)" }
+}
+
+/// Finds the folder the app and its widget share.
+public enum SharedFolder {
+    /// The matching group names in a signing profile, which is a signed wrapper around a property list.
+    public static func groups(like wanted: String, inProfile profile: Data) -> [String] {
+        guard let start = profile.range(of: Data("<?xml".utf8))?.lowerBound,
+              let end = profile.range(of: Data("</plist>".utf8), in: start..<profile.endIndex)?.upperBound,
+              let plist = try? PropertyListSerialization.propertyList(from: profile[start..<end], format: nil) as? [String: Any],
+              let entitlements = plist["Entitlements"] as? [String: Any],
+              let groups = entitlements["com.apple.security.application-groups"] as? [String] else { return [] }
+        return groups.filter { $0.hasPrefix(wanted) }
+    }
+
+    #if canImport(Darwin)
+    /// Nil when the app was signed without a shared folder. The widget then asks for the app to be opened.
+    public static func url(_ group: String) -> URL? {
+        let profile = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision").flatMap { try? Data(contentsOf: $0) } ?? Data()
+        return (groups(like: group, inProfile: profile) + [group]).lazy.compactMap { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) }.first
+    }
+    #endif
+}

@@ -252,7 +252,7 @@ struct AlertsScreen: View {
     private func toggle(_ name: String, _ path: WritableKeyPath<AppSettings, Bool>) -> Binding<Bool> {
         Binding(get: { model.document.settings[keyPath: path] }, set: { on in
             model.change(name) { $0.settings[keyPath: path] = on }
-            if on { Task { await Notifier.ask(); isBlocked = await Notifier.isBlocked; await Notifier.plan(model) } }
+            if on { Task { @MainActor in await Notifier.ask(); isBlocked = await Notifier.isBlocked; await Notifier.plan(model) } }
         })
     }
 }
@@ -269,7 +269,7 @@ struct ReminderSheet: View {
         days.isEmpty || days.count == 7 ? "every day" : days == [1, 2, 3, 4, 5] ? "weekdays" : days == [6, 7] ? "weekends" : days.sorted().map { names[$0 - 1] }.joined(separator: ", ")
     }
     var body: some View {
-        NavigationStack {
+        Stack {
             Screen {
                 Captioned("Reminder") { TextBox(prompt: "Such as Weigh in", text: $text) }
                 ListCard { DatePicker("Time", selection: $time, displayedComponents: .hourAndMinute).environment(\.timeZone, .gmt).type(16, .medium).frame(minHeight: 48) }

@@ -1,7 +1,7 @@
 import XCTest
 
-final class ProbeUITests: XCTestCase {
-    override func setUp() {
+@MainActor final class ProbeUITests: XCTestCase {
+    override func setUp() async throws {
         continueAfterFailure = true
     }
 

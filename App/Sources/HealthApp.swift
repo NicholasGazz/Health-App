@@ -3,6 +3,7 @@ import AppState
 import BackgroundTasks
 import HealthCore
 import SwiftUI
+import WidgetKit
 
 @main
 struct HealthApp: App {
@@ -56,6 +57,8 @@ extension AppModel {
         request.earliestBeginDate = .now.addingTimeInterval(4 * 3600)
         try? BGTaskScheduler.shared.submit(request)
     }
+
+    func updateWidgets() { if WidgetLink.write(widgetSnapshot()) { WidgetCenter.shared.reloadAllTimelines() } }
 
     func checkInBackground() async {
         await open()

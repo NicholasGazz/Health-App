@@ -44,6 +44,8 @@ import Observation
     public private(set) var loading: Loading?
     /// Set when Apple Health could not be read.
     public private(set) var problem: String?
+    /// Asking for access failed, which usually means the app was signed without Apple Health.
+    public private(set) var isHealthBlocked = false
     public private(set) var today: Day
 
     public init(_ setup: Setup) {
@@ -69,7 +71,7 @@ import Observation
     public func begin(with choice: DataFrom) async {
         running?.cancel()
         device.dataFrom = choice
-        stored = [:]; cache = [:]; workouts = []; heartNotices = []; problem = nil; profile = Profile()
+        stored = [:]; cache = [:]; workouts = []; heartNotices = []; problem = nil; isHealthBlocked = false; profile = Profile()
         await connect()
         if choice == .appleHealth {
             await access(Self.firstMetrics)
@@ -144,8 +146,15 @@ import Observation
         await refresh()
     }
     private func access(_ metrics: [Metric]) async {
-        do { try await source?.requestAccess(to: metrics.filter(isAvailable)) } catch { problem = "Could not ask for access to Apple Health." }
+        do {
+            try await source?.requestAccess(to: metrics.filter(isAvailable))
+            isHealthBlocked = false
+        } catch {
+            isHealthBlocked = true
+            problem = Self.blocked
+        }
     }
+    static let blocked = "iOS would not let this app ask for access. The tool that signed it may have left Apple Health out. You can read an export file instead."
     /// Some types only exist on newer versions of iOS.
     func isAvailable(_ metric: Metric) -> Bool {
         metric.needsOS.map { Double(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) + Double(ProcessInfo.processInfo.operatingSystemVersion.minorVersion) / 10 >= $0 } ?? true
@@ -205,7 +214,7 @@ import Observation
             if left[metric.category] == 0 { state.finished.insert(metric.category) }
         }
         // One type can fail alone, for example when it was never asked for. All of them failing means Health cannot be read.
-        problem = failures == metrics.count && failures > 0 ? "Your iPhone may be locked or restarting. Your tabs, notes and corrections are safe." : nil
+        problem = failures == metrics.count && failures > 0 ? isHealthBlocked ? Self.blocked : "Your iPhone may be locked or restarting. Your tabs, notes and corrections are safe." : nil
         let year = DateInterval(start: now.addingTimeInterval(-365 * 86_400), end: now)
         if let found = try? await source.records(.workouts, in: year) { workouts = found }
         if let found = try? await source.records(.heartNotices, in: year) { heartNotices = found }

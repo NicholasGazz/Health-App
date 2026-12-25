@@ -13,3 +13,7 @@ apple_health_export/
 .build/
 .swiftpm/
 Package.resolved
+
+# Written by XcodeGen
+App/Generated/
+__pycache__/

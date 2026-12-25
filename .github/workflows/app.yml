@@ -1,0 +1,101 @@
+name: App
+
+# Nothing runs while the repository is private, because macOS minutes are then billed.
+# A skipped job uses no minutes.
+on:
+  push:
+    paths:
+      - "App/**"
+      - "Packages/**"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the calculations
+        working-directory: Packages/HealthCore
+        run: swift test
+
+  iphone:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: App
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate the Xcode project
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
+          xcodegen generate
+      - name: Build for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild build -project Cairn.xcodeproj -scheme Cairn -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO | xcbeautify --quieter
+      - name: Embed the entitlements and package
+        run: |
+          app=build/dd/Build/Products/Release-iphoneos/Cairn.app
+          # Placeholder signatures, widget first. SideStore reads the wanted entitlements from them, then signs again.
+          codesign --force --sign - --generate-entitlement-der --entitlements Widget.entitlements "$app/PlugIns/CairnWidget.appex"
+          codesign --force --sign - --generate-entitlement-der --entitlements Cairn.entitlements "$app"
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements - --xml "$app" | grep -q com.apple.developer.healthkit
+          plutil -p "$app/Info.plist"
+          mkdir -p build/Payload
+          cp -R "$app" build/Payload/
+          (cd build && zip -qry Cairn.ipa Payload && ls -lh Cairn.ipa)
+      - uses: actions/upload-artifact@v7
+        with:
+          path: App/build/Cairn.ipa
+          archive: false
+
+  simulator:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: App
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate the Xcode project
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
+          xcodegen generate
+      - name: Test in the simulator
+        run: |
+          set -o pipefail
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          found = [(runtime, d['name'], d['udid']) for runtime, ds in json.load(sys.stdin)['devices'].items()
+                   if '.iOS-' in runtime for d in ds if d['name'].startswith('iPhone')]
+          print(sorted(found)[-1][2])")
+          args=(-project Cairn.xcodeproj -scheme Cairn -destination "id=$udid" -derivedDataPath build/dd)
+          xcodebuild build-for-testing "${args[@]}" | xcbeautify --quieter
+          xcrun simctl bootstatus "$udid" -b
+          xcodebuild test-without-building "${args[@]}" -resultBundlePath build/Tests.xcresult | xcbeautify
+      - name: Collect screenshots
+        if: always()
+        run: |
+          mkdir -p build/screens
+          xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/screens || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: app-screenshots
+          path: App/build/screens

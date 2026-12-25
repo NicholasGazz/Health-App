@@ -93,9 +93,10 @@ public struct TabPage: Hashable, Codable, Sendable, Identifiable {
             Card(.metric(Metric.respiratoryRate.id), .rangeBar), Card(.metric(Metric.wristTemperature.id)), Card(.whatChanged, .number, .full)]),
          "Duration, score, bedtime, HRV"),
         (TabPage(name: "Heart", symbol: "heart", colour: .coral, cards: [
-            Card(.metric(Metric.restingHeartRate.id), .chart, .full), Card(.metric(Metric.overnightHRV.id)), Card(.metric(Metric.walkingHeartRate.id)),
+            Card(.metric(Metric.restingHeartRate.id), .chart, .full),
+            Card(.metric(Metric.allDayHRV.id)), Card(.metric(Metric.overnightHRV.id)), Card(.metric(Metric.walkingHeartRate.id)),
             Card(.metric(Metric.systolic.id), .rangeBar), Card(.metric(Metric.heartRateRecovery.id), .rangeBar),
-            Card(.metric(Metric.cardioFitness.id), .rangeBar), Card(.heartNotices, .number), Card(.whatChanged, .number, .full)]), "Pulse, HRV, blood pressure"),
+            Card(.metric(Metric.cardioFitness.id), .rangeBar), Card(.heartNotices, .number, .full), Card(.whatChanged, .number, .full)]), "Pulse, all-day and overnight HRV, blood pressure"),
         (TabPage(name: "Weight", symbol: "scalemass", colour: .amber, cards: [
             Card(.metric(Metric.weight.id), .chart, .full), Card(.metric(Metric.bodyMassIndex.id), .rangeBar), Card(.metric(Metric.waist.id), .rangeBar),
             Card(.metric(Metric.bodyFat.id)), Card(.metric(Metric.activeEnergy.id)),
@@ -224,6 +225,14 @@ public struct UserDocument: Hashable, Codable, Sendable {
     public var tabs: [TabPage]
     /// In tab bar order.
     public var pinnedIDs: [UUID]
+    /// The score page has no editable cards. It sits just before Browse.
+    private var healthAgePinned = true
+    public var showsHealthAgeTab: Bool { healthAgePinned && settings.healthAge && pinned.count < Self.mostPinned }
+    public var pinnedCount: Int { pinned.count + (showsHealthAgeTab ? 1 : 0) }
+
+    public mutating func setHealthAgePinned(_ on: Bool) {
+        if !on || (settings.healthAge && pinned.count < Self.mostPinned) { healthAgePinned = on }
+    }
     public var styles: [MetricID: MetricStyle] = [:]
     public var notes: [Note] = []
     public var custom: [CustomMetric] = []
@@ -231,7 +240,7 @@ public struct UserDocument: Hashable, Codable, Sendable {
 
     public init() {
         tabs = TabPage.templates.map { $0.tab.copy(named: $0.tab.name) }
-        pinnedIDs = tabs.prefix(Self.mostPinned).map(\.id)
+        pinnedIDs = tabs.prefix(Self.mostPinned - 1).map(\.id)
     }
 
     public init(from decoder: Decoder) throws {
@@ -245,6 +254,41 @@ public struct UserDocument: Hashable, Codable, Sendable {
         notes = try c.decodeIfPresent([Note].self, forKey: .notes) ?? []
         custom = try c.decodeIfPresent([CustomMetric].self, forKey: .custom) ?? []
         settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
+        if let saved = try c.decodeIfPresent(Bool.self, forKey: .healthAgePinned) {
+            healthAgePinned = saved
+        } else if c.contains(.tabs) {
+            upgradeOriginalLayout()
+        }
+    }
+
+    /// Match the shipped layout without comparing the per-installation UUIDs.
+    /// Run once for old documents, so subsequent edits and unpins survive reloads.
+    private mutating func upgradeOriginalLayout() {
+        func matches(_ page: TabPage, _ original: TabPage) -> Bool {
+            guard page.name == original.name, page.symbol == original.symbol, page.colour == original.colour,
+                  page.cards.count == original.cards.count else { return false }
+            return zip(page.cards, original.cards).allSatisfy { saved, template in
+                var card = template
+                card.id = saved.id
+                return card == saved
+            }
+        }
+
+        var originals = TabPage.templates.prefix(4).map(\.tab)
+        originals[2].cards.removeAll { $0.content == .metric(Metric.allDayHRV.id) }
+        for i in originals[2].cards.indices where originals[2].cards[i].content == .heartNotices {
+            originals[2].cards[i].size = .half
+        }
+        let standard = pinned.count == originals.count && zip(pinned, originals).allSatisfy(matches)
+        healthAgePinned = settings.healthAge && standard && settings.defaultTab != pinnedIDs.last
+        if healthAgePinned { pinnedIDs.removeLast() }
+
+        if let index = tabs.firstIndex(where: { matches($0, originals[2]) }) {
+            tabs[index].cards.insert(Card(.metric(Metric.allDayHRV.id)), at: 1)
+            for i in tabs[index].cards.indices where tabs[index].cards[i].content == .heartNotices {
+                tabs[index].cards[i].size = .full
+            }
+        }
     }
 
     // MARK: Metrics
@@ -288,7 +332,7 @@ public struct UserDocument: Hashable, Codable, Sendable {
     }
     /// False when the tab bar is full.
     @discardableResult public mutating func pin(_ id: UUID) -> Bool {
-        guard pinned.count < Self.mostPinned, tab(id) != nil, !pinnedIDs.contains(id) else { return false }
+        guard pinnedCount < Self.mostPinned, tab(id) != nil, !pinnedIDs.contains(id) else { return false }
         pinnedIDs.append(id)
         return true
     }

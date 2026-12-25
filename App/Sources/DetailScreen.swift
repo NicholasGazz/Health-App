@@ -89,6 +89,11 @@ struct DetailScreen: View {
                 HStack(alignment: .bottom) { value(shown); Spacer(minLength: 8); status(shown, guide, .trailing) }
                 VStack(alignment: .leading, spacing: 8) { value(shown); status(shown, guide, .leading) }
             }
+            if metric == .allDayHRV {
+                Paragraph("Average of Apple Health HRV readings across the calendar day, including sleep. Measured as SDNN in milliseconds.", 14, Theme.sub)
+            } else if metric == .overnightHRV {
+                Paragraph("Average HRV during your recorded sleep window, shown on the day you woke up.", 14, Theme.sub)
+            }
             goal(metric, shown)
             if let range = model.document.custom.first(where: { $0.id == id })?.printedRange {
                 Label("Range printed by your lab: \(range)", systemImage: "doc.text").type(14, .semibold, Theme.sub)
@@ -126,8 +131,20 @@ struct DetailScreen: View {
         }
     }
 
+    private var chipIDs: [MetricID] {
+        var ids = tab.flatMap(model.document.tab)?.metrics ?? []
+        if id == Metric.allDayHRV.id || id == Metric.overnightHRV.id {
+            let pair = [Metric.allDayHRV.id, Metric.overnightHRV.id]
+            if !ids.contains(where: pair.contains) { return pair }
+            if let missing = pair.first(where: { !ids.contains($0) }), let index = ids.firstIndex(where: pair.contains) {
+                ids.insert(missing, at: missing == Metric.allDayHRV.id ? index : index + 1)
+            }
+        }
+        return ids
+    }
+
     @ViewBuilder private var chips: some View {
-        let ids = tab.flatMap(model.document.tab)?.metrics ?? []
+        let ids = chipIDs
         if ids.count > 1, ids.contains(id) {
             Chips(options: ids.map { ($0, model.shortName($0)) }, selected: id) { current = $0; selected = nil }
         }

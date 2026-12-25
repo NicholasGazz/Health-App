@@ -34,6 +34,14 @@ import Testing
         #expect(daily(.steps, [reading(.steps, 5, "2026-06-01 08:00"), reading(.steps, 5, "2026-06-03 08:00")]).count == 2)
     }
 
+    @Test func allDayHRVIncludesWakingAndSleepingReadingsByCalendarDay() {
+        let days = daily(.allDayHRV, [reading(.allDayHRV, 40, "2026-06-01 23:30"),
+                                      reading(.allDayHRV, 50, "2026-06-02 05:00"),
+                                      reading(.allDayHRV, 90, "2026-06-02 09:00")])
+        #expect(days.map(\.value) == [40, 70])
+        #expect(days.map(\.day) == [Day(2026, 6, 1), Day(2026, 6, 2)])
+    }
+
     @Test func overnightHRVUsesOnlyReadingsTakenAsleep() {
         let nights = NightBuilder().nights(from: [sleep(.asleep, "2026-06-01 23:00", "2026-06-02 06:00")], zones: zones)
         let days = daily(.overnightHRV, [reading(.overnightHRV, 90, "2026-06-01 21:00"),

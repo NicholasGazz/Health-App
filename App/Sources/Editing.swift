@@ -38,11 +38,13 @@ struct EditTabsScreen: View {
                         guard let start = from.first else { return }
                         model.change("Move a tab") { $0.movePinned(from: start, to: to > start ? to - 1 : to) }
                     }
+                if document.showsHealthAgeTab { healthAgeRow(isPinned: true).moveDisabled(true) }
                 HStack { Image(systemName: "square.grid.2x2").foregroundStyle(Theme.sub).fixedSize().frame(minWidth: 26); Text("Browse"); Spacer(); Image(systemName: "lock").foregroundStyle(Theme.faint).accessibilityLabel("Always last") }.moveDisabled(true)
-            } header: { Text("In the tab bar, \(document.pinned.count) of \(UserDocument.mostPinned)") } footer: {
-                Text(document.pinned.count == UserDocument.mostPinned ? "Drag to reorder. Unpin one to make room for another." : "Drag to reorder.")
+            } header: { Text("In the tab bar, \(document.pinnedCount) of \(UserDocument.mostPinned)") } footer: {
+                Text(document.pinnedCount == UserDocument.mostPinned ? "Drag to reorder. Unpin one to make room for another." : "Drag to reorder.")
             }
             Section("Unpinned, opened from Browse") {
+                if document.settings.healthAge && !document.showsHealthAgeTab { healthAgeRow(isPinned: false) }
                 ForEach(document.unpinned) { row($0, isPinned: false) }
                 Button("New tab", systemImage: "plus") { isAdding = true }
             }
@@ -59,6 +61,21 @@ struct EditTabsScreen: View {
         } message: { _ in Text("Your readings are not affected.") }
     }
 
+    private func healthAgeRow(isPinned: Bool) -> some View {
+        Button {
+            model.change(isPinned ? "Unpin Health Age" : "Pin Health Age") { $0.setHealthAgePinned(!isPinned) }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: isPinned ? "minus.circle.fill" : "plus.circle.fill")
+                    .font(.title3).foregroundStyle(isPinned ? Theme.warning : Tint.teal.colour).frame(minWidth: 32, minHeight: 44)
+                Image(systemName: "heart.text.square").foregroundStyle(Tint.teal.colour).fixedSize().frame(minWidth: 26)
+                Text("Health Age")
+            }
+        }
+        .buttonStyle(.plain).disabled(!isPinned && model.document.pinnedCount >= UserDocument.mostPinned)
+        .accessibilityLabel(isPinned ? "Unpin Health Age" : "Pin Health Age")
+    }
+
     private func row(_ page: TabPage, isPinned: Bool) -> some View {
         HStack(spacing: 12) {
             Button {
@@ -66,7 +83,7 @@ struct EditTabsScreen: View {
             } label: {
                 Image(systemName: isPinned ? "minus.circle.fill" : "plus.circle.fill").font(.title3).foregroundStyle(isPinned ? Theme.warning : Tint.teal.colour).frame(minWidth: 32, minHeight: 44)
             }
-            .buttonStyle(.plain).disabled(!isPinned && model.document.pinned.count >= UserDocument.mostPinned).accessibilityLabel(isPinned ? "Unpin \(page.name)" : "Pin \(page.name)")
+            .buttonStyle(.plain).disabled(!isPinned && model.document.pinnedCount >= UserDocument.mostPinned).accessibilityLabel(isPinned ? "Unpin \(page.name)" : "Pin \(page.name)")
             Image(systemName: page.symbol).foregroundStyle(page.colour.colour).fixedSize().frame(minWidth: 26).accessibilityHidden(true)
             VStack(alignment: .leading) { Text(page.name); Text(cardCount(page)).font(.footnote).foregroundStyle(Theme.sub) }
         }

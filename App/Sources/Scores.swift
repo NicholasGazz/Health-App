@@ -9,7 +9,7 @@ extension HealthAge.Input {
 
 struct HealthAgeScreen: View {
     @Environment(AppModel.self) private var model
-    @State private var history: [(day: Day, value: Double)] = []
+    var isTab = false
 
     var body: some View {
         Screen(gap: 16) {
@@ -26,8 +26,8 @@ struct HealthAgeScreen: View {
             }
             Paragraph("A wellness estimate from this app. It is not Apple’s Health Age, a medical result or a prediction of how long you will live. Next update \(next.weekdayName) \(next.long).", 13, Theme.sub)
         }
-        .navigationTitle("Health Age").navigationBarTitleDisplayMode(.inline)
-        .task { history = model.healthAgeHistory().map { ($0.day, $0.result.years) } }
+        .navigationTitle("Health Age").navigationBarTitleDisplayMode(isTab ? .large : .inline)
+        .refreshable { await model.refresh() }
     }
     private var next: Day { model.today.startOfWeek(on: 1) + 7 }
 
@@ -57,6 +57,7 @@ struct HealthAgeScreen: View {
                 }
             }
         }
+        let history = model.healthAgeHistory().map { (day: $0.day, value: $0.result.years) }
         if history.count > 1 {
             VStack(alignment: .leading, spacing: 6) {
                 Heading("History")

@@ -99,7 +99,7 @@ enum Route: Hashable {
     case settings, data, sources, notes, corrections, backup, export, appIcon, hidden, alerts, privacy, devices, weekly, custom, tabs
 }
 
-enum Place: Hashable { case tab(UUID), browse }
+enum Place: Hashable { case tab(UUID), healthAge, browse }
 
 struct MainTabs: View {
     @Environment(AppModel.self) private var model
@@ -110,15 +110,26 @@ struct MainTabs: View {
         Binding(get: {
             if let place, isThere(place) { return place }
             if let first = model.document.settings.defaultTab, model.document.pinnedIDs.contains(first) { return .tab(first) }
-            return model.document.pinned.first.map { .tab($0.id) } ?? .browse
+            return model.document.pinned.first.map { .tab($0.id) } ?? (model.document.showsHealthAgeTab ? .healthAge : .browse)
         }, set: { place = $0 })
     }
-    private func isThere(_ place: Place) -> Bool { if case .tab(let id) = place { model.document.pinnedIDs.contains(id) } else { true } }
+    private func isThere(_ place: Place) -> Bool {
+        switch place {
+        case .tab(let id): model.document.pinnedIDs.contains(id)
+        case .healthAge: model.document.showsHealthAgeTab
+        case .browse: true
+        }
+    }
 
     var body: some View {
         TabView(selection: current) {
             ForEach(model.document.pinned) { page in
                 Tab(page.name, systemImage: page.symbol, value: Place.tab(page.id)) { Stack { TabScreen(id: page.id) } }
+            }
+            if model.document.showsHealthAgeTab {
+                Tab("Health Age", systemImage: "heart.text.square", value: Place.healthAge) {
+                    Stack { HealthAgeScreen(isTab: true) }
+                }
             }
             Tab("Browse", systemImage: "square.grid.2x2", value: Place.browse) { Stack { BrowseScreen() } }
         }

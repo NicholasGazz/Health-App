@@ -76,10 +76,19 @@ import XCTest
             app.swipeUp(); keep("Detail, meaning")
             back()
         }
+        tap(app.tabBars.buttons["Heart"])
+        tap(app.buttons["metric-card.allDayHRV"].firstMatch)
+        XCTAssertTrue(app.navigationBars["All-day HRV"].waitForExistence(timeout: 10))
+        keep("All-day HRV")
+        tap(app.buttons["Overnight HRV"].firstMatch)
+        XCTAssertTrue(app.navigationBars["Overnight HRV"].waitForExistence(timeout: 10))
+        back()
+        tap(app.tabBars.buttons["Health Age"])
+        XCTAssertTrue(app.navigationBars["Health Age"].waitForExistence(timeout: 10))
         let tabs = app.tabBars.buttons.allElementsBoundByIndex.map { $0.label }
         for tab in tabs where tab != "Browse" { app.tabBars.buttons[tab].tap(); keep("Tab, \(tab)"); app.swipeUp(); keep("Tab, \(tab), lower") }
         browse()
-        open("Health Age"); keep("Health Age"); back()
+        tap(app.buttons["browse.healthAge"]); keep("Health Age"); back()
         open("Sleep score"); keep("Sleep score"); back()
         open("Readiness"); keep("Readiness"); back()
         tap(app.buttons["Settings"]); keep("Settings"); app.swipeUp(); keep("Settings, lower")

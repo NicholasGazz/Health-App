@@ -5,18 +5,70 @@ import Testing
 @Suite struct TabTests {
     @Test func startsWithTheApprovedTabs() {
         let doc = UserDocument()
-        #expect(doc.pinned.map(\.name) == ["Today", "Sleep", "Heart", "Weight"])
-        #expect(doc.unpinned.map(\.name) == ["Fitness", "Recovery"])
+        #expect(doc.pinned.map(\.name) == ["Today", "Sleep", "Heart"])
+        #expect(doc.unpinned.map(\.name) == ["Weight", "Fitness", "Recovery"])
+        #expect(doc.showsHealthAgeTab && doc.pinnedCount == 4)
+        let heart = doc.pinned[2]
+        #expect(Card.rows(heart.cards)[1].map(\.content) == [.metric(Metric.allDayHRV.id), .metric(Metric.overnightHRV.id)])
         for tab in doc.tabs { for card in tab.cards { #expect(card.isKnown(in: doc), "\(card)") } }
+    }
+
+    @Test func healthAgeCanBeHiddenOrReplacedWithoutLosingWeight() throws {
+        var doc = UserDocument()
+        let weight = doc.unpinned[0]
+        doc.settings.healthAge = false
+        #expect(!doc.showsHealthAgeTab && doc.pinnedCount == 3)
+        doc.settings.healthAge = true
+        #expect(doc.showsHealthAgeTab)
+        doc.setHealthAgePinned(false)
+        #expect(doc.pin(weight.id) == true)
+        doc.setHealthAgePinned(true)
+        #expect(!doc.showsHealthAgeTab && doc.pinnedCount == 4)
+        doc.unpin(weight.id)
+        let saved = try JSONDecoder().decode(UserDocument.self, from: JSONEncoder().encode(doc))
+        #expect(!saved.showsHealthAgeTab && saved.tab(weight.id) == weight)
+        doc.setHealthAgePinned(true)
+        #expect(doc.showsHealthAgeTab)
+    }
+
+    @Test func upgradePreservesExistingCardsAndCustomPins() throws {
+        struct OldLayout: Encodable {
+            var tabs = UserDocument().tabs
+            var pinnedIDs: [UUID] = []
+            var settings = AppSettings()
+            func upgrade() throws -> UserDocument {
+                try JSONDecoder().decode(UserDocument.self, from: JSONEncoder().encode(self))
+            }
+        }
+        var old = OldLayout()
+        old.tabs[2].cards.removeAll { $0.content == .metric(Metric.allDayHRV.id) }
+        for i in old.tabs[2].cards.indices where old.tabs[2].cards[i].content == .heartNotices {
+            old.tabs[2].cards[i].size = .half
+        }
+        old.pinnedIDs = old.tabs.prefix(4).map(\.id)
+        let updated = try old.upgrade()
+        #expect(updated.showsHealthAgeTab && updated.pinnedIDs == Array(old.pinnedIDs.prefix(3)))
+        #expect(updated.unpinned.first == old.tabs[3])
+        #expect(updated.tabs[2].cards[1].content == .metric(Metric.allDayHRV.id))
+        #expect(updated.tabs[2].cards[2] == old.tabs[2].cards[1])
+        #expect(try JSONDecoder().decode(UserDocument.self, from: JSONEncoder().encode(updated)) == updated)
+        old.settings.defaultTab = old.tabs[3].id
+        #expect(try old.upgrade().pinnedIDs == old.pinnedIDs)
+        old.settings.defaultTab = nil
+        old.pinnedIDs.swapAt(0, 1)
+        #expect(try old.upgrade().pinnedIDs == old.pinnedIDs)
+        old.tabs[2].cards[1].tint = .amber
+        let custom = try old.upgrade()
+        #expect(custom.tabs == old.tabs && !custom.showsHealthAgeTab)
     }
 
     @Test func onlyFourTabsCanBePinned() {
         var doc = UserDocument()
-        let fitness = doc.unpinned[0].id
-        #expect(doc.pin(fitness) == false && doc.pinned.count == 4)
+        let fitness = doc.unpinned[1].id
+        #expect(doc.pin(fitness) == false && doc.pinnedCount == 4)
         doc.unpin(doc.pinned[1].id)
         #expect(doc.pin(fitness) == true)
-        #expect(doc.pinned.map(\.name) == ["Today", "Heart", "Weight", "Fitness"])
+        #expect(doc.pinned.map(\.name) == ["Today", "Heart", "Fitness"])
     }
 
     @Test func tabsCanBeMadeCopiedMovedAndDeleted() {
@@ -27,7 +79,7 @@ import Testing
         #expect(doc.tab(copy)?.name == "Wind down copy" && doc.tab(copy)?.cards.map(\.content) == [.metric(Metric.bedtime.id)])
         #expect(doc.tab(copy)?.cards[0].id != doc.tab(id)?.cards[0].id)
         doc.movePinned(from: 0, to: 2)
-        #expect(doc.pinned.map(\.name) == ["Sleep", "Heart", "Today", "Weight"])
+        #expect(doc.pinned.map(\.name) == ["Sleep", "Heart", "Today"])
         doc.delete(id)
         #expect(doc.tab(id) == nil && doc.tabs.count == 7)
     }
@@ -42,7 +94,7 @@ import Testing
 
     @Test func turningAScoreOffHidesItsCardsWithoutForgettingThem() {
         var doc = UserDocument()
-        let recovery = doc.unpinned[1]
+        let recovery = doc.unpinned[2]
         #expect(doc.visibleCards(recovery).contains { $0.content == .score(.readiness) })
         doc.settings.readiness = false
         #expect(!doc.visibleCards(recovery).contains { $0.content == .score(.readiness) })
@@ -55,7 +107,7 @@ import Testing
     @Test func everyChangeCanBeUndoneAndRedone() {
         var history = History(UserDocument())
         history.change("Rename tab") { $0.tabs[0].name = "Mine" }
-        history.change("Pin") { $0.unpin($0.pinned[3].id) }
+        history.change("Pin") { $0.unpin($0.pinned[2].id) }
         #expect(history.undoName == "Pin")
         history.undo(); history.undo()
         #expect(history.now.tabs[0].name == "Today" && !history.canUndo)
@@ -99,7 +151,7 @@ import Testing
 
     @Test func missingSettingsFallBackToDefaults() throws {
         let doc = try JSONDecoder().decode(UserDocument.self, from: Data(#"{"settings":{"accent":"coral"}}"#.utf8))
-        #expect(doc.settings.accent == .coral && doc.settings.readiness && doc.pinned.count == 4)
+        #expect(doc.settings.accent == .coral && doc.settings.readiness && doc.pinnedCount == 4)
     }
 }
 

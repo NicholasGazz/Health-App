@@ -34,7 +34,7 @@ struct BrowseScreen: View {
         let settings = model.document.settings, hidden = settings.hiddenCategories
         if settings.healthAge || settings.sleepScore || settings.readiness {
             ListCard("Scores") {
-                if settings.healthAge { LinkRow("Health Age", ageLine, symbol: Score.healthAge.symbol, tint: Score.healthAge.tint.colour, to: .healthAge) }
+                if settings.healthAge { LinkRow("Health Age", ageLine, symbol: Score.healthAge.symbol, tint: Score.healthAge.tint.colour, to: .healthAge).accessibilityIdentifier("browse.healthAge") }
                 if settings.sleepScore { LinkRow("Sleep score", symbol: Score.sleep.symbol, tint: Score.sleep.tint.colour, value: model.sleepScore().map { "\($0.total)" }, to: .score(.sleep)) }
                 if settings.readiness { LinkRow("Readiness", symbol: Score.readiness.symbol, tint: Score.readiness.tint.colour, value: model.readiness().map { "\($0.total)" }, to: .score(.readiness)) }
             }

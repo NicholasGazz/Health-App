@@ -9,11 +9,34 @@ private func series(_ values: [Double?]) -> DailySeries { DailySeries(first: tod
     @Test func everyMetricHasCompleteContent() {
         for metric in Metric.all {
             guard let e = Explanation.of(metric.id) else { Issue.record("\(metric.name) has none"); continue }
-            #expect(![e.what, e.how, e.doctor].contains("") && !e.lower.isEmpty && !e.higher.isEmpty && !e.act.isEmpty)
-            let all = ([e.what, e.how, e.doctor] + e.lower + e.higher + e.act).joined(separator: " ")
+            #expect(![e.what, e.why, e.how, e.read, e.doctor].contains("") && !e.act.isEmpty, "\(metric.name)")
+            #expect(e.changes.count >= 3, "\(metric.name) names \(e.changes.count) things that change it")
+            #expect(e.changes.allSatisfy { !$0.name.isEmpty && !$0.when.isEmpty && !$0.why.isEmpty }, "\(metric.name)")
+            #expect(!e.see.isEmpty && e.see.allSatisfy { Metric.byID[$0] != nil && $0 != metric.id }, "\(metric.name) links to \(e.see.map(\.rawValue))")
+            let all = ([e.what, e.why, e.how, e.read, e.doctor] + e.act + e.changes.flatMap { [$0.name, $0.when, $0.why] }).joined(separator: " ")
             #expect(!all.contains("—") && !all.contains("911"), "\(metric.name)")
         }
         #expect(Set(Explanation.all.keys) == Set(Metric.all.map(\.id)))
+    }
+
+    /// Text copied from one metric to another tells the owner nothing about the one they opened.
+    @Test func noTwoMetricsShareAnExplanation() {
+        for (name, part) in [("what", \Explanation.what), ("why", \.why), ("read", \.read)] as [(String, KeyPath<Explanation, String>)] {
+            let same = Dictionary(grouping: Metric.all) { Explanation.of($0.id)?[keyPath: part] ?? $0.name }.values.filter { $0.count > 1 }
+            #expect(same.isEmpty, "\(name) is shared by \(same.map { $0.map(\.name).joined(separator: ", ") })")
+        }
+        let same = Dictionary(grouping: Metric.all) { Explanation.of($0.id)?.changes ?? [] }.values.filter { $0.count > 1 }
+        #expect(same.isEmpty, "changes are shared by \(same.map { $0.map(\.name).joined(separator: ", ") })")
+    }
+
+    @Test func sortsWhatChangesItByDirection() throws {
+        let e = try #require(Explanation.of(Metric.restingHeartRate.id))
+        #expect(e.lowers.contains { $0.name.contains("fitness") } && e.raises.contains { $0.name.contains("Alcohol") })
+        #expect(e.lowers.count + e.raises.count + e.eitherWay.count == e.changes.count)
+    }
+
+    @Test func aDayUnderTheDailyIntakeIsNotAWarning() {
+        #expect(meaning(.iron, [5]) == "Your latest reading is below the guideline. The intake is an average to aim for over time, and only food you log is counted.")
     }
 
     private func meaning(_ metric: Metric, _ values: [Double?]) -> String {

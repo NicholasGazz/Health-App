@@ -127,7 +127,7 @@ struct MainTabs: View {
                 Tab(page.name, systemImage: page.symbol, value: Place.tab(page.id)) { Stack { TabScreen(id: page.id) } }
             }
             if model.document.showsHealthAgeTab {
-                Tab("Health Age", systemImage: "heart.text.square", value: Place.healthAge) {
+                Tab("Health Age", systemImage: Score.healthAge.symbol, value: Place.healthAge) {
                     Stack { HealthAgeScreen(isTab: true) }
                 }
             }

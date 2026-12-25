@@ -2,12 +2,30 @@ import Foundation
 
 /// Written in advance for each metric, in Resources/explanations.json.
 public struct Explanation: Hashable, Codable, Sendable {
+    /// One thing that moves the figure.
+    public struct Change: Hashable, Codable, Sendable {
+        public enum Way: String, Codable, Sendable { case raises, lowers, either }
+        public var name: String
+        public var way: Way
+        /// How soon it shows, such as "Same night" or "Over months".
+        public var when: String
+        public var why: String
+    }
     public var what: String
+    public var why: String
+    /// Where the figure comes from, and where it can be wrong.
     public var how: String
-    public var lower: [String]
-    public var higher: [String]
+    /// How to tell a real change from an ordinary wobble.
+    public var read: String
+    public var changes: [Change]
     public var act: [String]
     public var doctor: String
+    /// Other metrics worth reading beside this one.
+    public var see: [MetricID]
+
+    public var raises: [Change] { changes.filter { $0.way == .raises } }
+    public var lowers: [Change] { changes.filter { $0.way == .lowers } }
+    public var eitherWay: [Change] { changes.filter { $0.way == .either } }
 
     static let all: [MetricID: Explanation] = {
         let url = Bundle.module.url(forResource: "explanations", withExtension: "json")!

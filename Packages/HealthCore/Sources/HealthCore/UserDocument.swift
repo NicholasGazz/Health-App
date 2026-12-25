@@ -23,7 +23,7 @@ public enum Score: String, Codable, Sendable, CaseIterable, Identifiable {
     case healthAge, sleep, readiness
     public var id: String { rawValue }
     public var name: String { switch self { case .healthAge: "Health Age"; case .sleep: "Sleep score"; case .readiness: "Readiness" } }
-    public var symbol: String { switch self { case .healthAge: "sun.max"; case .sleep: "moon"; case .readiness: "waveform.path.ecg" } }
+    public var symbol: String { switch self { case .healthAge: "heart.text.square"; case .sleep: "moon"; case .readiness: "waveform.path.ecg" } }
     public var tint: Tint { self == .sleep ? .violet : .teal }
 }
 

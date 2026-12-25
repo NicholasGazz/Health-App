@@ -38,6 +38,7 @@ struct DetailScreen: View {
                 } else {
                     chips
                     NoData(metric: metric) { sheet = .add }
+                    MeaningSection(metric: metric)
                 }
                 related(metric)
                 ListCard("Readings") {
@@ -102,13 +103,21 @@ struct DetailScreen: View {
                 Button { sheet = .source } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Image(systemName: "book").accessibilityHidden(true)
-                        Text((guide.band == nil && guide.typical != nil ? "Typical, not a health target. " : "") + "\(guide.sourceName), \(guide.date)").multilineTextAlignment(.leading)
+                        Text(sourceText(guide)).multilineTextAlignment(.leading)
                         Image(systemName: "chevron.right").accessibilityHidden(true)
                     }
-                    .type(13, .regular, Theme.sub).frame(minHeight: 32)
+                    .type(13, .regular, Theme.sub).frame(minHeight: 44).contentShape(.rect)
                 }
-                .buttonStyle(.plain).accessibilityHint("Opens where this range comes from")
+                .buttonStyle(.plain).accessibilityIdentifier("guidelines").accessibilityHint("Opens every guideline for this metric, and where each comes from")
             }
+        }
+    }
+    private func sourceText(_ guide: Guideline) -> String {
+        let more = model.guidelines(id).count - 1, rest = more > 0 ? ", and \(more) more" : ""
+        return switch guide.kind {
+        case .none: "No published range. See why" + (more > 0 ? ", and what is known" : "")
+        case .guideline: "\(guide.sourceName), \(guide.date)" + rest
+        default: "\(guide.kind.name). \(guide.sourceName), \(guide.date)" + rest
         }
     }
     private func value(_ latest: Latest) -> some View {
@@ -121,7 +130,7 @@ struct DetailScreen: View {
     private func status(_ latest: Latest, _ guide: Guideline?, _ side: HorizontalAlignment) -> some View {
         VStack(alignment: side, spacing: 4) {
             if let found = latest.assessment { StatusLabel(status: found.status, text: found.label, size: 15) }
-            if let guide { Text(guide.band == nil ? guide.shown : "Guideline \(guide.shown)").type(15, .semibold) }
+            if let guide, guide.kind == .guideline || guide.kind == .typical { Text(guide.band == nil ? guide.shown : "Guideline \(guide.shown)").type(15, .semibold) }
         }
         .multilineTextAlignment(side == .trailing ? .trailing : .leading).accessibilityElement(children: .combine)
     }
@@ -217,7 +226,7 @@ struct DetailScreen: View {
             RoundButton(symbol: "chevron.left", label: "Earlier", isOn: from.map { $0 > first } ?? period.canMove(day, by: -1, today: model.today, first: first)) { move(-1) }
             Spacer()
             Button { sheet = .date } label: {
-                Label(period == .day ? day.withWeekday : model.plot(id, period, end: last, from: from)?.title ?? "", systemImage: "calendar").type(15, .semibold).frame(minHeight: 44)
+                Label(period == .day ? day.withWeekday : model.plot(id, period, end: last, from: from)?.title ?? "", systemImage: "calendar").type(15, .semibold).frame(minWidth: 88, minHeight: 44).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityHint("Choose a date, or your own start and end")
             Spacer()
@@ -286,7 +295,7 @@ struct MetricChanges: View {
     var body: some View {
         Heading("What changed", link: nil)
             .overlay(alignment: .trailing) {
-                NavigationLink((found?.count ?? 0) > 3 ? "All \(found!.count)" : "All", value: Route.changes([id], title: title)).type(15, .semibold, Tint.teal.colour).frame(minHeight: 44)
+                NavigationLink((found?.count ?? 0) > 3 ? "All \(found!.count)" : "All", value: Route.changes([id], title: title)).type(15, .semibold, Tint.teal.colour).frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(.rect)
             }
         FindingList(found: found.map { Array($0.prefix(3)) }, quiet: "Nothing stands out. \(title) moved within its normal spread.", when: end < model.today ? "The \(view) days to \(end.long)" : "Last \(view) days")
             .task(id: FindingKey(ids: [id], view: view, newest: [model.latest(id)?.value], sensitivity: model.document.sensitivity(id), end: end)) { found = await model.findings([id], view: view, through: end) }
@@ -325,7 +334,7 @@ struct TrendTable: View {
                     Rectangle().fill(Theme.line).frame(height: 1).gridCellUnsizedAxes(.horizontal).accessibilityHidden(true)
                     GridRow {
                         Text(row.name).type(15, .semibold)
-                        Text(row.change.isEmpty ? "Needs \(row.needed - row.recorded) more" : row.change).type(row.change.isEmpty ? 13 : 15, .regular, row.change.isEmpty ? Theme.sub : Theme.text)
+                        Text(row.change.isEmpty ? "Needs \(row.needed - row.recorded) more" : row.change).frame(maxWidth: .infinity, alignment: .leading).type(row.change.isEmpty ? 13 : 15, .regular, row.change.isEmpty ? Theme.sub : Theme.text)
                         direction(row)
                         Sparkline(values: row.pattern, tint: tint, height: 28).frame(width: 72)
                     }
@@ -333,7 +342,7 @@ struct TrendTable: View {
                     .accessibilityElement(children: .ignore).accessibilityLabel(spoken(row))
                 }
             }
-            .padding(.horizontal, 16).padding(.vertical, 4).background(Theme.card, in: .rect(cornerRadius: Theme.radius))
+            .frame(maxWidth: .infinity).padding(.horizontal, 16).padding(.vertical, 4).background(Theme.card, in: .rect(cornerRadius: Theme.radius))
         }
     }
     private func direction(_ row: TrendRow) -> some View {
@@ -349,27 +358,36 @@ struct MeaningSection: View {
     let metric: Metric
     @Environment(AppModel.self) private var model
     var body: some View {
+        let series = model.series(metric.id), explained = Explanation.of(metric.id), guides = model.guidelines(metric.id)
         VStack(alignment: .leading, spacing: 6) {
-            Heading("What this means")
+            Heading(series == nil ? "About this metric" : "What this means")
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 6) {
-                    if let series = model.series(metric.id) {
+                    if let series {
                         Text("What your value means").type(16, .bold)
                         Paragraph(Meaning.of(series, metric: metric, person: model.person, format: model.format(metric)).text)
+                    } else if let explained {
+                        Paragraph(explained.what)
                     }
-                    if let explained = Explanation.of(metric.id), !explained.act.isEmpty {
+                    if let explained, !explained.act.isEmpty {
                         Text("What to change").type(16, .bold).padding(.top, 6)
-                        Paragraph(explained.act.joined(separator: " "))
+                        Bullets(items: explained.act, tint: model.tint(metric.id))
                     }
                 }
                 .padding(.vertical, 14)
-                if let explained = Explanation.of(metric.id) {
+                if let explained {
                     line
-                    opening("What it measures and why it matters") { Paragraph(explained.what) }
+                    opening("What it measures and why it matters") { VStack(alignment: .leading, spacing: 8) { Paragraph(explained.what); Paragraph(explained.why) } }
                     line
-                    opening("How it is measured") { Paragraph(explained.how) }
+                    opening("How to read a change") { Paragraph(explained.read) }
                     line
                     opening("What raises or lowers it") { RaisesLowers(explained: explained) }
+                    line
+                    if !guides.isEmpty {
+                        opening(guides.count == 1 ? "Guideline" : "\(guides.count) guidelines and findings") { GuidelineList(guides: guides) }
+                        line
+                    }
+                    opening("How it is measured") { Paragraph(explained.how) }
                     line
                     opening("When to speak to a doctor") { Paragraph(explained.doctor) }
                     line
@@ -388,12 +406,66 @@ struct MeaningSection: View {
     }
 }
 
+/// Everything that moves a figure: what it is, how soon it shows, and why.
 struct RaisesLowers: View {
     let explained: Explanation
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if !explained.lower.isEmpty { Text("Lowers it").type(15, .semibold, Theme.sub); Bullets(items: explained.lower) }
-            if !explained.higher.isEmpty { Text("Raises it").type(15, .semibold, Theme.sub); Bullets(items: explained.higher) }
+        VStack(alignment: .leading, spacing: 18) {
+            group("Raises it", "arrow.up", explained.raises)
+            group("Lowers it", "arrow.down", explained.lowers)
+            group("Can move it either way", "arrow.up.arrow.down", explained.eitherWay)
+        }
+    }
+    @ViewBuilder private func group(_ title: String, _ symbol: String, _ changes: [Explanation.Change]) -> some View {
+        if !changes.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Label(title, systemImage: symbol).type(15, .semibold, Theme.sub).accessibilityAddTraits(.isHeader)
+                ForEach(changes, id: \.name) { change in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(change.name).type(16, .semibold)
+                        Text(change.when).type(13, .semibold, Theme.sub)
+                        Paragraph(change.why, 15)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
+                }
+            }
+        }
+    }
+}
+
+/// Each published statement about a metric, with what sort it is, so a study is never read as a target.
+struct GuidelineList: View {
+    let guides: [Guideline]
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ForEach(Array(guides.enumerated()), id: \.offset) { _, guide in
+                VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(guide.kind.name).type(13, .semibold, Theme.sub)
+                        if guide.kind == .none {
+                            Paragraph(guide.reason ?? "No published range was found for this measurement.")
+                        } else {
+                            Text(guide.title).type(16, .semibold)
+                            Paragraph(guide.shown)
+                            if guide.appliesTo != "Everyone" { Paragraph("Applies to: \(guide.appliesTo.lowercasedFirst)", 14, Theme.sub) }
+                            if let reason = guide.reason { Paragraph(reason, 14, Theme.sub) }
+                        }
+                        if !guide.note.isEmpty { Paragraph(guide.note, 14, Theme.sub) }
+                    }
+                    .accessibilityElement(children: .combine)
+                    SourceLink(name: guide.sourceName, date: guide.date, url: guide.url)
+                }
+            }
+        }
+    }
+}
+
+struct SourceLink: View {
+    let name: String, date: String, url: URL?
+    var body: some View {
+        if !name.isEmpty {
+            let text = [name, date].filter { !$0.isEmpty }.joined(separator: ", ")
+            if let url { Link(destination: url) { SourceLine(text, tint: Tint.teal.colour).multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(.rect) } } else { SourceLine(text) }
         }
     }
 }
@@ -570,15 +642,23 @@ struct AboutMetricScreen: View {
                     }
                     .card()
                 }
+                let guides = model.guidelines(id)
                 if let explained = Explanation.of(id) {
-                    let tint = model.tint(id)
-                    if !explained.act.isEmpty { section("What to change") { Bullets(items: explained.act, tint: tint) } }
                     section("What it measures") { Paragraph(explained.what) }
-                    section("How it is measured") { Paragraph(explained.how) }
+                    section("Why it matters") { Paragraph(explained.why) }
+                    if !explained.act.isEmpty { section("What to change") { Bullets(items: explained.act, tint: model.tint(id)) } }
+                    section("How to read a change") { Paragraph(explained.read) }
                     section("What raises or lowers it") { RaisesLowers(explained: explained) }
+                    if !guides.isEmpty { section("Guidelines and findings") { GuidelineList(guides: guides) } }
+                    section("How it is measured") { Paragraph(explained.how) }
                     section("When to speak to a doctor") { Paragraph(explained.doctor) }
+                    let beside = explained.see.compactMap(model.metric)
+                    if !beside.isEmpty {
+                        ListCard("Read it beside") {
+                            ForEach(beside) { other in LinkRow(model.name(other.id), symbol: other.symbol, tint: model.tint(other.id), value: model.latest(other.id)?.parts.text, to: .metric(other.id, tab: nil)) }
+                        }
+                    }
                 }
-                if let guide = model.guideline(id) { SourceLine("\(guide.sourceName), \(guide.date)") }
                 Paragraph("General information. It was written for this app and has not been reviewed by a health professional.", 13, Theme.sub)
             }
         }
@@ -603,27 +683,39 @@ struct GuidelineSheet: View {
     var body: some View {
         Stack {
             Screen {
-                if let guide = model.guideline(metric.id) {
+                let guides = model.guidelines(metric.id)
+                if let guide = guides.first {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(guide.title).type(24, .bold)
-                        Text(guide.shown).type(18, .semibold)
+                        Text(guide.kind.name).type(14, .semibold, Theme.sub)
+                        Text(guide.kind == .none ? model.name(metric.id) : guide.title).type(24, .bold)
+                        if guide.kind == .none { Paragraph(guide.reason ?? "No published range was found for this measurement.") } else { Text(guide.shown).type(18, .semibold) }
                     }
-                    ListCard(note: "Your age and sex come from Apple Health when the app runs. This app never saves them.") {
-                        fact("Applies to", guide.appliesTo)
-                        fact("Published by", guide.sourceName)
-                        fact("Date", guide.date)
-                        fact("Last checked", guide.checked)
+                    if guide.kind != .none {
+                        ListCard(note: "Your age and sex come from Apple Health when the app runs. This app never saves them.") {
+                            fact("Applies to", guide.appliesTo)
+                            fact("Published by", guide.sourceName)
+                            fact("Date", guide.date)
+                            fact("How it was checked", guide.checked)
+                        }
+                        if !guide.steps.isEmpty, !guide.limits.isEmpty { ListCard("How the status is set") { ForEach(guide.limits, id: \.name) { fact($0.name, $0.text) } } }
+                        if let reason = guide.reason { Paragraph(reason, 15, Theme.sub) }
                     }
-                    if !guide.limits.isEmpty { ListCard("How the status is set") { ForEach(guide.limits, id: \.name) { fact($0.name, $0.text) } } }
                     if !guide.note.isEmpty { Paragraph(guide.note, 15, Theme.sub) }
-                    ListCard {
-                        if let url = guide.url { Link(destination: url) { Row("Open the source", url.host(), symbol: "book", tint: Tint.teal.colour) { Chevron() } } }
-                        NavigationLink { SourcesList() } label: { Row("All sources", "\(GuidelineBook.standard.rows.count) entries, checked \(checkedOn)", symbol: "list.bullet", tint: Tint.teal.colour) { Chevron() } }.buttonStyle(.plain)
+                    if let url = guide.url { ListCard { Link(destination: url) { Row("Open the source", url.host(), symbol: "book", tint: Tint.teal.colour) { Chevron() } } } }
+                    if guides.count > 1 {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Heading("Also published")
+                            Paragraph("These add context. They never change the status above.", 14, Theme.sub)
+                            GuidelineList(guides: Array(guides.dropFirst())).card()
+                        }
                     }
                 }
-                Paragraph("This range is for the general population. It is not based on your past readings.", 14, Theme.sub)
+                ListCard {
+                    NavigationLink { SourcesList() } label: { Row("All sources", "\(GuidelineBook.standard.rows.count) entries, checked \(checkedOn)", symbol: "list.bullet", tint: Tint.teal.colour) { Chevron() } }.buttonStyle(.plain)
+                }
+                Paragraph("Published figures describe the general population. None of them is based on your past readings.", 14, Theme.sub)
             }
-            .navigationTitle("Guideline source").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Guidelines").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
         .presentationDragIndicator(.visible)
@@ -639,28 +731,42 @@ struct GuidelineSheet: View {
 private var checkedOn: String { let p = GuidelineBook.standard.compiled.split(separator: "-").compactMap { Int($0) }; return p.count == 3 ? "\(Day(p[0], p[1], p[2]).monthName) \(p[0])" : "" }
 
 struct SourcesList: View {
+    /// One group, or an index of them all.
+    var group: String?
     @State private var text = ""
     var body: some View {
-        let rows = GuidelineBook.standard.rows.filter { text.isEmpty || "\($0.group) \($0.metric) \($0.source)".localizedCaseInsensitiveContains(text) }
+        let all = GuidelineBook.standard.rows.filter { group == nil || $0.group == group }
+        let rows = all.filter { text.isEmpty || "\($0.group) \($0.metric) \($0.source)".localizedCaseInsensitiveContains(text) }
+        let groups = Array(Set(rows.map(\.group))).sorted()
         Screen {
             TextBox(prompt: "Search guidelines", text: $text, symbol: "magnifyingglass")
-            ForEach(Array(Set(rows.map(\.group))).sorted(), id: \.self) { group in
-                ListCard(group) {
-                    ForEach(rows.filter { $0.group == group }) { row in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(row.metric).type(16, .semibold)
-                            if !row.within.isEmpty { Text("Within: \(row.within)").type(14) }
-                            if !row.slightly.isEmpty { Text("Slightly outside: \(row.slightly)").type(14) }
-                            if !row.well.isEmpty { Text("Well outside: \(row.well)").type(14) }
-                            if !row.note.isEmpty { Text(row.note).type(13, .regular, Theme.sub) }
-                            if let url = row.url { Link(destination: url) { SourceLine("\(row.source), \(row.date)") }.frame(minHeight: 36) } else { SourceLine("\(row.source), \(row.date)") }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12)
+            if group == nil, text.isEmpty {
+                ListCard(note: GuidelineBook.standard.status) {
+                    ForEach(groups, id: \.self) { name in
+                        let count = rows.filter { $0.group == name }.count
+                        NavigationLink { SourcesList(group: name) } label: { Row(name) { Chevron(value: "\(count)") } }.buttonStyle(.plain).accessibilityIdentifier("sources.\(name)")
                     }
                 }
+            } else if rows.isEmpty {
+                EmptyNote(symbol: "magnifyingglass", title: "Nothing found", text: "Try the name of a metric, or of the group that published the guideline.")
+            } else {
+                ForEach(groups, id: \.self) { name in ListCard(group == nil ? name : nil) { ForEach(rows.filter { $0.group == name }) { entry($0) } } }
             }
         }
-        .navigationTitle("Guidelines and sources").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(group ?? "Guidelines and sources").navigationBarTitleDisplayMode(.inline)
+    }
+    private func entry(_ row: GuidelineBook.SourceRow) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(row.metric).type(16, .semibold)
+            if row.kind != .none { Text(row.kind.name).type(13, .semibold, Theme.sub) }
+            // "Within" only means something when there is an outside.
+            if !row.within.isEmpty { Text(row.slightly.isEmpty && row.well.isEmpty ? row.within : "Within: \(row.within)").type(14) }
+            if !row.slightly.isEmpty { Text("Slightly outside: \(row.slightly)").type(14) }
+            if !row.well.isEmpty { Text("Well outside: \(row.well)").type(14) }
+            if !row.note.isEmpty { Text(row.note).type(13, .regular, Theme.sub) }
+            SourceLink(name: row.source, date: row.date, url: row.url)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12)
     }
 }
 

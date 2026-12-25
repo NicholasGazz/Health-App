@@ -105,6 +105,12 @@ actor FakeHealth: HealthSource {
         #expect(model.latest(Metric.waist.id) == nil)
     }
 
+    @Test func everyGuidelineForAPersonIsOffered() async throws {
+        let model = await Bench().ready([.restingHeartRate, .sleep])
+        let found = model.guidelines(Metric.sleep.id)
+        #expect(found.count > 2 && found.first == model.guideline(Metric.sleep.id))
+    }
+
     @Test func bloodPressureIsShownAsAPair() async throws {
         let model = await Bench().ready([.systolic, .diastolic])
         let text = try #require(model.latest(Metric.systolic.id)).parts.number

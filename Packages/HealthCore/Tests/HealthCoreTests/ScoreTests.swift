@@ -55,6 +55,12 @@ private func flat(_ value: Double, _ days: Int, then changes: [Double?] = []) ->
         #expect(HealthAge.estimate(age: 45, sex: .male, fitness: 70, pulse: 48, sleepHours: 7.5, variability: 30).improvements.isEmpty)
     }
 
+    @Test func neverSuggestsAChangeThatRoundsToNothing() {
+        // One beat above 60 would be worth 0.03 of a year, which is printed as 0.0.
+        let r = HealthAge.estimate(age: 45, sex: .male, fitness: 30, pulse: 61, sleepHours: 6.95, variability: 30)
+        #expect(r.improvements.map(\.input) == [.fitness])
+    }
+
     @Test func historyHasOnePointEachMonday() {
         let history = HealthAge.history(through: day, weeks: 10, born: Day(1984, 1, 1), sex: .male, inputs(vo2: flat(42, 400), pulse: flat(60, 400)))
         #expect(history.count == 10 && history.allSatisfy { $0.day.weekday == 1 } && history.last!.day <= day)

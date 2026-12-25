@@ -50,7 +50,7 @@ jobs:
       - name: Embed the entitlements and package
         run: |
           app=build/dd/Build/Products/Release-iphoneos/Cairn.app
-          # Placeholder signatures, widget first. SideStore reads the wanted entitlements from them, then signs again.
+          # Placeholder signatures, widget first. The signing app reads the wanted entitlements from them, then signs again.
           codesign --force --sign - --generate-entitlement-der --entitlements Widget.entitlements "$app/PlugIns/CairnWidget.appex"
           codesign --force --sign - --generate-entitlement-der --entitlements Cairn.entitlements "$app"
           codesign --verify --deep --strict "$app"

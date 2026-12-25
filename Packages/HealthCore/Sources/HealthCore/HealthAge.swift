@@ -65,7 +65,7 @@ public struct HealthAge: Hashable, Sendable {
         let fitnessError = Input.fitness.kept * deviceError.fitness / 3.5 * perMET / perYear
         let pulseError = Input.pulse.kept * deviceError.pulse / 10 * per10Beats / perYear
         return HealthAge(age: age, parts: parts, margin: 1.28 * (fitnessError * fitnessError + pulseError * pulseError).squareRoot(),
-                         improvements: better.filter { $0.years < -0.005 }.sorted { $0.years < $1.years }, confidence: parts.count == 4 ? .medium : .low)
+                         improvements: better.filter { $0.years <= -0.05 }.sorted { $0.years < $1.years }, confidence: parts.count == 4 ? .medium : .low)
     }
 
     /// Ages that have a published group.

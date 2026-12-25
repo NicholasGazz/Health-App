@@ -50,7 +50,22 @@ public struct Guideline: Hashable, Sendable {
         public var text: String?
         func holds(_ v: Double) -> Bool { v >= from ?? -.infinity && v <= to ?? .infinity && v < below ?? .infinity }
     }
+    /// What sort of statement this is, so a study is never read as a target.
+    public enum Kind: String, Codable, Sendable, CaseIterable {
+        case guideline, typical, research, definition, help, none
+        public var name: String {
+            switch self {
+            case .guideline: "Health guideline"
+            case .typical: "Typical values, not a target"
+            case .research: "What research found"
+            case .definition: "How it is defined"
+            case .help: "When to get help"
+            case .none: "No published range"
+            }
+        }
+    }
     public var metric: MetricID
+    public var kind: Kind
     public var title: String
     public var shown: String
     /// The first step that fits is used.
@@ -95,10 +110,13 @@ public struct GuidelineBook: Sendable {
         public var source: String { rule.source }
         public var url: URL? { URL(string: rule.url) }
         let limit: Limit, rule: Rule
+        var isExtra: Bool { limit.extra ?? false }
+        func fits(_ person: Person) -> Bool { limit.fits(age: person.age) && (limit.sex == nil || limit.sex == person.sex) }
     }
-    struct File: Decodable { var compiled: String; var rules: [Rule] }
+    struct File: Decodable { var compiled, status: String; var rules: [Rule] }
     struct Rule: Decodable {
         var group, metric, within, slightly_outside, well_outside, source, source_date, url, checked, note: String
+        var kind: Guideline.Kind?
         var limits: [Limit]?
     }
     struct Limit: Decodable {
@@ -111,15 +129,20 @@ public struct GuidelineBook: Sendable {
         var shown: String?
         var reason: String?
         var reference: String?
+        /// Context only. It is listed under the main guideline and never judges a value.
+        var extra: Bool?
         func fits(age: Int?) -> Bool { ages.map { r in age.map { $0 >= r[0] && $0 <= r[1] } ?? false } ?? true }
     }
     public struct SourceRow: Sendable, Identifiable {
         public var id: Int
+        public var kind: Guideline.Kind
         public var group, metric, within, slightly, well, source, date, checked, note: String
         public var url: URL?
     }
 
     public let compiled: String
+    /// Who has checked the list, in one line.
+    public let status: String
     public let entries: [Entry]
     public let rows: [SourceRow]
     let references: [String: ReferenceTable]
@@ -133,9 +156,10 @@ public struct GuidelineBook: Sendable {
     init(_ data: Data) throws {
         let file = try JSONDecoder().decode(File.self, from: data)
         compiled = file.compiled
+        status = file.status
         entries = file.rules.flatMap { rule in (rule.limits ?? []).map { Entry(metric: MetricID(rawValue: $0.metric), limit: $0, rule: rule) } }
         rows = file.rules.enumerated().map { i, r in
-            SourceRow(id: i, group: r.group, metric: r.metric, within: r.within, slightly: r.slightly_outside, well: r.well_outside,
+            SourceRow(id: i, kind: r.kind ?? Self.kind(of: r, r.limits?.first), group: r.group, metric: r.metric, within: r.within, slightly: r.slightly_outside, well: r.well_outside,
                       source: r.source, date: r.source_date, checked: r.checked, note: r.note, url: URL(string: r.url))
         }
         let all = try JSONDecoder().decode(ReferenceFile.self, from: data)
@@ -143,14 +167,26 @@ public struct GuidelineBook: Sendable {
                       "resting_heart_rate_reference": all.resting_heart_rate_reference, "walking_speed_reference": all.walking_speed_reference.asTable]
     }
 
+    /// The one that sets the status and the shading.
     public func guideline(for metric: MetricID, person: Person) -> Guideline? {
-        entries.first { $0.metric == metric && $0.limit.fits(age: person.age) && ($0.limit.sex == nil || $0.limit.sex == person.sex) }
-            .map { make($0, person) }
+        entries.first { $0.metric == metric && !$0.isExtra && $0.fits(person) }.map { make($0, person) }
+    }
+    /// Everything published that applies to this person. The main one comes first. The rest are context and never judge a value.
+    public func guidelines(for metric: MetricID, person: Person) -> [Guideline] {
+        let more = entries.filter { $0.metric == metric && $0.isExtra && $0.fits(person) }.map { make($0, person) }
+        return [guideline(for: metric, person: person)].compactMap { $0 } + more
+    }
+
+    private static func kind(of rule: Rule, _ limit: Limit?) -> Guideline.Kind {
+        if let kind = rule.kind { return kind }
+        guard let limit else { return rule.within.hasPrefix("No guideline") ? .none : .guideline }
+        if !(limit.bands ?? []).isEmpty { return .guideline }
+        return limit.typical != nil || limit.reference != nil ? .typical : limit.shown == nil ? .none : .guideline
     }
 
     public func assess(_ metric: MetricID, _ value: Double, for person: Person) -> Assessment {
         guard let guideline = guideline(for: metric, person: person) else {
-            let known = entries.filter { $0.metric == metric }
+            let known = entries.filter { $0.metric == metric && !$0.isExtra }
             let reason = if known.isEmpty { "No published range was found for this measurement." }
                 else if person.age == nil, known.contains(where: { $0.limit.ages != nil }) { "Share your date of birth in Apple Health to choose the right range." }
                 else if person.sex == nil, known.contains(where: { $0.limit.sex != nil }) { "Share your sex in Apple Health to choose the right range." }
@@ -181,7 +217,7 @@ public struct GuidelineBook: Sendable {
             }
         }
         let who = [limit.sex.map { $0 == .male ? "Men" : "Women" }, limit.ages.map { $0[1] >= 120 ? "\($0[0]) and over" : "\($0[0]) to \($0[1])" }].compactMap { $0 }
-        return Guideline(metric: entry.metric, title: rule.metric, shown: shown,
+        return Guideline(metric: entry.metric, kind: Self.kind(of: rule, limit), title: rule.metric, shown: shown,
                          steps: (limit.bands ?? []).map { Guideline.Step(status: $0.status, from: $0.from, to: $0.to, below: $0.below, text: $0.text) },
                          typical: typical, reason: reason, sourceName: rule.source, date: rule.source_date, url: URL(string: rule.url),
                          checked: rule.checked, note: rule.note, appliesTo: who.isEmpty ? "Everyone" : who.joined(separator: ", "),

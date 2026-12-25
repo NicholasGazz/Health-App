@@ -24,7 +24,7 @@ import XCTest
 
     func testLight() { walk("Light") }
     func testDark() { XCUIDevice.shared.appearance = .dark; walk("Dark") }
-    func testLargestText() { start("Large text", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]); firstTab(); browse() }
+    func testLargestText() { start("Large text", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]); firstTab(); if openMetric() { keep("Detail"); guidance(); back() }; browse() }
 
     /// Apple's own check for clipped text, contrast, small targets and missing labels. What it finds is listed, not failed, so it can be reviewed.
     func testAccessibilityAudit() throws {
@@ -71,9 +71,10 @@ import XCTest
         firstTab()
         if openMetric() {
             keep("Detail")
-            for period in ["Day", "Year"] { let button = app.buttons[period].firstMatch; if button.waitForExistence(timeout: 5) { button.tap(); keep("Detail, \(period.lowercased())") } }
+            for period in ["Day", "1 year"] { tap(app.buttons[period].firstMatch); keep("Detail, \(period.lowercased())") }
             app.swipeUp(); keep("Detail, trends")
             app.swipeUp(); keep("Detail, meaning")
+            guidance()
             back()
         }
         tap(app.tabBars.buttons["Heart"])
@@ -96,6 +97,18 @@ import XCTest
         open("Backup and restore"); keep("Backup"); back()
     }
 
+    /// Every guideline for a metric, and the long explanation.
+    private func guidance() {
+        open("What raises or lowers it"); app.swipeUp(); keep("Detail, what changes it")
+        open("Read it all on one page"); keep("About"); app.swipeUp(); keep("About, changes"); app.swipeUp(); app.swipeUp(); keep("About, guidelines")
+        back()
+        for _ in 0..<24 where !app.buttons["guidelines"].isHittable { app.swipeDown() }
+        tap(app.buttons["guidelines"]); keep("Guidelines"); app.swipeUp(); keep("Guidelines, more")
+        open("All sources"); keep("Sources")
+        tap(app.buttons["sources.Sleep"]); keep("Sources, sleep"); back(); back()
+        tap(app.buttons["Done"])
+    }
+
     private func firstTab() { app.tabBars.buttons["Today"].tap(); keep("First tab"); app.swipeUp(); keep("First tab, lower"); app.swipeDown(); app.swipeDown() }
     private func openBrowse() { app.tabBars.buttons["Browse"].tap() }
     private func browse() { openBrowse(); keep("Browse") }
@@ -111,7 +124,7 @@ import XCTest
     }
     private func open(_ name: String) {
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
-        for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        for _ in 0..<14 where !row.isHittable { app.swipeUp() }
         tap(row)
     }
     private func tap(_ element: XCUIElement) { XCTAssertTrue(element.waitForExistence(timeout: 10), "Missing: \(element)"); if element.exists { element.tap() } }

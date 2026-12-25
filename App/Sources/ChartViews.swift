@@ -30,6 +30,8 @@ struct MetricChart: View {
     private var to: Double { plot.days.upperBound.x + 0.5 }
     private var bandLow: Double { max(plot.band?.low ?? low, low) }
     private var bandHigh: Double { min(plot.band?.high ?? high, high) }
+    /// Grows with the reader's text size until labels would run into each other. The value itself has no limit.
+    private var axisSize: CGFloat { max(12, min(labelSize, height / 10, 20)) }
     private var showsDots: Bool { plot.points.count <= 31 }
     private var barWidth: CGFloat { plot.points.count <= 7 ? 22 : plot.points.count <= 14 ? 12 : plot.points.count <= 31 ? 6.5 : 2.5 }
 
@@ -48,14 +50,14 @@ struct MetricChart: View {
         .chartYAxis {
             AxisMarks(position: .trailing, values: plot.axis.marks) { mark in
                 AxisGridLine(stroke: StrokeStyle(lineWidth: 1)).foregroundStyle(Theme.line)
-                AxisValueLabel { if let value = mark.as(Double.self) { Text(format.axis(value)).font(.system(size: labelSize)).foregroundStyle(Theme.faint) } }
+                AxisValueLabel { if let value = mark.as(Double.self) { Text(format.axis(value)).font(.system(size: axisSize)).foregroundStyle(Theme.faint) } }
             }
         }
         .chartXAxis {
             AxisMarks(values: plot.labels.map(\.day.x)) { mark in
                 AxisValueLabel(anchor: mark.index == 0 ? .topLeading : mark.index == mark.count - 1 ? .topTrailing : .top, collisionResolution: .greedy) {
                     if let x = mark.as(Double.self), let label = plot.labels.first(where: { $0.day.x == x }) {
-                        Text(label.text).font(.system(size: labelSize)).foregroundStyle(Theme.faint)
+                        Text(label.text).font(.system(size: axisSize)).foregroundStyle(Theme.faint)
                     }
                 }
             }

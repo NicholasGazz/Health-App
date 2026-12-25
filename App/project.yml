@@ -12,8 +12,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1"
-    CURRENT_PROJECT_VERSION: "2"
-    # SideStore signs the app again on the phone, so the build only needs a placeholder.
+    CURRENT_PROJECT_VERSION: "3"
+    # The signing app signs it again on the phone, so the build only needs a placeholder.
     ENABLE_DEBUG_DYLIB: NO
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
@@ -42,7 +42,7 @@ targets:
         UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [fetch]
-        # The prefix matters: SideStore renames the app, and renames this with it.
+        # The prefix matters: some signing apps rename the app, and rename this with it.
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).check]
         ITSAppUsesNonExemptEncryption: false
         NSHealthShareUsageDescription: Shows your readings, trends and scores. Everything is worked out on this iPhone and nothing leaves it.

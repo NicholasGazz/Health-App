@@ -64,8 +64,45 @@ private let man42 = Person(age: 42, sex: .male), woman42 = Person(age: 42, sex: 
         }
     }
 
+    @Test func theFirstGuidelineSetsTheStatusAndTheRestAddContext() throws {
+        let found = book.guidelines(for: Metric.steps.id, person: man42)
+        #expect(found.count >= 3)
+        #expect(found.first == book.guideline(for: Metric.steps.id, person: man42))
+        #expect(found.first?.kind == .guideline && found.first?.shown == "7,000 or more a day")
+        #expect(found.dropFirst().contains { $0.kind == .research })
+        // Only the first may judge a value, or two sources could disagree on one screen.
+        for metric in Metric.all { for person in [man42, woman42] { #expect(book.guidelines(for: metric.id, person: person).dropFirst().allSatisfy { $0.steps.isEmpty }, "\(metric.name)") } }
+    }
+
+    @Test(arguments: [man42, woman42, Person(age: 24, sex: .female), Person(age: 78, sex: .male)])
+    func everyMetricHasAnEntryOrAReason(_ person: Person) {
+        for metric in Metric.all {
+            let found = book.guidelines(for: metric.id, person: person)
+            #expect(!found.isEmpty, "\(metric.name) has nothing")
+            for guide in found {
+                #expect(!guide.shown.isEmpty && !guide.title.isEmpty, "\(metric.name)")
+                if guide.kind == .none { #expect(!(guide.reason ?? "").isEmpty, "\(metric.name) does not say why") }
+                else { #expect(!guide.sourceName.isEmpty && !guide.date.isEmpty && guide.url != nil, "\(metric.name): \(guide.title) has no source") }
+            }
+        }
+    }
+
+    @Test(arguments: [
+        ("iron", 8.0, 42, Sex.male, GuidelineStatus.within), ("iron", 8, 42, .female, .note), ("iron", 18, 42, .female, .within), ("iron", 8, 60, .female, .within),
+        ("iron", 50, 42, .male, .outside), ("calcium", 1000, 60, .male, .within), ("calcium", 1000, 60, .female, .note), ("vitaminB6", 60, 42, .male, .outside),
+        ("vitaminC", 45, 42, .male, .within), ("zinc", 13, 42, .male, .note), ("magnesium", 400, 24, .male, .within), ("magnesium", 400, 42, .male, .note),
+        ("uvExposure", 2, 42, .male, .within), ("uvExposure", 3, 42, .male, .outside),
+    ] as [(MetricID, Double, Int, Sex, GuidelineStatus)])
+    func dailyIntakesFollowAgeAndSex(_ metric: MetricID, _ value: Double, _ age: Int, _ sex: Sex, _ status: GuidelineStatus) {
+        #expect(book.assess(metric, value, for: Person(age: age, sex: sex)).status == status)
+    }
+
+    @Test func saysThatNobodyInHealthCareHasReviewedIt() {
+        #expect(GuidelineBook.standard.status == "General information. Not reviewed by a health professional.")
+    }
+
     @Test func aMetricWithNoEntryHasAReason() {
-        #expect(book.assess(Metric.uvExposure.id, 3, for: man42).reason == "No published range was found for this measurement.")
+        #expect(book.assess("somethingNew", 3, for: man42).reason == "No published range was found for this measurement.")
     }
 }
 

@@ -38,7 +38,7 @@ struct SettingsScreen: View {
                 LinkRow("Hidden categories", symbol: "eye.slash", value: "\(settings.hiddenCategories.count)", to: .hidden)
             }
             ListCard("Data") {
-                LinkRow("Where data comes from", symbol: "heart.text.square", tint: Tint.coral.colour, value: model.device.dataFrom?.rawValue, to: .data)
+                LinkRow("Where data comes from", symbol: "heart", tint: Tint.coral.colour, value: model.device.dataFrom?.rawValue, to: .data)
                 LinkRow("Devices", "Choose which one counts first", symbol: "applewatch", to: .devices)
                 LinkRow("Notes and tags", symbol: "tag", value: "\(model.document.notes.count)", to: .notes)
                 LinkRow("Corrections", symbol: "pencil", to: .corrections)
@@ -233,7 +233,7 @@ struct AlertsScreen: View {
                 }
                 .card()
             }
-            ListCard("Alerts", note: "Checked when you open the app. iOS may also check in the background, but this may not work with SideStore. Never rely on this app for urgent warnings.") {
+            ListCard("Alerts", note: "Checked when you open the app. iOS may also check in the background, but this can depend on how the app was signed. Never rely on this app for urgent warnings.") {
                 SwitchRow("Alerts", "For the metrics below", symbol: "bell", isOn: toggle("Alerts", \.alerts))
                 ForEach(watched, id: \.self) { id in LinkRow(model.name(id), symbol: model.metric(id)?.symbol, tint: model.tint(id), to: .customise(id)) }
                 if watched.isEmpty { Row("No metrics chosen yet", "Open a metric, then Customise, then Alerts") }
@@ -299,7 +299,8 @@ struct ReminderSheet: View {
 
 /// Everything sent as a notification. It is all made on the phone.
 @MainActor enum Notifier {
-    static var checkID: String { (Bundle.main.bundleIdentifier ?? "") + ".check" }
+    /// Read from the app itself, because a signing app may rename one and not the other. iOS refuses a name that is not listed there.
+    static let checkID = (Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])?.first ?? (Bundle.main.bundleIdentifier ?? "") + ".check"
     private static var centre: UNUserNotificationCenter { .current() }
 
     static func ask() async { _ = try? await centre.requestAuthorization(options: [.alert, .sound]) }
@@ -411,7 +412,7 @@ struct BackupScreen: View {
                 Row("Readings from Apple Health", "Already in your iPhone backup") { Image(systemName: "xmark").foregroundStyle(Theme.faint).accessibilityLabel("Not included") }
             }
             ListCard(note: "A backup file is not encrypted. Keep it somewhere private.") { LinkRow("Export readings", "Spreadsheet file, any metric and dates", symbol: "tablecells", tint: Tint.teal.colour, to: .export) }
-            Paragraph("SideStore needs to refresh the app every 7 days. Back up before removing or reinstalling it.", 14, Theme.sub)
+            Paragraph("This app opens only while the certificate that signed it is valid. Back up before you change certificate, or remove or reinstall the app.", 14, Theme.sub)
         }
         .navigationTitle("Backup and restore").navigationBarTitleDisplayMode(.inline)
         .fileImporter(isPresented: $picks, allowedContentTypes: picking == .folder ? [.folder] : [.json]) { result in

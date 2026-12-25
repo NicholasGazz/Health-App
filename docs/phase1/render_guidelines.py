@@ -5,6 +5,10 @@ from pathlib import Path
 here = Path(__file__).parent
 data = json.loads((here.parents[1] / "Packages/HealthCore/Sources/HealthCore/Resources/guidelines.json").read_text())
 rules = data["rules"]
+kinds = {"guideline": "Health guideline", "typical": "Typical values", "research": "Research finding", "definition": "Definition", "help": "When to get help", "none": "No published range"}
+def kind(r):
+    limit = (r.get("limits") or [{}])[0]
+    return kinds[r.get("kind") or ("none" if r["within"].startswith("No guideline") else "typical" if limit.get("typical") or limit.get("reference") else "guideline")]
 none = sum(r["within"].startswith("No guideline") for r in rules)
 out = [
     "# Guideline table", "",
@@ -13,16 +17,18 @@ out = [
     "**Checked** says how far I verified each entry:", "",
     "- **Read:** I read the figure on the publisher's page or in the study.",
     "- **Read, republished copy:** I read it on another organisation's page that repeats the original, because the original site refuses automated reading.",
+    "- **Worked out from an average:** the page gave one figure for all adults, and I worked out the women's figure from it.",
     "- **Not confirmed:** do not use until someone checks the original.", "",
     "A blank **Slightly** or **Well outside** cell means the source gives no second limit. "
     "For those the app says \"Outside guideline\", because calling it slight or serious would be my invention.", "",
+    "Only a health guideline with a limit can set a status. The other kinds are listed as context and never judge a reading.", "",
 ]
 for group in dict.fromkeys(r["group"] for r in rules):
-    out += [f"## {group}", "", "| Metric | Within guideline | Slightly outside | Well outside | Source and date | Checked |", "|---|---|---|---|---|---|"]
+    out += [f"## {group}", "", "| Metric | Kind | Within, or what it says | Slightly outside | Well outside | Source and date | Checked |", "|---|---|---|---|---|---|---|"]
     notes = []
     for r in (r for r in rules if r["group"] == group):
         source = f"[{r['source']}]({r['url']}), {r['source_date'] or 'undated'}" if r["source"] else ""
-        out.append(f"| {r['metric']} | {r['within']} | {r['slightly_outside']} | {r['well_outside']} | {source} | {r['checked']} |")
+        out.append(f"| {r['metric']} | {kind(r)} | {r['within']} | {r['slightly_outside']} | {r['well_outside']} | {source} | {r['checked']} |")
         if r["note"]:
             notes.append(f"- **{r['metric']}:** {r['note']}")
     out += [""] + (notes + [""] if notes else [])

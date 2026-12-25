@@ -68,7 +68,7 @@ struct EditTabsScreen: View {
             HStack(spacing: 12) {
                 Image(systemName: isPinned ? "minus.circle.fill" : "plus.circle.fill")
                     .font(.title3).foregroundStyle(isPinned ? Theme.warning : Tint.teal.colour).frame(minWidth: 32, minHeight: 44)
-                Image(systemName: "heart.text.square").foregroundStyle(Tint.teal.colour).fixedSize().frame(minWidth: 26)
+                Image(systemName: Score.healthAge.symbol).foregroundStyle(Tint.teal.colour).fixedSize().frame(minWidth: 26)
                 Text("Health Age")
             }
         }
@@ -574,7 +574,7 @@ struct CustomiseScreen: View {
                 ListCard("Trends", note: "On Standard, a metric that has not changed still gets a false early sign about 6% of the time.") {
                     ChoiceRow(title: "Sensitivity", options: [(nil, "Use the app setting")] + Sensitivity.allCases.map { (Optional($0), $0.name) }, selection: Binding(get: { style.sensitivity }, set: { new in edit("Change sensitivity") { $0.sensitivity = new } }))
                 }
-                ListCard("Alerts", note: "Background checks may not work with SideStore. If so, alerts appear when you open the app.\(model.document.settings.alerts ? "" : " Alerts are off in Settings.")") {
+                ListCard("Alerts", note: "iOS decides when an app may check in the background. If it does not, alerts appear when you open the app.\(model.document.settings.alerts ? "" : " Alerts are off in Settings.")") {
                     SwitchRow("Likely or established change", isOn: Binding(get: { style.alertOnTrend ?? false }, set: { new in edit("Change alerts") { $0.alertOnTrend = new } }))
                     if model.guideline(id)?.band != nil {
                         SwitchRow("Outside guideline 5 \(metric.isNightly ? "nights" : "days") in a row", isOn: Binding(get: { style.alertOutsideGuideline ?? false }, set: { new in edit("Change alerts") { $0.alertOutsideGuideline = new } }))

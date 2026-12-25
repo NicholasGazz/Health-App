@@ -95,7 +95,7 @@ struct Heading: View {
         HStack {
             Text(text).type(20, .bold).accessibilityAddTraits(.isHeader)
             Spacer()
-            if let link { Button(link, action: action).type(15, .semibold, Tint.teal.colour).frame(minHeight: 44) }
+            if let link { Button(link, action: action).type(15, .semibold, Tint.teal.colour).frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(.rect) }
         }
         .frame(minHeight: 30)
     }
@@ -402,9 +402,10 @@ struct Paragraph: View {
 
 struct SourceLine: View {
     let text: String
-    init(_ text: String) { self.text = text }
+    var tint: Color
+    init(_ text: String, tint: Color = Theme.sub) { self.text = text; self.tint = tint }
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) { Image(systemName: "book").accessibilityHidden(true); Text(text) }.type(13, .regular, Theme.sub)
+        HStack(alignment: .firstTextBaseline, spacing: 6) { Image(systemName: "book").accessibilityHidden(true); Text(text) }.type(13, .regular, tint)
     }
 }
 

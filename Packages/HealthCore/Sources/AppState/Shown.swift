@@ -97,6 +97,8 @@ extension AppModel {
 
     public func assess(_ metric: Metric, _ value: Double) -> Assessment { GuidelineBook.standard.assess(metric.id, value, for: person) }
     public func guideline(_ id: MetricID) -> Guideline? { GuidelineBook.standard.guideline(for: id, person: person) }
+    /// The main one first, then everything else published that applies.
+    public func guidelines(_ id: MetricID) -> [Guideline] { GuidelineBook.standard.guidelines(for: id, person: person) }
 
     public func latest(_ id: MetricID) -> Latest? {
         guard let metric = metric(id), let last = summaries(id).last(where: { $0.day <= today }) else { return nil }

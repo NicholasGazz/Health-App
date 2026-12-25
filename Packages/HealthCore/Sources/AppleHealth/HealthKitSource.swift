@@ -161,7 +161,8 @@ public final class HealthKitSource: HealthSource {
     // MARK: Adding
 
     public func canSave(_ metric: Metric) -> Bool {
-        guard !metric.readOnly, case .quantity = metric.apple else { return false }
+        if metric == .sleep { return true }
+        guard metric.canBeTyped || metric == .diastolic, case .quantity = metric.apple else { return false }
         return Self.sampleType(metric) != nil
     }
 
@@ -179,6 +180,13 @@ public final class HealthKitSource: HealthSource {
         } else {
             try await store.save(samples)
         }
+    }
+
+    public func saveSleep(_ span: DateInterval) async throws {
+        let type = HKCategoryType(.sleepAnalysis)
+        try await store.requestAuthorization(toShare: [type], read: [])
+        try await store.save(HKCategorySample(type: type, value: HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue, start: span.start, end: span.end,
+                                              metadata: [HKMetadataKeyWasUserEntered: true]))
     }
 
     public func delete(_ reading: Reading) async throws {

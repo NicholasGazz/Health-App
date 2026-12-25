@@ -292,6 +292,16 @@ import Observation
         }
     }
 
+    /// Sleep typed in by hand is only kept in Apple Health, where every other app can use it.
+    public var canAddSleep: Bool { source?.canSave(.sleep) ?? false }
+    public func addSleep(from start: Date, to end: Date) async throws {
+        guard end <= setup.now().addingTimeInterval(60) else { throw EntryProblem.inTheFuture }
+        let hours = end.timeIntervalSince(start) / 3600
+        guard hours > 0, hours <= 24 else { throw EntryProblem.outOfRange }
+        try await source?.saveSleep(DateInterval(start: start, end: end))
+        await refresh(only: Metric.all.filter { $0.apple == .sleep })
+    }
+
     public func delete(_ reading: Reading) async throws {
         guard let metric = document.metric(reading.metric) else { return }
         try await source?.delete(reading)
@@ -324,6 +334,28 @@ import Observation
     }
     public func nights(_ days: ClosedRange<Day>) async throws -> [Night] { try await repository?.nights(in: days) ?? [] }
     public func stages(_ night: Night) async throws -> [SleepSegment] { try await repository?.stages(of: night) ?? [] }
+
+    public struct RecentSource: Hashable, Sendable, Identifiable {
+        public var source: Source
+        public var metrics: [Metric]
+        public var id: String { source.id }
+    }
+    /// Devices and apps that recorded any of the main metrics in the last fortnight.
+    public func recentSources() async -> [RecentSource] {
+        guard let source else { return [] }
+        let span = device.zones.interval((today - 13)...today)
+        var found: [String: RecentSource] = [:]
+        func note(_ from: Source, _ metric: Metric) {
+            var item = found[from.id] ?? RecentSource(source: from, metrics: [])
+            if !item.metrics.contains(metric) { item.metrics.append(metric) }
+            found[from.id] = item
+        }
+        for segment in (try? await source.sleep(in: span)) ?? [] { note(segment.source, .sleep) }
+        for metric in [Metric.steps, .restingHeartRate, .weight, .activeEnergy, .systolic, .respiratoryRate, .bloodGlucose] {
+            for reading in (try? await source.readings(of: metric, in: span)) ?? [] { note(reading.source, metric) }
+        }
+        return found.values.sorted { ($0.source.kind, $0.source.name) < ($1.source.kind, $1.source.name) }
+    }
 
     // MARK: Backup
 

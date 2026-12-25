@@ -267,6 +267,27 @@ extension AppModel {
         CSV.daily(ids.compactMap { id in metric(id).map { (document.name($0), format($0), summaries(id).filter { days.contains($0.day) }) } })
     }
 
+    // MARK: Widgets
+
+    /// Metrics and scores from the first tab, in card order.
+    public func widgetSnapshot() -> WidgetSnapshot {
+        let cards = document.pinned.first.map(document.visibleCards) ?? []
+        let items = cards.compactMap { card -> WidgetSnapshot.Item? in
+            switch card.content {
+            case .metric(let id):
+                guard let metric = metric(id), let latest = latest(id) else { return nil }
+                return WidgetSnapshot.Item(id: id.rawValue, name: shortName(id), value: latest.parts.text, when: latest.when, symbol: metric.symbol,
+                                           tint: card.tint ?? document.style(id).tint ?? metric.category.tint, recent: series(id)?.window(endingOn: today, days: 14) ?? [])
+            case .score(let score):
+                guard let total = score == .sleep ? sleepScore()?.total : score == .readiness ? readiness()?.total : nil else { return nil }
+                return WidgetSnapshot.Item(id: score.rawValue, name: score.name, value: "\(total) of 100", when: "Today", symbol: score.symbol, tint: card.tint ?? score.tint,
+                                           recent: scoreHistory(score, days: 14).values)
+            default: return nil
+            }
+        }
+        return WidgetSnapshot(day: today, isSample: isSample, items: Array(items.prefix(6)))
+    }
+
     // MARK: Search
 
     private static let otherWords: [MetricID: String] = [

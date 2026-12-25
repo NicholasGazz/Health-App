@@ -33,6 +33,8 @@ public protocol HealthSource: Sendable {
     func canSave(_ metric: Metric) -> Bool
     /// Readings given together belong together, such as both numbers of a blood pressure.
     func save(_ readings: [Reading]) async throws
+    /// One night, from falling asleep to waking.
+    func saveSleep(_ span: DateInterval) async throws
     /// Only for readings this app added.
     func delete(_ reading: Reading) async throws
 }
@@ -46,6 +48,7 @@ extension HealthSource {
     public func profile() async throws -> Profile { Profile() }
     public func canSave(_ metric: Metric) -> Bool { false }
     public func save(_ readings: [Reading]) async throws { throw SourceProblem.readOnly }
+    public func saveSleep(_ span: DateInterval) async throws { throw SourceProblem.readOnly }
     public func delete(_ reading: Reading) async throws { throw SourceProblem.readOnly }
 }
 

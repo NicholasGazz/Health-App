@@ -32,6 +32,8 @@ actor FakeHealth: HealthSource {
     nonisolated func canSave(_ metric: Metric) -> Bool { !metric.readOnly && metric.apple != nil }
     func save(_ readings: [Reading]) { saved += readings }
     func delete(_ reading: Reading) { saved.removeAll { $0.id == reading.id } }
+    var nights: [DateInterval] = []
+    func saveSleep(_ span: DateInterval) { nights.append(span) }
 }
 
 @MainActor struct Bench {
@@ -242,5 +244,39 @@ actor FakeHealth: HealthSource {
         let model = await Bench().ready([.steps, .distance, .weight])
         let links = await model.links([Metric.steps.id, Metric.distance.id, Metric.weight.id])
         #expect(links.count { Set([$0.a, $0.b]) == Set([Metric.steps.id, Metric.distance.id]) } == 1)
+    }
+
+    @Test func sleepCanBeAddedByHand() async throws {
+        let bench = Bench(), model = await bench.ready([.sleep])
+        #expect(model.canAddSleep)
+        let bed = morning.addingTimeInterval(-9 * 3600), up = morning.addingTimeInterval(-3600)
+        try await model.addSleep(from: bed, to: up)
+        #expect(await bench.health.nights == [DateInterval(start: bed, end: up)])
+        await #expect(throws: AppModel.EntryProblem.outOfRange) { try await model.addSleep(from: up, to: bed) }
+        await #expect(throws: AppModel.EntryProblem.outOfRange) { try await model.addSleep(from: bed.addingTimeInterval(-86400), to: up) }
+        await #expect(throws: AppModel.EntryProblem.inTheFuture) { try await model.addSleep(from: up, to: morning.addingTimeInterval(7200)) }
+    }
+
+    @Test func listsTheDevicesThatRecordedLately() async {
+        let model = await Bench().ready([.steps])
+        let found = await model.recentSources()
+        #expect(found.count >= 2 && Set(found.map(\.source.id)).count == found.count)
+        #expect(found.allSatisfy { !$0.metrics.isEmpty })
+    }
+
+    @Test func widgetsShowTheFirstTabsMetrics() async throws {
+        let model = await Bench().ready([.steps, .sleep, .weight])
+        let made = model.widgetSnapshot()
+        #expect(made.items.map(\.name).contains("Sleep") && made.items.count <= 6)
+        let sleep = try #require(made.items.first { $0.name == "Sleep" })
+        #expect(sleep.value == model.latest(Metric.sleep.id)?.parts.text && sleep.recent.count == 14 && !sleep.when.isEmpty)
+        #expect(try WidgetSnapshot.read(made.data()) == made)
+        #expect(WidgetSnapshot.read(Data("x".utf8)) == nil)
+    }
+
+    @Test func widgetsAreMarkedWhenTheDataIsMadeUp() async {
+        let model = Bench().model()
+        await model.open(); await model.begin(with: .sample); await model.refresh(only: [.sleep])
+        #expect(model.widgetSnapshot().isSample)
     }
 }

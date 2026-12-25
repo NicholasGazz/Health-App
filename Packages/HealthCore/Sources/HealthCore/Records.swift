@@ -121,6 +121,7 @@ public struct CombinedSource: HealthSource {
     public func profile() async throws -> Profile { try await base.profile() }
     public func canSave(_ metric: Metric) -> Bool { isBuiltIn(metric) && base.canSave(metric) }
     public func save(_ readings: [Reading]) async throws { try await base.save(readings) }
+    public func saveSleep(_ span: DateInterval) async throws { try await base.saveSleep(span) }
     public func delete(_ reading: Reading) async throws {
         if reading.source == .typedHere { await local.remove(reading.id) } else { try await base.delete(reading) }
     }

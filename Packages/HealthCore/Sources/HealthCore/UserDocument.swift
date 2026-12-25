@@ -6,6 +6,19 @@ public enum Tint: String, Codable, Sendable, CaseIterable, Identifiable {
     public var name: String { rawValue.capitalized }
 }
 
+extension Metric.Category {
+    /// The colour its metrics start with.
+    public var tint: Tint {
+        switch self {
+        case .sleep, .hearing, .wellbeing: .violet
+        case .heart, .symptoms, .cycle: .coral
+        case .body, .nutrition: .amber
+        case .activity, .mobility, .wheelchair: .lime
+        case .respiratory, .vitals, .lab, .other: .teal
+        }
+    }
+}
+
 public enum Score: String, Codable, Sendable, CaseIterable, Identifiable {
     case healthAge, sleep, readiness
     public var id: String { rawValue }

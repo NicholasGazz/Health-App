@@ -1,7 +1,7 @@
 import Foundation
 
 /// Two metrics that often move together. This never shows that one causes the other.
-public struct Link: Hashable, Sendable {
+public struct MetricLink: Hashable, Sendable {
     public var strength: Double
     public var together: Bool
     public var sharedDays: Int
@@ -9,7 +9,7 @@ public struct Link: Hashable, Sendable {
     static let certaintyNeeded = 4.0
     static let strengthNeeded = 0.35
 
-    public static func between(_ a: DailySeries, _ b: DailySeries, days: Int) -> Link? {
+    public static func between(_ a: DailySeries, _ b: DailySeries, days: Int) -> MetricLink? {
         let last = min(a.last, b.last)
         let x = withoutTrend(a, last, days), y = withoutTrend(b, last, days)
         let shared = zip(x, y).compactMap { x, y in x.flatMap { x in y.map { (x, $0) } } }
@@ -20,7 +20,7 @@ public struct Link: Hashable, Sendable {
         let useful = Double(shared.count) * (1 - echo) / (1 + echo)
         let certainty = atanh(min(abs(r), 0.999)) * max(useful - 3, 1).squareRoot()
         guard abs(r) >= strengthNeeded, certainty >= certaintyNeeded else { return nil }
-        return Link(strength: abs(r), together: r > 0, sharedDays: shared.count)
+        return MetricLink(strength: abs(r), together: r > 0, sharedDays: shared.count)
     }
 
     /// Each day against the four weeks around it, so two slow drifts do not look like a link.

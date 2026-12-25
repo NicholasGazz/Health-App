@@ -69,7 +69,7 @@ for (title, share) in [("unrelated", 0.0), ("weak real link, 0.3", 0.3), ("clear
             func mix(_ x: DailySeries) -> DailySeries {
                 DailySeries(first: x.first, values: zip(x.values, c.values).map { x, c in x.flatMap { x in c.map { (x - 420) * (1 - share).squareRoot() + ($0 - 420) * share.squareRoot() } } })
             }
-            return Link.between(share == 0 ? a : mix(a), share == 0 ? b : mix(b), days: days) != nil
+            return MetricLink.between(share == 0 ? a : mix(a), share == 0 ? b : mix(b), days: days) != nil
         }.count
         text.append("\(days) days \(String(format: "%.2f", 100 * Double(found) / Double(runs)))%")
     }

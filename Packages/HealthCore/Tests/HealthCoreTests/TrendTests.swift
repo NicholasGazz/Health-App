@@ -198,24 +198,24 @@ func ending(_ values: [Double?]) -> DailySeries { DailySeries(first: end - (valu
 
     @Test func findsMetricsThatMoveTogether() throws {
         let (a, b) = pair(180, share: 0.7)
-        let link = try #require(Link.between(a, b, days: 180))
+        let link = try #require(MetricLink.between(a, b, days: 180))
         #expect(link.together)
         #expect(link.sharedDays == 180)
     }
 
     @Test func findsMetricsThatMoveInOppositeDirections() throws {
         let (a, b) = pair(180, share: 0.7)
-        #expect(try #require(Link.between(a, DailySeries(first: b.first, values: b.values.map { $0.map(-) }), days: 180)).together == false)
+        #expect(try #require(MetricLink.between(a, DailySeries(first: b.first, values: b.values.map { $0.map(-) }), days: 180)).together == false)
     }
 
     @Test func needsSixtySharedDays() {
         let (a, b) = pair(59, share: 0.95)
-        #expect(Link.between(a, b, days: 180) == nil)
+        #expect(MetricLink.between(a, b, days: 180) == nil)
     }
 
     @Test func twoMetricsThatBothDriftAreNotLinked() {
         let a = ending(scatter(365, seed: 21) { Double($0) }), b = ending(scatter(365, seed: 22) { Double($0) })
-        #expect(Link.between(a, b, days: 365) == nil)
+        #expect(MetricLink.between(a, b, days: 365) == nil)
     }
 }
 

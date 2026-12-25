@@ -16,7 +16,7 @@ public enum Score: String, Codable, Sendable, CaseIterable, Identifiable {
 
 public struct Card: Hashable, Codable, Sendable, Identifiable {
     public enum Content: Hashable, Codable, Sendable {
-        case metric(MetricID), score(Score), sleepStages, compare(MetricID, MetricID), workouts, whatChanged
+        case metric(MetricID), score(Score), sleepStages, compare(MetricID, MetricID), workouts, strength, heartNotices, whatChanged
     }
     public enum Look: String, Codable, Sendable, CaseIterable {
         case number = "Number", sparkline = "Sparkline", chart = "Chart", rangeBar = "Range bar", goalRing = "Goal ring", comparison = "Comparison"
@@ -40,13 +40,19 @@ public struct Card: Hashable, Codable, Sendable, Identifiable {
         case .metric(let id): [id]
         case .compare(let a, let b): [a, b]
         case .sleepStages: [Metric.deepSleep.id, Metric.coreSleep.id, Metric.remSleep.id, Metric.timeAwake.id]
-        case .score, .workouts, .whatChanged: []
+        case .score, .workouts, .strength, .heartNotices, .whatChanged: []
+        }
+    }
+    /// Two half cards share a row. Order is kept, so a half card before a wide one stands alone.
+    public static func rows(_ cards: [Card], single: Bool = false) -> [[Card]] {
+        cards.reduce(into: []) { rows, card in
+            if !single, card.size == .half, let last = rows.last, last.count == 1, last[0].size == .half { rows[rows.count - 1].append(card) } else { rows.append([card]) }
         }
     }
     public func isKnown(in document: UserDocument) -> Bool { metrics.allSatisfy { document.metric($0) != nil } }
 }
 
-public struct Tab: Hashable, Codable, Sendable, Identifiable {
+public struct TabPage: Hashable, Codable, Sendable, Identifiable {
     public var id: UUID
     public var name: String
     public var symbol: String
@@ -63,37 +69,37 @@ public struct Tab: Hashable, Codable, Sendable, Identifiable {
 
     // MARK: Templates, as drawn on the approved canvas
 
-    public static let templates: [(tab: Tab, about: String)] = [
-        (Tab(name: "Today", symbol: "sun.max", colour: .teal, cards: [
+    public static let templates: [(tab: TabPage, about: String)] = [
+        (TabPage(name: "Today", symbol: "sun.max", colour: .teal, cards: [
             Card(.metric(Metric.sleep.id), .chart, .full), Card(.score(.readiness), .number), Card(.metric(Metric.restingHeartRate.id)),
             Card(.metric(Metric.steps.id), .goalRing), Card(.metric(Metric.weight.id)), Card(.metric(Metric.overnightHRV.id)),
             Card(.metric(Metric.respiratoryRate.id), .rangeBar)]), "Sleep, steps, weight and heart"),
-        (Tab(name: "Sleep", symbol: "moon", colour: .violet, cards: [
+        (TabPage(name: "Sleep", symbol: "moon", colour: .violet, cards: [
             Card(.metric(Metric.sleep.id), .chart, .full), Card(.score(.sleep), .number), Card(.metric(Metric.bedtime.id)),
             Card(.metric(Metric.timeAwake.id), .rangeBar), Card(.metric(Metric.overnightHRV.id)), Card(.sleepStages, .chart, .full),
             Card(.metric(Metric.respiratoryRate.id), .rangeBar), Card(.metric(Metric.wristTemperature.id)), Card(.whatChanged, .number, .full)]),
          "Duration, score, bedtime, HRV"),
-        (Tab(name: "Heart", symbol: "heart", colour: .coral, cards: [
+        (TabPage(name: "Heart", symbol: "heart", colour: .coral, cards: [
             Card(.metric(Metric.restingHeartRate.id), .chart, .full), Card(.metric(Metric.overnightHRV.id)), Card(.metric(Metric.walkingHeartRate.id)),
             Card(.metric(Metric.systolic.id), .rangeBar), Card(.metric(Metric.heartRateRecovery.id), .rangeBar),
-            Card(.metric(Metric.cardioFitness.id), .rangeBar), Card(.whatChanged, .number, .full)]), "Pulse, HRV, blood pressure"),
-        (Tab(name: "Weight", symbol: "scalemass", colour: .amber, cards: [
+            Card(.metric(Metric.cardioFitness.id), .rangeBar), Card(.heartNotices, .number), Card(.whatChanged, .number, .full)]), "Pulse, HRV, blood pressure"),
+        (TabPage(name: "Weight", symbol: "scalemass", colour: .amber, cards: [
             Card(.metric(Metric.weight.id), .chart, .full), Card(.metric(Metric.bodyMassIndex.id), .rangeBar), Card(.metric(Metric.waist.id), .rangeBar),
             Card(.metric(Metric.bodyFat.id)), Card(.metric(Metric.activeEnergy.id)),
             Card(.compare(Metric.weight.id, Metric.activeEnergy.id), .comparison, .full), Card(.whatChanged, .number, .full)]), "Weight, waist, active energy"),
-        (Tab(name: "Fitness", symbol: "figure.run", colour: .lime, cards: [
-            Card(.metric(Metric.steps.id), .chart, .full), Card(.metric(Metric.exercise.id), .goalRing), Card(.metric(Metric.activeEnergy.id)),
-            Card(.metric(Metric.cardioFitness.id), .rangeBar), Card(.metric(Metric.distance.id)), Card(.workouts, .number, .full),
+        (TabPage(name: "Fitness", symbol: "figure.run", colour: .lime, cards: [
+            Card(.metric(Metric.steps.id), .chart, .full), Card(.metric(Metric.exercise.id), .goalRing), Card(.strength, .number),
+            Card(.metric(Metric.cardioFitness.id), .rangeBar), Card(.metric(Metric.activeEnergy.id)), Card(.workouts, .number, .full),
             Card(.whatChanged, .number, .full)]), "Steps, workouts, cardio fitness"),
-        (Tab(name: "Recovery", symbol: "waveform.path.ecg", colour: .teal, cards: [
+        (TabPage(name: "Recovery", symbol: "waveform.path.ecg", colour: .teal, cards: [
             Card(.score(.readiness), .chart, .full), Card(.score(.sleep), .number), Card(.metric(Metric.restingHeartRate.id)),
             Card(.metric(Metric.overnightHRV.id)), Card(.metric(Metric.respiratoryRate.id), .rangeBar), Card(.metric(Metric.wristTemperature.id)),
             Card(.metric(Metric.bloodOxygen.id), .rangeBar), Card(.whatChanged, .number, .full)]), "Readiness, HRV, breathing"),
     ]
 
     /// The same cards with their own identities.
-    public func copy(named name: String) -> Tab {
-        Tab(name: name, symbol: symbol, colour: colour, cards: cards.map { var card = $0; card.id = UUID(); return card })
+    public func copy(named name: String) -> TabPage {
+        TabPage(name: name, symbol: symbol, colour: colour, cards: cards.map { var card = $0; card.id = UUID(); return card })
     }
 }
 
@@ -154,7 +160,7 @@ public struct Note: Hashable, Codable, Sendable, Identifiable {
     public static let firstTags = ["Illness", "Travel", "Alcohol", "Hard session", "Late night", "Stress"]
 }
 
-public struct Settings: Hashable, Codable, Sendable {
+public struct AppSettings: Hashable, Codable, Sendable {
     public enum Density: String, Codable, Sendable, CaseIterable { case comfortable = "Comfortable", compact = "Compact" }
     public enum Rounding: String, Codable, Sendable, CaseIterable { case automatic = "Automatic", whole = "Whole numbers", oneDecimal = "One decimal" }
     public var accent = Tint.teal
@@ -173,8 +179,6 @@ public struct Settings: Hashable, Codable, Sendable {
     public var alerts = false
     public var weeklyReport = false
     public var reminders: [Reminder] = []
-    public var finishedWelcome = false
-    public var usesSampleData = false
     public init() {}
 
     public func isOn(_ score: Score) -> Bool { switch score { case .healthAge: healthAge; case .sleep: sleepScore; case .readiness: readiness } }
@@ -188,7 +192,6 @@ public struct Settings: Hashable, Codable, Sendable {
         read(.healthAge, &healthAge); read(.sleepScore, &sleepScore); read(.readiness, &readiness); read(.sensitivity, &sensitivity)
         read(.hiddenCategories, &hiddenCategories); read(.preferredSources, &preferredSources); read(.weeklyBackup, &weeklyBackup)
         read(.alerts, &alerts); read(.weeklyReport, &weeklyReport); read(.reminders, &reminders)
-        read(.finishedWelcome, &finishedWelcome); read(.usesSampleData, &usesSampleData)
     }
 }
 
@@ -205,30 +208,30 @@ public struct Reminder: Hashable, Codable, Sendable, Identifiable {
 /// Everything the owner has arranged. Readings are kept elsewhere.
 public struct UserDocument: Hashable, Codable, Sendable {
     public static let mostPinned = 4
-    public var tabs: [Tab]
+    public var tabs: [TabPage]
     /// In tab bar order.
     public var pinnedIDs: [UUID]
     public var styles: [MetricID: MetricStyle] = [:]
     public var notes: [Note] = []
     public var custom: [CustomMetric] = []
-    public var settings = Settings()
+    public var settings = AppSettings()
 
     public init() {
-        tabs = Tab.templates.map { $0.tab.copy(named: $0.tab.name) }
+        tabs = TabPage.templates.map { $0.tab.copy(named: $0.tab.name) }
         pinnedIDs = tabs.prefix(Self.mostPinned).map(\.id)
     }
 
     public init(from decoder: Decoder) throws {
         self.init()
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        if let found = try c.decodeIfPresent([Tab].self, forKey: .tabs) {
+        if let found = try c.decodeIfPresent([TabPage].self, forKey: .tabs) {
             tabs = found
             pinnedIDs = try c.decodeIfPresent([UUID].self, forKey: .pinnedIDs) ?? []
         }
         styles = try c.decodeIfPresent([MetricID: MetricStyle].self, forKey: .styles) ?? [:]
         notes = try c.decodeIfPresent([Note].self, forKey: .notes) ?? []
         custom = try c.decodeIfPresent([CustomMetric].self, forKey: .custom) ?? []
-        settings = try c.decodeIfPresent(Settings.self, forKey: .settings) ?? Settings()
+        settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
     }
 
     // MARK: Metrics
@@ -246,21 +249,21 @@ public struct UserDocument: Hashable, Codable, Sendable {
 
     // MARK: Tabs
 
-    public var pinned: [Tab] { pinnedIDs.compactMap(tab) }
-    public var unpinned: [Tab] { tabs.filter { !pinnedIDs.contains($0.id) } }
-    public func tab(_ id: UUID) -> Tab? { tabs.first { $0.id == id } }
-    public func visibleCards(_ tab: Tab) -> [Card] {
+    public var pinned: [TabPage] { pinnedIDs.compactMap(tab) }
+    public var unpinned: [TabPage] { tabs.filter { !pinnedIDs.contains($0.id) } }
+    public func tab(_ id: UUID) -> TabPage? { tabs.first { $0.id == id } }
+    public func visibleCards(_ tab: TabPage) -> [Card] {
         tab.cards.filter { card in
             if case .score(let score) = card.content { return settings.isOn(score) }
             return card.isKnown(in: self)
         }
     }
 
-    public mutating func edit(_ id: UUID, _ change: (inout Tab) -> Void) {
+    public mutating func edit(_ id: UUID, _ change: (inout TabPage) -> Void) {
         if let i = tabs.firstIndex(where: { $0.id == id }) { change(&tabs[i]) }
     }
     @discardableResult public mutating func addTab(name: String, symbol: String, colour: Tint, cards: [Card]) -> UUID {
-        let tab = Tab(name: name, symbol: symbol, colour: colour, cards: cards)
+        let tab = TabPage(name: name, symbol: symbol, colour: colour, cards: cards)
         tabs.append(tab)
         return tab.id
     }

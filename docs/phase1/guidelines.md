@@ -1,4 +1,4 @@
-# Guideline table  
+# Guideline table
 
 Compiled 2026-12-25. 57 entries, 11 with no guideline available. Generated from `guidelines.json`, which is the only place to edit a range.
 
@@ -112,10 +112,10 @@ A blank **Slightly** or **Well outside** cell means the source gives no second l
 | Metric | Within guideline | Slightly outside | Well outside | Source and date | Checked |
 |---|---|---|---|---|---|
 | Cholesterol and triglycerides | No guideline available |  |  | [Healthdirect](https://www.healthdirect.gov.au/cholesterol-and-lipid-tests), March 2025 | Read |
-| Low blood glucose |  |  | Under 4.0 mmol/L | [NDSS (National Diabetes Services Scheme)](https://www.ndss.com.au/living-with-diabetes/management-and-care/hypoglycaemia/), Undated page | Not confirmed |
+| Low blood glucose |  |  | Under 4.0 mmol/L | [NDSS (National Diabetes Services Scheme)](https://www.ndss.com.au/living-with-diabetes/management-and-care/hypoglycaemia/), February 2026 | Read |
 
 - **Cholesterol and triglycerides:** Healthdirect says to ask your doctor for your target because it depends on overall heart risk. Show the lab's own range if you enter one.
-- **Low blood glucose:** Seen in search results only. The site refuses automated reading. Used only for the message that asks you to check a low reading.
+- **Low blood glucose:** Version 6.0.0 of the fact sheet, which calls a level below 4.0 mmol/L a hypo and says to recheck after 10 to 15 minutes. Used only for the message that asks you to check a low reading.
 
 ## Nutrition
 

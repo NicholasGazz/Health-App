@@ -1,6 +1,6 @@
-# Health Age, Sleep score, Readiness and trend methods (draft for approval)
+# Health Age, Sleep score, Readiness and trend methods
 
-No app code uses these yet. The Health Age and trend calculations were tried out in `method_check.py` on invented people and invented readings. The Sleep score and Readiness have not been tested.
+The app follows this page. The code is in `Packages/HealthCore`, with tests. Health Age and the trend engine were first tried in `method_check.py` on invented people and readings, and the false-alarm figures below come from invented data. The Sleep score and Readiness are tested to follow the rules here. Nobody has tested whether they predict anything about you.
 
 ## Decisions
 
@@ -8,8 +8,8 @@ No app code uses these yet. The Health Age and trend calculations were tried out
 |---|---|---|
 | 1 | May Readiness compare today with your own usual? | **Approved, 25 December 2026.** Healthy ranges still come only from published guidance. |
 | 2 | Can Readiness be removed? | **Yes.** It is a card you can remove from any tab, plus one switch in Settings that turns it off everywhere. While it is off, nothing is calculated and no findings mention it. |
-| 3 | Should HRV count in Health Age? | **Changed.** It now counts, with a small capped weight. See below. For you to approve. |
-| 4 | Trend labels are strict, so short timeframes will often say "Steady". | For you to approve. I recommend keeping Standard strict and using Nitpicky for the metrics you care about most. |
+| 3 | Should HRV count in Health Age? | **Changed.** It now counts, with a small capped weight. See below. Built this way. |
+| 4 | Trend labels are strict, so short timeframes will often say "Steady". | Built this way. Use Nitpicky for the metrics you care about most. |
 
 ## 1. Health Age
 
@@ -36,8 +36,9 @@ Across adults, the yearly risk of death rises about 10% with each year of age. A
 - HRV is capped at the 10th and 90th percentile, so it can never move the result by more than about 0.9 years.
 - Fitness is capped at the 5th and 95th percentile for age, so extreme readings cannot run away.
 - Sleeping longer than 7 hours is not penalised. Long sleep is linked to higher risk, but it may be a sign of illness and not a cause.
-- Recalculated weekly. It is always shown with an 80% likely range.
-- Confidence is Low or Medium, never High.
+- Recalculated each Monday. It is always shown with an 80% likely range. If Monday had too little data, today's is shown so you do not wait a week.
+- Needs an age of 18 or over.
+- Confidence is Medium when all four inputs are present, otherwise Low. It is never High.
 - "Which change would help most" recalculates with one realistic change at a time, such as 1 MET more fitness, and shows the difference.
 
 ### Results on invented people
@@ -71,9 +72,11 @@ Across adults, the yearly risk of death rises about 10% with each year of age. A
 |---|---|---|---|---|
 | Duration | 45 | 7 to 9 h (7 to 8 h from 65) | 4 h or less, or 12 h or more | Australian guideline |
 | Regularity | 35 | Bed and wake times within 30 min of your two-week typical | 2 h or more away | [National Sleep Foundation consensus 2023](https://pubmed.ncbi.nlm.nih.gov/37684151/) says it matters, but gives no cut-off |
-| Continuity | 20 | Awake 20 min or less, and efficiency 85% or more | Awake 90 min or more | National Sleep Foundation 2017 |
+| Continuity | 20 | Awake 20 min or less | Awake 90 min or more | National Sleep Foundation 2017 |
 
-Points fall in a straight line between the two ends.
+Points fall in a straight line between the two ends. Regularity averages how far your bed time and wake time each were from usual.
+
+The first proposal also used sleep efficiency. It was dropped because it is worked out from the same time awake, so it would count the same thing twice.
 
 **Weak points:** the full-point limits for duration and continuity are published. The points split, the zero-point limits and both regularity limits are my judgement. Watches tend to miss time awake, so continuity gets the fewest points. Sleep stages are left out because experts have not agreed on targets. The score needs 7 recorded nights in 14 for regularity; until then it is not shown.
 
@@ -89,6 +92,11 @@ On by default, and removable per tab or everywhere.
 | Recent activity load | 15 | The last 3 days are well above your last 4 weeks |
 
 "Usual" is your typical value over the previous 28 days, with at least 14 recorded. Each part loses points in proportion to how unusual today is, not how high or low it is compared with other people.
+
+- **Resting heart rate and HRV:** nothing is lost within half of your normal day-to-day scatter. All points are gone at 3.5 times that scatter.
+- **Activity load:** active energy over the last 3 finished days against the 28 days before them. Nothing is lost up to 1.1 times usual, and all points are gone at 2 times.
+- **Sleep:** the Sleep score, scaled to 35 points.
+- **Missing parts:** sleep and resting heart rate are needed. If HRV or activity is missing, the rest are scaled up to 100 and the app says what is missing.
 
 **Weak points:** this is the least proven of the three. A [review of training guided by HRV](https://pubmed.ncbi.nlm.nih.gov/34639599/) found small benefits that were mostly not statistically significant. The weights are my judgement. The wording must stay light ("Go easier if you can"), and it must never suggest that you are ill or safe to train. Workouts from Next Set count towards load only if Next Set saves them to Apple Health.
 
@@ -132,7 +140,7 @@ Below that, the app says how many more days it needs.
 | Steps | 1,000 a day | Judgement |
 | VO2 max | 2 mL/kg/min | Judgement; single watch readings vary by more |
 
-Remaining metrics get values when each category is built. Every value is visible and editable in the app.
+All other metrics also have a value, and every one of those is my judgement, because I found no published figure. Examples: blood pressure 5 mmHg, walking heart rate 4 bpm, bedtime 20 min, waist 2 cm, body fat 1 point, active energy 75 kcal, glucose 0.5 mmol/L. The full list is in `Catalogue.swift`. In the app you change how strict a metric is with its sensitivity setting. Metrics you make use 5% of their level.
 
 ### How often it is wrong
 
@@ -187,9 +195,19 @@ My first proposal called the spread "more variable" at 1.5 times over 14 days. T
 
 The app uses fixed wording from the guideline sources, not its own judgement.
 
-- Blood oxygen under 90%, or temperature under 35.0 °C: repeat the reading. If it stays there, or you feel unwell, seek urgent care or call 000.
-- Resting heart rate that stays over 100: see a doctor.
+- Blood oxygen averaging under 90% for the day, or any temperature under 35.0 °C: repeat the reading. If it stays there, get urgent care. The day's average is used for oxygen because watches often misread it for a moment.
+- Blood pressure over 180, or over 120 on the lower number: repeat it, then contact a doctor straight away, or call 000 with symptoms. The figures are from the American Heart Association. I did not find an Australian page with a figure for the public.
+- Blood glucose under 4.0 mmol/L: follow your low glucose plan and measure again in 10 to 15 minutes ([NDSS](https://www.ndss.com.au/living-with-diabetes/management-and-care/hypoglycaemia/), February 2026).
+- Resting heart rate over 100 on the last 3 recorded days: see a doctor.
 - Chest pain, breathlessness or fainting with any reading: call 000.
 - Any answer about self-harm on PHQ-9: Lifeline 13 11 14, or 000 if in danger.
 
 The app may not see a reading until you open it, so it must never be presented as an alarm.
+
+## 6. Workout effort
+
+Heart rate during a workout is split into below moderate, moderate and above moderate. Moderate is 50 to 70% of a maximum estimated as 220 minus your age ([Better Health Channel](https://www.betterhealth.vic.gov.au/health/healthyliving/exercise-intensity), July 2024). That page gives no figure for vigorous, so the app does not name one. The maximum is a rough estimate and can be well off for one person. A gap of more than 2 minutes between readings is left out.
+
+## 7. Next period estimate
+
+Hidden with the Cycle category unless you turn it on. It repeats the middle length of your last 3 to 6 logged cycles and shows a range of days. It stays silent if your usual cycle is outside 21 to 35 days ([Healthdirect](https://www.healthdirect.gov.au/menstruation), October 2024) or your cycles differ by more than 9 days, which is my judgement. It never estimates fertile days.

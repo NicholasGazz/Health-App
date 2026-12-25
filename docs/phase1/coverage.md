@@ -1,4 +1,4 @@
-# Apple Health coverage (draft for approval)
+# Apple Health coverage
 
 Checked against Apple's developer documentation and the iOS 27 iPhone User Guide on 25 December 2026.
 
@@ -8,6 +8,22 @@ Checked against Apple's developer documentation and the iOS 27 iPhone User Guide
 | **Partial** | Available with a limit Apple sets | 13 |
 | **Rebuilt by us** | Apple keeps its version private, so we make our own | 8 |
 | **Not possible** | Apple gives other apps no access, or it cannot be confirmed | 7 |
+
+## What the first version leaves out
+
+The tables below say what Apple allows. These parts are allowed but **not built yet**:
+
+| Feature | What the app does now |
+|---|---|
+| Workout routes on a map | Shows the workout without a map |
+| Apple's own ring goals and ring history | Shows move, exercise and stand figures with goals you set here |
+| Adding state of mind, questionnaires, cycle events, heart notices or medicines | Shows what Apple Health holds. Add them in Apple Health |
+| Symptom severity | Counts each time a symptom was logged. One you add is kept in this app only |
+| Menopause types, and the second HRV type (RMSSD) | Not read |
+| Blood type, skin type and wheelchair setting | Not read. Date of birth and sex are read, to pick the right published range |
+| ECG trace | Shows Apple's result and average heart rate, not the line |
+
+With an export file, the app reads numbers, sleep, symptoms and workouts. It does not read ECGs, hearing tests, medicines or notices from the file.
 
 ## Know this early
 
@@ -23,7 +39,7 @@ Checked against Apple's developer documentation and the iOS 27 iPhone User Guide
 | Steps, distance, flights, energy, wheelchair pushes | **Full** | Read and add. Every type below is open to other apps. |
 | Activity rings (Move, Exercise, Stand) | **Partial** | Read only. Goals can be shown but not changed; Apple does not let apps save ring summaries. |
 | Workouts, effort scores, running, cycling and swimming detail | **Full** | Read, including what Next Set saves. Workout routes are readable too. |
-| Heart rate zones | **Rebuilt by us** | Apple added zone types in June 2026 for newer iOS. On iOS 18 we calculate zones ourselves. |
+| Heart rate zones | **Rebuilt by us** | The app splits a workout into below, within and above moderate effort, from published figures. See methods.md. |
 | Cardio fitness (VO2 max) and low cardio fitness notices | **Full** | Read. The notices are read only. |
 
 ## Heart

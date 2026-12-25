@@ -50,7 +50,7 @@ public struct UrgentAdvice: Hashable, Sendable {
                          intro: "Under 4.0 mmol/L is low, above all if you take insulin or other diabetes medicine.",
                          steps: ["If you have diabetes, follow your low glucose plan now.", "Measure again in 10 to 15 minutes.",
                                  "Someone with you should call 000 if you become drowsy, confused or cannot swallow."],
-                         source: "National Diabetes Services Scheme")
+                         source: "National Diabetes Services Scheme, February 2026")
         default: nil
         }
     }

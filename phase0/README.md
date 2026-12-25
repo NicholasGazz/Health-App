@@ -2,7 +2,7 @@
 
 Question: can an app installed with SideStore and a free Apple ID read Apple Health?
 
-Status, 25 December 2026: **test app written, not yet built.** GitHub declined to start the build because of an account billing problem. No device result yet.
+Status, 25 December 2026: **test app written, not yet built.** Builds run only while the repository is public. No device result yet.
 
 ## What the research found
 

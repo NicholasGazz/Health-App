@@ -1414,10 +1414,10 @@
       "slightly_outside": "",
       "well_outside": "Under 4.0 mmol/L",
       "source": "NDSS (National Diabetes Services Scheme)",
-      "source_date": "Undated page",
+      "source_date": "February 2026",
       "url": "https://www.ndss.com.au/living-with-diabetes/management-and-care/hypoglycaemia/",
-      "checked": "Not confirmed",
-      "note": "Seen in search results only. The site refuses automated reading. Used only for the message that asks you to check a low reading."
+      "checked": "Read",
+      "note": "Version 6.0.0 of the fact sheet, which calls a level below 4.0 mmol/L a hypo and says to recheck after 10 to 15 minutes. Used only for the message that asks you to check a low reading."
     }
   ],
   "vo2max_reference": {

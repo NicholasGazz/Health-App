@@ -7,7 +7,7 @@ data = json.loads((here.parents[1] / "Packages/HealthCore/Sources/HealthCore/Res
 rules = data["rules"]
 none = sum(r["within"].startswith("No guideline") for r in rules)
 out = [
-    "# Guideline table (draft for approval)", "",
+    "# Guideline table", "",
     f"Compiled {data['compiled']}. {len(rules)} entries, {none} with no guideline available. "
     "Generated from `guidelines.json`, which is the only place to edit a range.", "",
     "**Checked** says how far I verified each entry:", "",
@@ -15,7 +15,7 @@ out = [
     "- **Read, republished copy:** I read it on another organisation's page that repeats the original, because the original site refuses automated reading.",
     "- **Not confirmed:** do not use until someone checks the original.", "",
     "A blank **Slightly** or **Well outside** cell means the source gives no second limit. "
-    "For those I propose the app says \"Outside guideline\", because calling it slight or serious would be my invention.", "",
+    "For those the app says \"Outside guideline\", because calling it slight or serious would be my invention.", "",
 ]
 for group in dict.fromkeys(r["group"] for r in rules):
     out += [f"## {group}", "", "| Metric | Within guideline | Slightly outside | Well outside | Source and date | Checked |", "|---|---|---|---|---|---|"]

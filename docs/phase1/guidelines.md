@@ -1,6 +1,6 @@
 # Guideline table (draft for approval)
 
-Compiled 2026-12-25. 53 entries, 9 with no guideline available. Generated from `guidelines.json`, which is the only place to edit a range.
+Compiled 2026-12-25. 55 entries, 11 with no guideline available. Generated from `guidelines.json`, which is the only place to edit a range.
 
 **Checked** says how far I verified each entry:
 
@@ -36,14 +36,18 @@ A blank **Slightly** or **Well outside** cell means the source gives no second l
 | Metric | Within guideline | Slightly outside | Well outside | Source and date | Checked |
 |---|---|---|---|---|---|
 | Resting heart rate, adults | 60 to 100 bpm | Under 60, or over 100 |  | [Healthdirect](https://www.healthdirect.gov.au/resting-heart-rate), May 2026 | Read |
-| Heart rate variability (SDNN and RMSSD) | No guideline available |  |  | [Nunan 2010, Pacing Clin Electrophysiol](https://pubmed.ncbi.nlm.nih.gov/20663071/), 2010 | Read |
+| Overnight HRV (Apple Watch SDNN) | No guideline. Typical while asleep: 35 to 60 ms |  |  | [Apple Heart and Movement Study, npj Cardiovascular Health](https://pmc.ncbi.nlm.nih.gov/articles/PMC13463038/), 2026 | Read |
+| All-day HRV (Apple Watch SDNN) | No guideline. Typical for age and sex, see hrv_reference |  |  | [Vively member data](https://www.vively.com.au/calculators/hrv-by-age), January 2024 to October 2026 | Read |
+| Overnight HRV (RMSSD, iOS 27) | No guideline available |  |  |  |  |
 | Heart rate recovery, 1 minute | More than 12 bpm | 12 bpm or less |  | [Cole 1999, New England Journal of Medicine](https://pubmed.ncbi.nlm.nih.gov/10536127/), 1999 | Read |
 | Walking heart rate average | No guideline available |  |  |  |  |
 | Atrial fibrillation burden, rhythm notices, ECG result | Show Apple's result only |  |  |  |  |
 | Blood pressure, adults | Under 140 and under 90 mmHg |  | 140 or higher, or 90 or higher, when readings stay there | [Healthdirect](https://www.healthdirect.gov.au/high-blood-pressure-hypertension), November 2024 | Read |
 
 - **Resting heart rate, adults:** The page says under 60 can be normal for young adults and physically fit people, so a low value alone gets a neutral note, not a warning.
-- **Heart rate variability (SDNN and RMSSD):** Published short ECG values are not the same measurement as a watch reading, and vary widely between healthy people.
+- **Overnight HRV (Apple Watch SDNN):** Middle half of 83,492 Apple Watch users, median age 38, mostly men and mostly from the US. Not split by age. Shown as "typical, not a health target".
+- **All-day HRV (Apple Watch SDNN):** 3,229 members of an Australian health company. Not peer reviewed, and members are not a cross-section of Australia. No figures for men under 30 or anyone 70 and over.
+- **Overnight HRV (RMSSD, iOS 27):** A different measure. No Apple Watch reference found yet.
 - **Heart rate recovery, 1 minute:** Measured after a maximal treadmill test in patients. A watch reading after an easy workout will look low, so show with that caution.
 - **Walking heart rate average:** Depends on pace, hills and fitness.
 - **Atrial fibrillation burden, rhythm notices, ECG result:** Never interpreted by the app. Any irregular rhythm notice links to advice to see a doctor.
@@ -187,7 +191,7 @@ A blank **Slightly** or **Well outside** cell means the source gives no second l
 
 ## Cardio fitness reference (mL/kg/min)
 
-Typical values, not health targets. Percentiles by age.
+FRIEND registry, 2015, treadmill tests. Typical values, not health targets. Percentiles by age.
 
 | Sex | Age | 5th | 10th | 25th | 50th | 75th | 90th | 95th |
 |---|---|---|---|---|---|---|---|---|
@@ -203,6 +207,39 @@ Typical values, not health targets. Percentiles by age.
 | Women | 50-59 | 16.0 | 17.3 | 19.9 | 23.4 | 27.6 | 32.0 | 35.9 |
 | Women | 60-69 | 13.4 | 14.6 | 17.2 | 20.0 | 23.8 | 27.0 | 29.4 |
 | Women | 70-79 | 13.1 | 13.6 | 15.6 | 18.3 | 20.8 | 23.1 | 24.1 |
+
+## HRV reference (ms, Apple Watch SDNN, all day)
+
+Vively members with an Apple Watch, 2024 to 2026. All-day SDNN. Typical values, not health targets. Percentiles by age.
+
+| Sex | Age | 10th | 25th | 50th | 75th | 90th |
+|---|---|---|---|---|---|---|
+| Men | 30-39 | 31 | 39 | 48 | 58 | 71 |
+| Men | 40-49 | 28 | 33 | 40 | 49 | 57 |
+| Men | 50-59 | 23 | 29 | 35 | 43 | 51 |
+| Men | 60-69 | 23 | 27 | 32 | 44 | 65 |
+| Women | 18-29 | 33 | 39 | 48 | 57 | 73 |
+| Women | 30-39 | 30 | 36 | 42 | 53 | 64 |
+| Women | 40-49 | 27 | 31 | 37 | 43 | 51 |
+| Women | 50-59 | 24 | 28 | 34 | 40 | 46 |
+| Women | 60-69 | 22 | 25 | 29 | 36 | 45 |
+
+## Resting heart rate reference (bpm, all wearables)
+
+Vively members, all wearables, 2024 to 2026. Used in Health Age only; the health range is Healthdirect's 60 to 100. Typical values, not health targets. Percentiles by age.
+
+| Sex | Age | 10th | 25th | 50th | 75th | 90th |
+|---|---|---|---|---|---|---|
+| Men | 18-29 | 43 | 49 | 56 | 64 | 71 |
+| Men | 30-39 | 47 | 52 | 57 | 63 | 70 |
+| Men | 40-49 | 49 | 54 | 59 | 65 | 71 |
+| Men | 50-59 | 49 | 54 | 60 | 66 | 71 |
+| Men | 60-69 | 48 | 53 | 57 | 64 | 70 |
+| Women | 18-29 | 54 | 58 | 64 | 69 | 73 |
+| Women | 30-39 | 52 | 58 | 63 | 69 | 74 |
+| Women | 40-49 | 53 | 58 | 64 | 69 | 74 |
+| Women | 50-59 | 53 | 58 | 63 | 68 | 73 |
+| Women | 60-69 | 53 | 58 | 63 | 68 | 72 |
 
 ## Walking speed reference (m/s)
 

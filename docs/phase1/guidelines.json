@@ -124,15 +124,39 @@
   },
   {
    "group": "Heart",
-   "metric": "Heart rate variability (SDNN and RMSSD)",
+   "metric": "Overnight HRV (Apple Watch SDNN)",
+   "within": "No guideline. Typical while asleep: 35 to 60 ms",
+   "slightly_outside": "",
+   "well_outside": "",
+   "source": "Apple Heart and Movement Study, npj Cardiovascular Health",
+   "source_date": "2026",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13463038/",
+   "checked": "Read",
+   "note": "Middle half of 83,492 Apple Watch users, median age 38, mostly men and mostly from the US. Not split by age. Shown as \"typical, not a health target\"."
+  },
+  {
+   "group": "Heart",
+   "metric": "All-day HRV (Apple Watch SDNN)",
+   "within": "No guideline. Typical for age and sex, see hrv_reference",
+   "slightly_outside": "",
+   "well_outside": "",
+   "source": "Vively member data",
+   "source_date": "January 2024 to October 2026",
+   "url": "https://www.vively.com.au/calculators/hrv-by-age",
+   "checked": "Read",
+   "note": "3,229 members of an Australian health company. Not peer reviewed, and members are not a cross-section of Australia. No figures for men under 30 or anyone 70 and over."
+  },
+  {
+   "group": "Heart",
+   "metric": "Overnight HRV (RMSSD, iOS 27)",
    "within": "No guideline available",
    "slightly_outside": "",
    "well_outside": "",
-   "source": "Nunan 2010, Pacing Clin Electrophysiol",
-   "source_date": "2010",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/20663071/",
-   "checked": "Read",
-   "note": "Published short ECG values are not the same measurement as a watch reading, and vary widely between healthy people."
+   "source": "",
+   "source_date": "",
+   "url": "",
+   "checked": "",
+   "note": "A different measure. No Apple Watch reference found yet."
   },
   {
    "group": "Heart",
@@ -764,6 +788,175 @@
     ]
    }
   }
+ },
+ "hrv_reference": {
+  "unit": "ms, Apple Watch SDNN, all day",
+  "url": "https://www.vively.com.au/calculators/hrv-by-age",
+  "values": {
+   "men": {
+    "30-39": [
+     31,
+     39,
+     48,
+     58,
+     71
+    ],
+    "40-49": [
+     28,
+     33,
+     40,
+     49,
+     57
+    ],
+    "50-59": [
+     23,
+     29,
+     35,
+     43,
+     51
+    ],
+    "60-69": [
+     23,
+     27,
+     32,
+     44,
+     65
+    ]
+   },
+   "women": {
+    "18-29": [
+     33,
+     39,
+     48,
+     57,
+     73
+    ],
+    "30-39": [
+     30,
+     36,
+     42,
+     53,
+     64
+    ],
+    "40-49": [
+     27,
+     31,
+     37,
+     43,
+     51
+    ],
+    "50-59": [
+     24,
+     28,
+     34,
+     40,
+     46
+    ],
+    "60-69": [
+     22,
+     25,
+     29,
+     36,
+     45
+    ]
+   }
+  },
+  "source": "Vively member data, January 2024 to October 2026",
+  "percentiles": [
+   10,
+   25,
+   50,
+   75,
+   90
+  ]
+ },
+ "resting_heart_rate_reference": {
+  "unit": "bpm, all wearables",
+  "url": "https://www.vively.com.au/calculators/resting-heart-rate-by-age",
+  "values": {
+   "men": {
+    "18-29": [
+     43,
+     49,
+     56,
+     64,
+     71
+    ],
+    "30-39": [
+     47,
+     52,
+     57,
+     63,
+     70
+    ],
+    "40-49": [
+     49,
+     54,
+     59,
+     65,
+     71
+    ],
+    "50-59": [
+     49,
+     54,
+     60,
+     66,
+     71
+    ],
+    "60-69": [
+     48,
+     53,
+     57,
+     64,
+     70
+    ]
+   },
+   "women": {
+    "18-29": [
+     54,
+     58,
+     64,
+     69,
+     73
+    ],
+    "30-39": [
+     52,
+     58,
+     63,
+     69,
+     74
+    ],
+    "40-49": [
+     53,
+     58,
+     64,
+     69,
+     74
+    ],
+    "50-59": [
+     53,
+     58,
+     63,
+     68,
+     73
+    ],
+    "60-69": [
+     53,
+     58,
+     63,
+     68,
+     72
+    ]
+   }
+  },
+  "source": "Vively member data, January 2024 to October 2026",
+  "percentiles": [
+   10,
+   25,
+   50,
+   75,
+   90
+  ]
  },
  "walking_speed_reference": {
   "unit": "m/s",

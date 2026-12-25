@@ -5,7 +5,7 @@ from pathlib import Path
 here = Path(__file__).parent
 data = json.loads((here / "guidelines.json").read_text())
 rules = data["rules"]
-none = sum(r["within"] == "No guideline available" for r in rules)
+none = sum(r["within"].startswith("No guideline") for r in rules)
 out = [
     "# Guideline table (draft for approval)", "",
     f"Compiled {data['compiled']}. {len(rules)} entries, {none} with no guideline available. "
@@ -26,12 +26,18 @@ for group in dict.fromkeys(r["group"] for r in rules):
         if r["note"]:
             notes.append(f"- **{r['metric']}:** {r['note']}")
     out += [""] + (notes + [""] if notes else [])
-v = data["vo2max_reference"]
-out += ["## Cardio fitness reference (mL/kg/min)", "", "Typical values, not health targets. Percentiles by age.", "",
-        "| Sex | Age | " + " | ".join(f"{p}th" for p in v["percentiles"]) + " |", "|---|---|" + "---|" * len(v["percentiles"])]
-out += [f"| {sex.title()} | {age} | " + " | ".join(map(str, row)) + " |" for sex, ages in v["values"].items() for age, row in ages.items()]
+for key, title, note in (
+    ("vo2max_reference", "Cardio fitness reference", "FRIEND registry, 2015, treadmill tests."),
+    ("hrv_reference", "HRV reference", "Vively members with an Apple Watch, 2024 to 2026. All-day SDNN."),
+    ("resting_heart_rate_reference", "Resting heart rate reference", "Vively members, all wearables, 2024 to 2026. Used in Health Age only; the health range is Healthdirect's 60 to 100."),
+):
+    v = data[key]
+    out += [f"## {title} ({v['unit']})", "", f"{note} Typical values, not health targets. Percentiles by age.", "",
+            "| Sex | Age | " + " | ".join(f"{p}th" for p in v["percentiles"]) + " |", "|---|---|" + "---|" * len(v["percentiles"])]
+    out += [f"| {sex.title()} | {age} | " + " | ".join(map(str, row)) + " |" for sex, ages in v["values"].items() for age, row in ages.items()]
+    out += [""]
 w = data["walking_speed_reference"]["values"]
-out += ["", "## Walking speed reference (m/s)", "", "| Age | Men | Women |", "|---|---|---|"]
+out += ["## Walking speed reference (m/s)", "", "| Age | Men | Women |", "|---|---|---|"]
 out += [f"| {age} | {w['men'][age]:.2f} | {w['women'][age]:.2f} |" for age in w["men"]]
 (here / "guidelines.md").write_text("\n".join(out) + "\n")
 print(len(rules), "entries,", none, "without a guideline")

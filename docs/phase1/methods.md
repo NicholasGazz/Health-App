@@ -2,14 +2,14 @@
 
 No app code uses these yet. The Health Age and trend calculations were tried out in `method_check.py` on invented people and invented readings. The Sleep score and Readiness have not been tested.
 
-## Decisions for you
+## Decisions
 
-| # | Question | My recommendation |
+| # | Question | Answer |
 |---|---|---|
-| 1 | Health Age counts only fitness, resting heart rate and short sleep. HRV and sleep regularity are shown with zero weight. Is that acceptable? | Yes. Giving HRV a weight now would mean inventing one. |
-| 2 | Reference pulse is lowered by 6.5 bpm because a watch reads lower than a seated clinic check. | Yes, listed openly as an assumption. It moves the result by about 0.3 years. |
-| 3 | Readiness compares today with your own recent readings. You asked for no health ranges from your own history. | Allow it for Readiness only, labelled "compared with your usual", never as healthy or unhealthy. Otherwise leave Readiness out, because published ranges cannot describe a single day. |
-| 4 | Trend labels are strict, so short timeframes will often say "Steady". | Keep Standard strict and use Nitpicky for the metrics you care about most. |
+| 1 | May Readiness compare today with your own usual? | **Approved, 25 December 2026.** Healthy ranges still come only from published guidance. |
+| 2 | Can Readiness be removed? | **Yes.** It is a card you can remove from any tab, plus one switch in Settings that turns it off everywhere. While it is off, nothing is calculated and no findings mention it. |
+| 3 | Should HRV count in Health Age? | **Changed.** It now counts, with a small capped weight. See below. For you to approve. |
+| 4 | Trend labels are strict, so short timeframes will often say "Steady". | For you to approve. I recommend keeping Standard strict and using Nitpicky for the metrics you care about most. |
 
 ## 1. Health Age
 
@@ -22,8 +22,9 @@ Across adults, the yearly risk of death rises about 10% with each year of age. A
 | Input | Compared with | Published effect on all-cause death risk | Share kept |
 |---|---|---|---|
 | Cardio fitness (VO2 max) | Median for age and sex, [FRIEND registry 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4919021/) | 14% lower per 1 MET (3.5 mL/kg/min) higher ([review](https://pubmed.ncbi.nlm.nih.gov/39271056/)) | 75% |
-| Resting heart rate | Median for age and sex, [US national survey](https://www.cdc.gov/nchs/data/nhsr/nhsr041.pdf), less 6.5 bpm | 9% higher per 10 bpm (Zhang 2016, CMAJ) | 50% |
+| Resting heart rate | Median for age and sex from wearables, [Vively members](https://www.vively.com.au/calculators/resting-heart-rate-by-age) | 9% higher per 10 bpm (Zhang 2016, CMAJ) | 50% |
 | Sleep duration | 7 hours | 6% higher per hour under 7 ([Yin 2017](https://pubmed.ncbi.nlm.nih.gov/28889101/)) | 50% |
+| HRV (all-day Apple Watch SDNN) | Median for age and sex, [Vively members with an Apple Watch](https://www.vively.com.au/calculators/hrv-by-age) | 56% higher in the lowest quarter than in the rest ([Jarczok 2022](https://pubmed.ncbi.nlm.nih.gov/36243195/)) | 25% |
 
 **Avoiding double counting.** Fit people tend to have a lower pulse and sleep better, so adding the full effects would count the same benefit twice. Each effect is reduced by the share shown. The shares are my judgement, not published figures.
 
@@ -31,6 +32,8 @@ Across adults, the yearly risk of death rises about 10% with each year of age. A
 
 - Needs date of birth, sex, a VO2 max reading from the last 90 days, and resting heart rate on 14 of the last 28 days. Without them it shows what is missing and no number.
 - Without enough sleep data, sleep is left out and confidence drops.
+- HRV needs 21 of the last 60 days. It is left out for men under 30, women under 18 and anyone 70 or over, because no group was published for them.
+- HRV is capped at the 10th and 90th percentile, so it can never move the result by more than about 0.9 years.
 - Fitness is capped at the 5th and 95th percentile for age, so extreme readings cannot run away.
 - Sleeping longer than 7 hours is not penalised. Long sleep is linked to higher risk, but it may be a sign of illness and not a cause.
 - Recalculated weekly. It is always shown with an 80% likely range.
@@ -39,26 +42,27 @@ Across adults, the yearly risk of death rises about 10% with each year of age. A
 
 ### Results on invented people
 
-| Person | Fitness | Pulse | Sleep | Health Age difference | Likely range |
-|---|---|---|---|---|---|
-| Man 45, everything at reference | 0.0 | 0.0 | 0.0 | 0.0 | −2.7 to +2.7 |
-| Man 45, fitter, pulse 54 | −2.8 | −0.4 | 0.0 | −3.1 | −5.8 to −0.4 |
-| Man 45, unfit, pulse 76, 6 h sleep | +3.3 | +0.6 | +0.3 | +4.3 | +1.6 to +7.0 |
-| Woman 35, fitter, pulse 58 | −2.6 | −0.4 | 0.0 | −3.0 | −5.7 to −0.3 |
-| Woman 60, average fitness, 6 h sleep | 0.0 | +0.1 | +0.3 | +0.4 | −2.3 to +3.1 |
-| Man 30, very fit (capped) | −6.1 | −0.8 | 0.0 | −6.8 | −9.5 to −4.1 |
+| Person | Fitness | Pulse | Sleep | HRV | Health Age difference | Likely range |
+|---|---|---|---|---|---|---|
+| Man 45, everything at reference | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | −2.7 to +2.7 |
+| Man 45, fitter, pulse 54, HRV 50 | −2.8 | −0.2 | 0.0 | −0.5 | −3.5 | −6.2 to −0.8 |
+| Man 45, unfit, pulse 76, 6 h sleep, HRV 30 | +3.3 | +0.8 | +0.3 | +0.7 | +5.1 | +2.4 to +7.8 |
+| Woman 35, fitter, pulse 58, HRV 50 | −2.6 | −0.2 | 0.0 | −0.4 | −3.3 | −6.0 to −0.6 |
+| Woman 60, average fitness, 6 h sleep, HRV 31 | 0.0 | +0.1 | +0.3 | 0.0 | +0.5 | −2.2 to +3.2 |
+| Man 30, very fit, HRV 90 (both capped) | −6.1 | −0.5 | 0.0 | −0.9 | −7.5 | −10.2 to −4.8 |
 
 ### Weak points
 
 1. **Watch fitness readings are the biggest problem.** In a [30-person test](https://pubmed.ncbi.nlm.nih.gov/40373042/), Apple Watch read VO2 max about 6 mL/kg/min too low on average. That alone would add about 2 years. I do not correct for it, because one small study is not enough to base a correction on, but the page must say so. The likely range covers random error, not this bias.
 2. **It leaves out smoking, blood pressure, cholesterol, diabetes and weight**, which matter a great deal.
 3. **Links are not causes.** The studies follow populations. Changing one number does not guarantee the matching change in risk.
-4. **Reference people are mostly from the US**, and the fitness group volunteered for testing.
-5. **It is mostly a fitness score.** Pulse and sleep usually move it by less than a year.
+4. **Reference people are not average.** The fitness group are US volunteers. Vively members are Australians who chose to join a health company, are probably healthier than most, and their figures are not peer reviewed. This makes the result slightly harsh.
+5. **It is mostly a fitness score.** Pulse, sleep and HRV usually move it by less than a year each.
+6. **HRV is the weakest input.** The risk studies used short heart recordings and mostly a different HRV measure (RMSSD). I turned "lowest quarter against the rest" into a sliding scale by assuming a normal spread, then kept a quarter of it.
 
-### Why HRV and regularity have no weight
+### Why HRV has a small weight, and regularity has none
 
-- **HRV:** low HRV is linked to higher risk, but those studies used short clinic recordings of a different measure (RMSSD). Apple Watch on iOS 18 stores SDNN, with an average error near [29%](https://pubmed.ncbi.nlm.nih.gov/39409260/), and I found no matching reference by age and sex. iOS 27 adds RMSSD, so this can be revisited.
+- **HRV:** the first draft left it out because I had found no typical values for the kind of HRV Apple Watch records. Vively now publishes them by age and sex, from 3,229 Apple Watch wearers. That makes a fair comparison possible. The weight stays small because watch readings are off by about [29%](https://pubmed.ncbi.nlm.nih.gov/39409260/) each and HRV overlaps with fitness and pulse. All-day HRV is used, not overnight, because that is what the published figures describe. If iOS 27's RMSSD readings get an Apple Watch reference, this can improve.
 - **Sleep regularity:** the evidence is strong ([Windred 2024](https://pubmed.ncbi.nlm.nih.gov/37738616/), Cribb 2023), but two papers using the same group of people report quite different score scales. A watch-based score cannot be placed on either reliably. It counts in the Sleep score instead.
 
 ## 2. Sleep score (0 to 100, nightly)
@@ -73,7 +77,9 @@ Points fall in a straight line between the two ends.
 
 **Weak points:** the full-point limits for duration and continuity are published. The points split, the zero-point limits and both regularity limits are my judgement. Watches tend to miss time awake, so continuity gets the fewest points. Sleep stages are left out because experts have not agreed on targets. The score needs 7 recorded nights in 14 for regularity; until then it is not shown.
 
-## 3. Readiness (0 to 100, daily)
+## 3. Readiness (0 to 100, daily, optional)
+
+On by default, and removable per tab or everywhere.
 
 | Part | Points | Loses points when |
 |---|---|---|

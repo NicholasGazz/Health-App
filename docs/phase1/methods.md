@@ -157,22 +157,25 @@ On 14-day views, Relaxed cuts false alarms to about 2% but finds only 18% of rea
 
 ### Other findings
 
-| View | Finding | Rule |
-|---|---|---|
-| Short | Sudden jump | One reading far outside the previous 28 days |
-| Short | Run | 6 or more recorded days in a row rising or falling. By chance this is about 1 in 360 for any given 6 days |
-| Short | More variable | Day-to-day spread up by half or more, over at least 14 days |
-| Short | Timing change | Bed or wake time compared with the same method as above |
-| Medium | Weekly averages and slope | A line that resists outliers (Theil-Sen) through weekly averages |
-| Medium | When it shifted | The split date that best separates before from after, shown only if the change is likely or established |
-| Long | Seasons | Needs 2 years of data. Before that, only "same period last year" |
-| Long | Records | Highest and lowest readings, ignoring those you marked as wrong |
+"False alarm" is how often the rule spoke when nothing had changed, over 3,000 invented series on Standard. "Found" is how often it caught the real change described.
 
-These rules have not been tested yet. Each gets the same false-alarm check in Phase 3 before it reaches a screen.
+| View | Finding | Rule | False alarm | Found |
+|---|---|---|---|---|
+| Short | Sudden jump | Latest day 3.3 or more times the usual scatter from the previous 28 days | 0.6% (2.2% with odd nights included) | 52% of nights 150 min short |
+| Short | Run | 6 or more recorded days in a row rising or falling, by at least the smallest meaningful change | 0.6% | Not measured |
+| Short, medium | More variable | Day-to-day spread 2.1 times what it was over 14 days, 1.7 over 30, or 1.4 over 90 | 1.9% to 3.5% | 53% to 100% when spread about doubles |
+| Short | Timing change | Bed and wake times go through the comparison above | As above | As above |
+| Medium | When it shifted | The split date that best separates before from after, shown only with a likely or established change | Same as the change itself | Within 4 days in the test case |
+| Long | Slow drift | A line that resists outliers (Theil-Sen) through weekly averages, with weeks consistently rising or falling | 0.7% | 64% of a 40 min drift over a year |
+| Long | Same time last year | The last 30 or 90 days against the same days a year ago | About 5% early, under 1% stronger | 98% of a 40 min change |
+| Long | Seasons | Two full years that rise and fall together | 0.1% | 54% of a 40 min swing |
+| Long | Records | Highest and lowest week, after a year of history, ignoring readings you left out | A fact, so no label | |
+
+My first proposal called the spread "more variable" at 1.5 times over 14 days. That needed to be higher, because 14 days is too few to judge spread well.
 
 **Ranking:** stronger label first, then size relative to the smallest meaningful change, then most recent. One finding per metric is shown before a second appears.
 
-**Links between metrics:** shown only with 60 or more shared days and a clear correlation after removing each metric's own trend. The wording is always "often move together", never "causes".
+**Links between metrics:** shown only with 60 or more shared days and a clear correlation after removing each metric's own trend. Unrelated metrics were linked in about 1 in 3,000 checks. Weak real links are usually missed. The wording is always "often move together", never "causes".
 
 ### Weak points
 

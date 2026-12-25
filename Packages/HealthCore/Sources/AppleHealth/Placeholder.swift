@@ -1,0 +1,2 @@
+#if canImport(HealthKit)
+#endif

@@ -8,3 +8,8 @@ xcuserdata/
 export.zip
 export*.xml
 apple_health_export/
+
+# Swift packages
+.build/
+.swiftpm/
+Package.resolved

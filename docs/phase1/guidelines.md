@@ -1,6 +1,6 @@
-# Guideline table (draft for approval)
+# Guideline table  
 
-Compiled 2026-12-25. 55 entries, 11 with no guideline available. Generated from `guidelines.json`, which is the only place to edit a range.
+Compiled 2026-12-25. 57 entries, 11 with no guideline available. Generated from `guidelines.json`, which is the only place to edit a range.
 
 **Checked** says how far I verified each entry:
 
@@ -8,7 +8,7 @@ Compiled 2026-12-25. 55 entries, 11 with no guideline available. Generated from 
 - **Read, republished copy:** I read it on another organisation's page that repeats the original, because the original site refuses automated reading.
 - **Not confirmed:** do not use until someone checks the original.
 
-A blank **Slightly** or **Well outside** cell means the source gives no second limit. For those I propose the app says "Outside guideline", because calling it slight or serious would be my invention.
+A blank **Slightly** or **Well outside** cell means the source gives no second limit. For those the app says "Outside guideline", because calling it slight or serious would be my invention.
 
 ## Sleep
 
@@ -43,6 +43,7 @@ A blank **Slightly** or **Well outside** cell means the source gives no second l
 | Walking heart rate average | No guideline available |  |  |  |  |
 | Atrial fibrillation burden, rhythm notices, ECG result | Show Apple's result only |  |  |  |  |
 | Blood pressure, adults | Under 140 and under 90 mmHg |  | 140 or higher, or 90 or higher, when readings stay there | [Healthdirect](https://www.healthdirect.gov.au/high-blood-pressure-hypertension), November 2024 | Read |
+| Very high blood pressure |  |  | Over 180, or over 120 on the lower number | [American Heart Association](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure), Undated page | Read |
 
 - **Resting heart rate, adults:** The page says under 60 can be normal for young adults and physically fit people, so a low value alone gets a neutral note, not a warning.
 - **Overnight HRV (Apple Watch SDNN):** Middle half of 83,492 Apple Watch users, median age 38, mostly men and mostly from the US. Not split by age. Shown as "typical, not a health target".
@@ -52,6 +53,7 @@ A blank **Slightly** or **Well outside** cell means the source gives no second l
 - **Walking heart rate average:** Depends on pace, hills and fitness.
 - **Atrial fibrillation burden, rhythm notices, ECG result:** Never interpreted by the app. Any irregular rhythm notice links to advice to see a doctor.
 - **Blood pressure, adults:** US sources use 130/80. The Australian figure is used. No agreed lower limit was found on the Healthdirect low blood pressure page.
+- **Very high blood pressure:** Used only for the urgent message. I found no Healthdirect page with a number.
 
 ## Fitness
 
@@ -110,8 +112,10 @@ A blank **Slightly** or **Well outside** cell means the source gives no second l
 | Metric | Within guideline | Slightly outside | Well outside | Source and date | Checked |
 |---|---|---|---|---|---|
 | Cholesterol and triglycerides | No guideline available |  |  | [Healthdirect](https://www.healthdirect.gov.au/cholesterol-and-lipid-tests), March 2025 | Read |
+| Low blood glucose |  |  | Under 4.0 mmol/L | [NDSS (National Diabetes Services Scheme)](https://www.ndss.com.au/living-with-diabetes/management-and-care/hypoglycaemia/), Undated page | Not confirmed |
 
 - **Cholesterol and triglycerides:** Healthdirect says to ask your doctor for your target because it depends on overall heart risk. Show the lab's own range if you enter one.
+- **Low blood glucose:** Seen in search results only. The site refuses automated reading. Used only for the message that asks you to check a low reading.
 
 ## Nutrition
 

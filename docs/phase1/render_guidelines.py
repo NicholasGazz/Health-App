@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 here = Path(__file__).parent
-data = json.loads((here / "guidelines.json").read_text())
+data = json.loads((here.parents[1] / "Packages/HealthCore/Sources/HealthCore/Resources/guidelines.json").read_text())
 rules = data["rules"]
 none = sum(r["within"].startswith("No guideline") for r in rules)
 out = [

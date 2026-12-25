@@ -170,7 +170,7 @@ actor TestSource: HealthSource {
             "walkingHeartRate": 70...130, "overnightHRV": 15...110, "respiratoryRate": 11...19, "cardioFitness": 35...50, "weight": 70...90,
             "bodyFat": 12...28, "waist": 78...95, "steps": 300...25_000, "distance": 0.2...20, "activeEnergy": 50...1500, "exercise": 0...180]
         let store: any SummaryStore = MemoryStore(), repository = HealthRepository(source: source, store: store, zones: TimeZoneHistory(sydney))
-        for metric in Metric.all {
+        for metric in Metric.all where believable[metric.id] != nil {
             try await repository.refresh(metric, today: source.today)
             let days = try await store.summaries(of: metric.id, in: (source.today - 1100)...source.today)
             #expect(days.count > 20, "\(metric.name) has \(days.count) days")

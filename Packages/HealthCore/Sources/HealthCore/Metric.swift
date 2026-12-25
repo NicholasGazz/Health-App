@@ -20,6 +20,16 @@ public enum SmallestChange: Codable, Hashable, Sendable {
     }
 }
 
+/// Apple Health's name for a metric.
+public enum AppleType: Hashable, Sendable {
+    /// `unit` is in Apple's own unit notation. Stored value = Apple's value x scale.
+    case quantity(String, unit: String, scale: Double = 1)
+    case category(String, Counting)
+    case sleep
+
+    public enum Counting: Hashable, Sendable { case times, minutes }
+}
+
 public struct Metric: Hashable, Sendable, Identifiable {
     /// How a day's readings become one number.
     public enum DailyRule: Hashable, Sendable {
@@ -35,45 +45,42 @@ public struct Metric: Hashable, Sendable, Identifiable {
         case asleep, awake, bedtime, wakeTime, stage(SleepStage)
     }
 
+    public enum Category: String, Codable, Sendable, CaseIterable, Identifiable {
+        case activity = "Activity", body = "Body measurements", cycle = "Cycle tracking", hearing = "Hearing", heart = "Heart",
+             lab = "Lab and tests", wellbeing = "Mental wellbeing", mobility = "Mobility", nutrition = "Nutrition",
+             respiratory = "Respiratory", sleep = "Sleep", symptoms = "Symptoms", vitals = "Vitals", wheelchair = "Wheelchair", other = "Other"
+        public var id: String { rawValue }
+        /// Out of the way until the owner turns them on.
+        public static let hiddenAtFirst: Set<Category> = [.cycle, .wheelchair]
+    }
+
     public var id: MetricID
     public var name: String
+    /// For small cards.
+    public var shortName: String
     public var unit: DisplayUnit
     public var rule: DailyRule
     public var smallestChange: SmallestChange
+    public var category: Category
+    public var decimals: Int
+    /// An SF Symbol.
+    public var symbol: String
+    public var apple: AppleType?
+    /// Apple does not let other apps save this type.
+    public var readOnly: Bool
+    /// The first iOS that has this type, when it is newer than the app's own minimum.
+    public var needsOS: Double?
+    /// Shown together, such as the two blood pressure numbers.
+    public var pairedWith: MetricID?
 
-    public init(_ id: MetricID, _ name: String, _ unit: DisplayUnit, _ rule: DailyRule, _ smallestChange: SmallestChange) {
+    public init(_ id: MetricID, _ name: String, _ unit: DisplayUnit, _ rule: DailyRule, _ smallestChange: SmallestChange,
+                in category: Category = .other, short: String? = nil, decimals: Int = 0, symbol: String = "waveform.path.ecg",
+                apple: AppleType? = nil, readOnly: Bool = false, needsOS: Double? = nil, pairedWith: MetricID? = nil) {
         self.id = id; self.name = name; self.unit = unit; self.rule = rule; self.smallestChange = smallestChange
+        self.category = category; shortName = short ?? name; self.decimals = decimals; self.symbol = symbol
+        self.apple = apple; self.readOnly = readOnly; self.needsOS = needsOS; self.pairedWith = pairedWith
     }
 
     /// Today's total is still rising, so trends stop at yesterday.
     public var needsFullDay: Bool { rule == .total }
-}
-
-extension Metric {
-    // Values from docs/phase1/methods.md.
-    public static let sleep = Metric("sleep", "Sleep", .minutes, .night(.asleep), .absolute(20))
-    public static let restingHeartRate = Metric("restingHeartRate", "Resting heart rate", .beatsPerMinute, .average, .absolute(3))
-    public static let overnightHRV = Metric("overnightHRV", "Overnight HRV", .milliseconds, .averageAsleep, .relative(0.15))
-    public static let weight = Metric("weight", "Weight", .kilograms, .average, .relative(0.005))
-    public static let steps = Metric("steps", "Steps", .count, .total, .absolute(1000))
-    public static let cardioFitness = Metric("cardioFitness", "Cardio fitness", .oxygenUptake, .average, .absolute(2))
-
-    // Judgement, for approval. No published smallest change was found for these.
-    public static let bedtime = Metric("bedtime", "Bedtime", .minutes, .night(.bedtime), .absolute(20))
-    public static let wakeTime = Metric("wakeTime", "Wake time", .minutes, .night(.wakeTime), .absolute(20))
-    public static let timeAwake = Metric("timeAwake", "Time awake", .minutes, .night(.awake), .absolute(10))
-    public static let walkingHeartRate = Metric("walkingHeartRate", "Walking heart rate", .beatsPerMinute, .average, .absolute(4))
-    public static let respiratoryRate = Metric("respiratoryRate", "Respiratory rate", .breathsPerMinute, .averageAsleep, .absolute(1))
-    public static let bodyFat = Metric("bodyFat", "Body fat", .percent, .average, .absolute(1))
-    public static let waist = Metric("waist", "Waist", .centimetres, .average, .absolute(2))
-    public static let activeEnergy = Metric("activeEnergy", "Active energy", .kilocalories, .total, .absolute(75))
-    public static let exercise = Metric("exercise", "Exercise", .minutes, .total, .absolute(10))
-    public static let distance = Metric("distance", "Walking and running distance", .kilometres, .total, .absolute(0.7))
-
-    /// The metrics needed for the first usable version.
-    public static let all: [Metric] = [
-        .sleep, .bedtime, .wakeTime, .timeAwake, .restingHeartRate, .walkingHeartRate, .overnightHRV, .respiratoryRate,
-        .cardioFitness, .weight, .bodyFat, .waist, .steps, .distance, .activeEnergy, .exercise,
-    ]
-    public static let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
 }

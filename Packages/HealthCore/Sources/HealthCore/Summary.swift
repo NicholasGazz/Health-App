@@ -51,7 +51,9 @@ public struct Summariser: Sendable {
             return Self.summaries(metric, byDay) { $0.reduce(0, +) }
         case .average:
             for reading in resolver.withoutCopies(readings) {
-                byDay[Day(reading.start, in: zones.zone(at: reading.start)), default: []].append(reading.value)
+                // Overnight readings belong to the morning they end. One that ends exactly at midnight belongs to the day it covers.
+                let moment = reading.end > reading.start ? reading.end.addingTimeInterval(-1) : reading.end
+                byDay[Day(moment, in: zones.zone(at: moment)), default: []].append(reading.value)
             }
         case .averageAsleep:
             let nights = nights.sorted { $0.fellAsleep < $1.fellAsleep }

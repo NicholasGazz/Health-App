@@ -21,6 +21,29 @@ public struct DisplayUnit: Hashable, Sendable {
     public static let breathsPerMinute = DisplayUnit("a min")
     public static let oxygenUptake = DisplayUnit("mL/kg/min")
 
+    public static let hours = DisplayUnit("h", 1 / 60.0)
+    public static let grams = DisplayUnit("g")
+    public static let milligrams = DisplayUnit("mg")
+    public static let micrograms = DisplayUnit("µg")
+    public static let millilitres = DisplayUnit("mL")
+    public static let litres = DisplayUnit("L")
+    public static let litresPerMinute = DisplayUnit("L/min")
+    public static let decibels = DisplayUnit("dB")
+    public static let watts = DisplayUnit("W")
+    public static let metres = DisplayUnit("m")
+    public static let metresPerSecond = DisplayUnit("m/s")
+    public static let kilometresPerHour = DisplayUnit("km/h")
+    public static let milesPerHour = DisplayUnit("mph", 1 / 1.609344)
+    public static let perMinute = DisplayUnit("per min")
+    public static let mercury = DisplayUnit("mmHg")
+    public static let glucose = DisplayUnit("mmol/L")
+    public static let glucoseMilligrams = DisplayUnit("mg/dL", 18.0156)
+    public static let internationalUnits = DisplayUnit("IU")
+    public static let microsiemens = DisplayUnit("µS")
+    public static let drinks = DisplayUnit("drinks")
+    public static let effort = DisplayUnit("of 10")
+    public static let energyRate = DisplayUnit("kcal/h/kg")
+
     public static let kilograms = DisplayUnit("kg")
     public static let pounds = DisplayUnit("lb", 1 / 0.45359237)
     public static let stone = DisplayUnit("st", 1 / 6.35029318)
@@ -36,7 +59,7 @@ public struct DisplayUnit: Hashable, Sendable {
     /// Units that can stand in for one another.
     static let families: [[DisplayUnit]] = [
         [.kilograms, .pounds, .stone], [.centimetres, .inches], [.kilometres, .miles],
-        [.kilocalories, .kilojoules], [.celsius, .fahrenheit],
+        [.kilocalories, .kilojoules], [.celsius, .fahrenheit], [.glucose, .glucoseMilligrams], [.kilometresPerHour, .milesPerHour],
     ]
     static let all = families.flatMap { $0 }
 

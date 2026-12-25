@@ -10,7 +10,7 @@ let package = Package(
     ],
     targets: [
         // Every calculation. No Apple-only frameworks, so it builds and tests on any computer.
-        .target(name: "HealthCore"),
+        .target(name: "HealthCore", resources: [.process("Resources")]),
         // HealthKit and SwiftData adapters. Empty except on Apple platforms.
         .target(name: "AppleHealth", dependencies: ["HealthCore"]),
         // Measures how often each trend rule is wrong on invented data.

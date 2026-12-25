@@ -1,0 +1,1741 @@
+{
+  "compiled": "2026-12-25",
+  "status": "Draft for approval",
+  "rules": [
+    {
+      "group": "Sleep",
+      "metric": "Sleep duration, 18 to 64",
+      "within": "7 to 9 h",
+      "slightly_outside": "6 to 7 h, or 9 to 10 h (proposed)",
+      "well_outside": "Under 6 h or over 10 h (proposed)",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": "The 7 to 9 h range is confirmed and matches the Sleep Health Foundation. The 6 h and 10 h outer limits come from the National Sleep Foundation 2015 tables, which I could not open.",
+      "limits": [
+        {
+          "metric": "sleep",
+          "ages": [
+            18,
+            64
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 420,
+              "to": 540
+            },
+            {
+              "status": "slightlyOutside",
+              "from": 360,
+              "to": 600
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "7 to 9 h"
+        }
+      ]
+    },
+    {
+      "group": "Sleep",
+      "metric": "Sleep duration, 65 and over",
+      "within": "7 to 8 h",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-older-adults/",
+      "checked": "Read, republished copy",
+      "note": "",
+      "limits": [
+        {
+          "metric": "sleep",
+          "ages": [
+            65,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 420,
+              "to": 480
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "7 to 8 h"
+        }
+      ]
+    },
+    {
+      "group": "Sleep",
+      "metric": "Sleep regularity",
+      "within": "\"Consistent bed and wake up times\"",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": "No number is given, so the app describes regularity without a status.",
+      "limits": [
+        {
+          "metric": "bedtime",
+          "reason": "The guideline asks for consistent bed and wake times but gives no number."
+        },
+        {
+          "metric": "wakeTime",
+          "reason": "The guideline asks for consistent bed and wake times but gives no number."
+        }
+      ]
+    },
+    {
+      "group": "Sleep",
+      "metric": "Sleep efficiency",
+      "within": "85% or more",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "National Sleep Foundation (US) news release on its 2017 sleep quality report",
+      "source_date": "January 2017",
+      "url": "https://www.eurekalert.org/news-releases/532436",
+      "checked": "Read",
+      "note": ""
+    },
+    {
+      "group": "Sleep",
+      "metric": "Time awake after falling asleep",
+      "within": "20 min or less",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "National Sleep Foundation (US) news release",
+      "source_date": "January 2017",
+      "url": "https://www.eurekalert.org/news-releases/532436",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "timeAwake",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "to": 20
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "20 min or less"
+        }
+      ]
+    },
+    {
+      "group": "Sleep",
+      "metric": "Time to fall asleep",
+      "within": "30 min or less",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "National Sleep Foundation (US) news release",
+      "source_date": "January 2017",
+      "url": "https://www.eurekalert.org/news-releases/532436",
+      "checked": "Read",
+      "note": "A watch estimates this poorly."
+    },
+    {
+      "group": "Sleep",
+      "metric": "Sleep stages (REM, core, deep)",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "National Sleep Foundation expert panel, Sleep Health 3(1)",
+      "source_date": "2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28346153/",
+      "checked": "Read",
+      "note": "The panel reported less or no agreement on stages, so no target is shown.",
+      "limits": [
+        {
+          "metric": "deepSleep",
+          "reason": "Sleep experts have not agreed on targets for stages."
+        },
+        {
+          "metric": "coreSleep",
+          "reason": "Sleep experts have not agreed on targets for stages."
+        },
+        {
+          "metric": "remSleep",
+          "reason": "Sleep experts have not agreed on targets for stages."
+        }
+      ]
+    },
+    {
+      "group": "Sleep",
+      "metric": "Sleeping wrist temperature",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "Only meaningful as a change from usual.",
+      "limits": [
+        {
+          "metric": "wristTemperature",
+          "reason": "Only a change from your usual means anything."
+        }
+      ]
+    },
+    {
+      "group": "Sleep",
+      "metric": "Breathing disturbances",
+      "within": "Apple's own label: elevated or not elevated",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Apple HealthKit classification",
+      "source_date": "",
+      "url": "https://developer.apple.com/documentation/healthkit/hkapplesleepingbreathingdisturbancesclassification",
+      "checked": "Not confirmed",
+      "note": "Threshold not read yet. Show Apple's label and suggest a doctor if it is repeatedly elevated.",
+      "limits": [
+        {
+          "metric": "breathingDisturbances",
+          "reason": "Apple Health decides whether these are elevated."
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "Resting heart rate, adults",
+      "within": "60 to 100 bpm",
+      "slightly_outside": "Under 60, or over 100",
+      "well_outside": "",
+      "source": "Healthdirect",
+      "source_date": "May 2026",
+      "url": "https://www.healthdirect.gov.au/resting-heart-rate",
+      "checked": "Read",
+      "note": "The page says under 60 can be normal for young adults and physically fit people, so a low value alone gets a neutral note, not a warning.",
+      "limits": [
+        {
+          "metric": "restingHeartRate",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 60,
+              "to": 100
+            },
+            {
+              "status": "note",
+              "below": 60,
+              "text": "Under 60, often normal"
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "60 to 100 bpm"
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "Overnight HRV (Apple Watch SDNN)",
+      "within": "No guideline. Typical while asleep: 35 to 60 ms",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Apple Heart and Movement Study, npj Cardiovascular Health",
+      "source_date": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13463038/",
+      "checked": "Read",
+      "note": "Middle half of 83,492 Apple Watch users, median age 38, mostly men and mostly from the US. Not split by age. Shown as \"typical, not a health target\".",
+      "limits": [
+        {
+          "metric": "overnightHRV",
+          "shown": "Typical 35 to 60 ms",
+          "typical": [
+            35,
+            60
+          ],
+          "reason": "No health body has agreed on a range. HRV varies widely between healthy people."
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "All-day HRV (Apple Watch SDNN)",
+      "within": "No guideline. Typical for age and sex, see hrv_reference",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Vively member data",
+      "source_date": "January 2024 to October 2026",
+      "url": "https://www.vively.com.au/calculators/hrv-by-age",
+      "checked": "Read",
+      "note": "3,229 members of an Australian health company. Not peer reviewed, and members are not a cross-section of Australia. No figures for men under 30 or anyone 70 and over.",
+      "limits": [
+        {
+          "metric": "allDayHRV",
+          "reference": "hrv_reference",
+          "reason": "No health body has agreed on a range."
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "Overnight HRV (RMSSD, iOS 27)",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "A different measure. No Apple Watch reference found yet."
+    },
+    {
+      "group": "Heart",
+      "metric": "Heart rate recovery, 1 minute",
+      "within": "More than 12 bpm",
+      "slightly_outside": "12 bpm or less",
+      "well_outside": "",
+      "source": "Cole 1999, New England Journal of Medicine",
+      "source_date": "1999",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10536127/",
+      "checked": "Read",
+      "note": "Measured after a maximal treadmill test in patients. A watch reading after an easy workout will look low, so show with that caution.",
+      "limits": [
+        {
+          "metric": "heartRateRecovery",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "slightlyOutside",
+              "to": 12
+            },
+            {
+              "status": "within"
+            }
+          ],
+          "shown": "More than 12 bpm"
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "Walking heart rate average",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "Depends on pace, hills and fitness.",
+      "limits": [
+        {
+          "metric": "walkingHeartRate",
+          "reason": "It depends on your pace, hills and fitness."
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "Atrial fibrillation burden, rhythm notices, ECG result",
+      "within": "Show Apple's result only",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "Never interpreted by the app. Any irregular rhythm notice links to advice to see a doctor.",
+      "limits": [
+        {
+          "metric": "afibBurden",
+          "reason": "Only a doctor should interpret this."
+        }
+      ]
+    },
+    {
+      "group": "Heart",
+      "metric": "Blood pressure, adults",
+      "within": "Under 140 and under 90 mmHg",
+      "slightly_outside": "",
+      "well_outside": "140 or higher, or 90 or higher, when readings stay there",
+      "source": "Healthdirect",
+      "source_date": "November 2024",
+      "url": "https://www.healthdirect.gov.au/high-blood-pressure-hypertension",
+      "checked": "Read",
+      "note": "US sources use 130/80. The Australian figure is used. No agreed lower limit was found on the Healthdirect low blood pressure page.",
+      "limits": [
+        {
+          "metric": "systolic",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "below": 140
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "Under 140/90 mmHg"
+        },
+        {
+          "metric": "diastolic",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "below": 90
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "Under 140/90 mmHg"
+        }
+      ]
+    },
+    {
+      "group": "Fitness",
+      "metric": "Cardio fitness (VO2 max)",
+      "within": "Typical middle half for age and sex, \"typical, not a health target\"",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Kaminsky 2015, FRIEND registry, Table 3",
+      "source_date": "2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4919021/",
+      "checked": "Read",
+      "note": "US data. Full table is in vo2max_reference below. A 2022 update exists but its tables were not available to me.",
+      "limits": [
+        {
+          "metric": "cardioFitness",
+          "reference": "vo2max_reference",
+          "reason": "Compared with people your age and sex. It is not a health target."
+        }
+      ]
+    },
+    {
+      "group": "Activity",
+      "metric": "Steps",
+      "within": "7,000 or more a day",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps, companion statement",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": "New in 2026. Written for people able to walk and who track steps.",
+      "limits": [
+        {
+          "metric": "steps",
+          "ages": [
+            18,
+            64
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 7000
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "7,000 or more a day"
+        }
+      ]
+    },
+    {
+      "group": "Activity",
+      "metric": "Moderate to vigorous activity",
+      "within": "30 min or more on most days",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": "",
+      "limits": [
+        {
+          "metric": "exercise",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 30
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "30 min or more on most days"
+        }
+      ]
+    },
+    {
+      "group": "Activity",
+      "metric": "Muscle strengthening",
+      "within": "2 or more days a week",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": "Counted from strength workouts, including those Next Set writes to Apple Health."
+    },
+    {
+      "group": "Activity",
+      "metric": "Balance and mobility",
+      "within": "3 or more days a week",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": ""
+    },
+    {
+      "group": "Activity",
+      "metric": "Sitting and stand hours",
+      "within": "\"Limit\" and \"break up\" long sitting",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Australian 24-hour movement guidelines (Department of Health), as republished by 10,000 Steps",
+      "source_date": "March 2026",
+      "url": "https://www.10000steps.org.au/learn-and-discover/24-hr-movement-guidelines-adults/",
+      "checked": "Read, republished copy",
+      "note": "No number given. Apple's 12 stand hours is a goal, not a health guideline."
+    },
+    {
+      "group": "Activity",
+      "metric": "Active energy, flights, distance, exercise ring",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "Personal goals only.",
+      "limits": [
+        {
+          "metric": "activeEnergy",
+          "reason": "No health body sets a number. You can set your own goal."
+        },
+        {
+          "metric": "flights",
+          "reason": "No health body sets a number. You can set your own goal."
+        },
+        {
+          "metric": "distance",
+          "reason": "No health body sets a number. You can set your own goal."
+        }
+      ]
+    },
+    {
+      "group": "Body",
+      "metric": "Body mass index, adults",
+      "within": "18.5 to 24.9",
+      "slightly_outside": "25.0 to 29.9",
+      "well_outside": "Under 18.5, or 30.0 and over",
+      "source": "Healthdirect",
+      "source_date": "December 2024",
+      "url": "https://www.healthdirect.gov.au/body-mass-index-bmi-and-waist-circumference",
+      "checked": "Read",
+      "note": "Better Health Channel notes different risk at the same BMI for some populations, including people of Asian descent and Torres Strait Islander and Maori people. Less useful for muscular people and not for pregnancy.",
+      "limits": [
+        {
+          "metric": "bodyMassIndex",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "wellOutside",
+              "below": 18.5
+            },
+            {
+              "status": "within",
+              "below": 25
+            },
+            {
+              "status": "slightlyOutside",
+              "below": 30
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "18.5 to 24.9"
+        }
+      ]
+    },
+    {
+      "group": "Body",
+      "metric": "Waist, women",
+      "within": "Under 80 cm",
+      "slightly_outside": "80 to 87 cm (increased risk)",
+      "well_outside": "88 cm or more (greatly increased)",
+      "source": "Healthdirect",
+      "source_date": "December 2024",
+      "url": "https://www.healthdirect.gov.au/body-mass-index-bmi-and-waist-circumference",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "waist",
+          "sex": "female",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "below": 80
+            },
+            {
+              "status": "slightlyOutside",
+              "below": 88
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "Under 80 cm"
+        }
+      ]
+    },
+    {
+      "group": "Body",
+      "metric": "Waist, men",
+      "within": "Under 94 cm",
+      "slightly_outside": "94 to 101 cm (increased risk)",
+      "well_outside": "102 cm or more (greatly increased)",
+      "source": "Healthdirect",
+      "source_date": "December 2024",
+      "url": "https://www.healthdirect.gov.au/body-mass-index-bmi-and-waist-circumference",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "waist",
+          "sex": "male",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "below": 94
+            },
+            {
+              "status": "slightlyOutside",
+              "below": 102
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "Under 94 cm"
+        }
+      ]
+    },
+    {
+      "group": "Body",
+      "metric": "Weight",
+      "within": "Shown through BMI and waist only",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "A weight alone has no guideline.",
+      "limits": [
+        {
+          "metric": "weight",
+          "reason": "A weight alone has no guideline. See body mass index and waist."
+        }
+      ]
+    },
+    {
+      "group": "Body",
+      "metric": "Body fat, lean mass",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "I found no agreed Australian range. Home scales also vary a lot.",
+      "limits": [
+        {
+          "metric": "bodyFat",
+          "reason": "There is no agreed Australian range, and home scales vary a lot."
+        },
+        {
+          "metric": "leanMass",
+          "reason": "There is no agreed Australian range, and home scales vary a lot."
+        }
+      ]
+    },
+    {
+      "group": "Vitals",
+      "metric": "Respiratory rate at rest, adults",
+      "within": "12 to 18 a minute",
+      "slightly_outside": "18 to 25 a minute",
+      "well_outside": "Under 12 or over 25 a minute",
+      "source": "Cleveland Clinic",
+      "source_date": "March 2023",
+      "url": "https://my.clevelandclinic.org/health/articles/10881-vital-signs",
+      "checked": "Read",
+      "note": "No Australian public page found. Sleeping rates can be lower than waking ones.",
+      "limits": [
+        {
+          "metric": "respiratoryRate",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 12,
+              "to": 18
+            },
+            {
+              "status": "slightlyOutside",
+              "from": 18,
+              "to": 25
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "12 to 18 a minute"
+        }
+      ]
+    },
+    {
+      "group": "Vitals",
+      "metric": "Blood oxygen",
+      "within": "95% or more",
+      "slightly_outside": "90 to 94%: repeat the reading, seek medical advice if it stays low",
+      "well_outside": "Under 90%: seek urgent care",
+      "source": "WHO pulse oximetry training manual, as reproduced by PhenX Toolkit",
+      "source_date": "Undated copy",
+      "url": "https://www.phenxtoolkit.org/protocols/view/91102",
+      "checked": "Read, republished copy",
+      "note": "Watch readings can be out by about 4 points either way. Different targets apply to some lung conditions.",
+      "limits": [
+        {
+          "metric": "bloodOxygen",
+          "bands": [
+            {
+              "status": "within",
+              "from": 95
+            },
+            {
+              "status": "slightlyOutside",
+              "from": 90
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "95% or more"
+        }
+      ]
+    },
+    {
+      "group": "Vitals",
+      "metric": "Body temperature",
+      "within": "Below 38.0 °C",
+      "slightly_outside": "",
+      "well_outside": "38.0 °C or higher (fever), or under 35.0 °C (hypothermia)",
+      "source": "Healthdirect",
+      "source_date": "Fever: November 2026. Hypothermia: May 2026",
+      "url": "https://www.healthdirect.gov.au/fever",
+      "checked": "Read",
+      "note": "Average mouth temperature is about 36.5 °C.",
+      "limits": [
+        {
+          "metric": "bodyTemperature",
+          "bands": [
+            {
+              "status": "wellOutside",
+              "below": 35
+            },
+            {
+              "status": "within",
+              "below": 38
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "Below 38.0 °C"
+        }
+      ]
+    },
+    {
+      "group": "Vitals",
+      "metric": "Blood glucose, no diabetes",
+      "within": "4.0 to 7.8 mmol/L",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Diabetes Australia",
+      "source_date": "Page undated",
+      "url": "https://www.diabetesaustralia.com.au/managing-diabetes/blood-glucose-range/",
+      "checked": "Read",
+      "note": "If you have diabetes, your care team sets the target, so the app shows no status.",
+      "limits": [
+        {
+          "metric": "bloodGlucose",
+          "reason": "4.0 to 7.8 mmol/L is usual without diabetes. With diabetes, your care team sets the target.",
+          "shown": "Usually 4.0 to 7.8 mmol/L without diabetes",
+          "typical": [
+            4.0,
+            7.8
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Lab",
+      "metric": "Cholesterol and triglycerides",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Healthdirect",
+      "source_date": "March 2025",
+      "url": "https://www.healthdirect.gov.au/cholesterol-and-lipid-tests",
+      "checked": "Read",
+      "note": "Healthdirect says to ask your doctor for your target because it depends on overall heart risk. Show the lab's own range if you enter one.",
+      "limits": [
+        {
+          "metric": "cholesterolTotal",
+          "reason": "Your target depends on your overall heart risk. Ask your doctor."
+        },
+        {
+          "metric": "cholesterolLDL",
+          "reason": "Your target depends on your overall heart risk. Ask your doctor."
+        },
+        {
+          "metric": "cholesterolHDL",
+          "reason": "Your target depends on your overall heart risk. Ask your doctor."
+        },
+        {
+          "metric": "triglycerides",
+          "reason": "Your target depends on your overall heart risk. Ask your doctor."
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Sodium",
+      "within": "2,000 mg a day or less (5 g salt)",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Heart Foundation; same figure from WHO",
+      "source_date": "WHO: January 2026",
+      "url": "https://www.heartfoundation.org.au/healthy-living/healthy-eating/salt-and-heart-health",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "sodium",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "to": 2000
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "2,000 mg or less a day"
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Fibre, men",
+      "within": "30 g a day",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Better Health Channel (Victorian Government)",
+      "source_date": "December 2025",
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/fibre-in-food",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "fibre",
+          "sex": "male",
+          "ages": [
+            19,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 30
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "30 g a day"
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Fibre, women",
+      "within": "25 g a day",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Better Health Channel (Victorian Government)",
+      "source_date": "December 2025",
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/fibre-in-food",
+      "checked": "Read",
+      "note": "28 g in pregnancy (19 and over).",
+      "limits": [
+        {
+          "metric": "fibre",
+          "sex": "female",
+          "ages": [
+            19,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 25
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "25 g a day"
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Fluids",
+      "within": "About 2.6 L a day (men), 2 L (women)",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Better Health Channel (Victorian Government)",
+      "source_date": "January 2026",
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/water-a-vital-nutrient",
+      "checked": "Read",
+      "note": "A guide that rises with heat and exercise, so under-target days are not flagged.",
+      "limits": [
+        {
+          "metric": "water",
+          "sex": "male",
+          "shown": "About 2.6 L a day",
+          "reason": "Needs rise with heat and exercise, so days are not marked as low."
+        },
+        {
+          "metric": "water",
+          "sex": "female",
+          "shown": "About 2 L a day",
+          "reason": "Needs rise with heat and exercise, so days are not marked as low."
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Free sugars",
+      "within": "Under 10% of energy",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "World Health Organization",
+      "source_date": "January 2026",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "checked": "Read",
+      "note": "Apple Health stores total sugar, not free sugar, so no status can be given.",
+      "limits": [
+        {
+          "metric": "sugar",
+          "reason": "The guideline is for free sugars. Apple Health only stores total sugar."
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Saturated fat",
+      "within": "10% of energy or less",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "World Health Organization",
+      "source_date": "January 2026",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "saturatedFat",
+          "reason": "The guideline is 10% of energy or less, so it depends on how much you eat."
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Potassium",
+      "within": "3,510 mg a day or more",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "World Health Organization",
+      "source_date": "January 2026",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "checked": "Read",
+      "note": "",
+      "limits": [
+        {
+          "metric": "potassium",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "from": 3510
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "3,510 mg or more a day"
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Protein",
+      "within": "10 to 15% of energy",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "World Health Organization",
+      "source_date": "January 2026",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "checked": "Read",
+      "note": "A general population figure. Many people who lift aim higher, so treat as information, not a limit.",
+      "limits": [
+        {
+          "metric": "protein",
+          "reason": "The guideline is 10 to 15% of energy, so it depends on how much you eat."
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Caffeine, healthy adults",
+      "within": "About 400 mg a day or less",
+      "slightly_outside": "",
+      "well_outside": "Over 600 mg a day",
+      "source": "Healthdirect",
+      "source_date": "August 2025",
+      "url": "https://www.healthdirect.gov.au/caffeine",
+      "checked": "Read",
+      "note": "Lower limits apply in pregnancy.",
+      "limits": [
+        {
+          "metric": "caffeine",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "to": 400
+            },
+            {
+              "status": "slightlyOutside",
+              "to": 600
+            },
+            {
+              "status": "wellOutside"
+            }
+          ],
+          "shown": "About 400 mg a day or less"
+        }
+      ]
+    },
+    {
+      "group": "Nutrition",
+      "metric": "Vitamins, minerals and other nutrients",
+      "within": "To be added",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Nutrient Reference Values for Australia and New Zealand",
+      "source_date": "2006, part updated 2017",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values",
+      "checked": "Not confirmed",
+      "note": "The site refuses automated reading. I need the PDF from you, or these stay without a status.",
+      "limits": [
+        {
+          "metric": "calcium",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "iron",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "magnesium",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "zinc",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "iodine",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "selenium",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "folate",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminA",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "thiamin",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "riboflavin",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "niacin",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminB6",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminB12",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminC",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminD",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminE",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        },
+        {
+          "metric": "vitaminK",
+          "reason": "Australian values exist, but they have not been checked and added yet."
+        }
+      ]
+    },
+    {
+      "group": "Alcohol",
+      "metric": "Alcohol, healthy adults",
+      "within": "10 standard drinks a week or less, and 4 or less on any day",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "NHMRC guidelines, as stated by the Alcohol and Drug Foundation",
+      "source_date": "December 2020",
+      "url": "https://adf.org.au/reducing-risk/alcohol/alcohol-guidelines/",
+      "checked": "Read, republished copy",
+      "note": "None is safest in pregnancy, when breastfeeding and under 18.",
+      "limits": [
+        {
+          "metric": "alcohol",
+          "ages": [
+            18,
+            130
+          ],
+          "bands": [
+            {
+              "status": "within",
+              "to": 4
+            },
+            {
+              "status": "outside"
+            }
+          ],
+          "shown": "4 or fewer on any day, 10 or fewer a week"
+        }
+      ]
+    },
+    {
+      "group": "Hearing",
+      "metric": "Sound exposure",
+      "within": "80 dB for up to 40 h a week, or 90 dB for up to 4 h a week",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "World Health Organization",
+      "source_date": "March 2026",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening",
+      "checked": "Read",
+      "note": "A weekly dose, not a single level: every 3 dB up halves the time.",
+      "limits": [
+        {
+          "metric": "headphoneSound",
+          "reason": "The guideline is a weekly dose: 80 dB for up to 40 hours, or 90 dB for up to 4 hours."
+        },
+        {
+          "metric": "environmentSound",
+          "reason": "The guideline is a weekly dose: 80 dB for up to 40 hours, or 90 dB for up to 4 hours."
+        }
+      ]
+    },
+    {
+      "group": "Mobility",
+      "metric": "Walking speed",
+      "within": "Published average for age and sex, \"typical, not a health target\"",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Bohannon and Andrews 2011",
+      "source_date": "2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21820535/",
+      "checked": "Read",
+      "note": "Walked on a measured course. An iPhone measures ordinary walking, which is usually slower.",
+      "limits": [
+        {
+          "metric": "walkingSpeed",
+          "reference": "walking_speed_reference",
+          "reason": "The published average was walked on a measured course, so everyday walking is usually slower."
+        }
+      ]
+    },
+    {
+      "group": "Mobility",
+      "metric": "Walking steadiness",
+      "within": "Apple's own label: OK, Low, Very Low",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "Apple HealthKit",
+      "source_date": "",
+      "url": "https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applewalkingsteadiness",
+      "checked": "Not confirmed",
+      "note": "",
+      "limits": [
+        {
+          "metric": "walkingSteadiness",
+          "reason": "Apple Health sets its own label."
+        }
+      ]
+    },
+    {
+      "group": "Mobility",
+      "metric": "Step length, asymmetry, double support, stair speed, six-minute walk",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "No agreed public range for phone measurements found.",
+      "limits": [
+        {
+          "metric": "stepLength",
+          "reason": "No agreed public range exists for phone measurements."
+        },
+        {
+          "metric": "walkingAsymmetry",
+          "reason": "No agreed public range exists for phone measurements."
+        },
+        {
+          "metric": "doubleSupport",
+          "reason": "No agreed public range exists for phone measurements."
+        },
+        {
+          "metric": "stairsUp",
+          "reason": "No agreed public range exists for phone measurements."
+        },
+        {
+          "metric": "stairsDown",
+          "reason": "No agreed public range exists for phone measurements."
+        },
+        {
+          "metric": "sixMinuteWalk",
+          "reason": "No agreed public range exists for phone measurements."
+        }
+      ]
+    },
+    {
+      "group": "Wellbeing",
+      "metric": "PHQ-9 depression questionnaire",
+      "within": "0 to 4",
+      "slightly_outside": "5 to 9 mild, 10 to 14 moderate",
+      "well_outside": "15 to 19 moderately severe, 20 or more severe",
+      "source": "Kroenke 2001, J Gen Intern Med",
+      "source_date": "2001",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11556941/",
+      "checked": "Read",
+      "note": "Shown as the published bands, never as a diagnosis. 10 or more suggests talking to a GP. Any thoughts of self-harm: Lifeline 13 11 14, or 000 in danger."
+    },
+    {
+      "group": "Wellbeing",
+      "metric": "GAD-7 anxiety questionnaire",
+      "within": "0 to 4",
+      "slightly_outside": "5 to 9 mild, 10 to 14 moderate",
+      "well_outside": "15 or more severe",
+      "source": "Spitzer 2006, Arch Intern Med",
+      "source_date": "2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16717171/",
+      "checked": "Read",
+      "note": "Band numbers came from search results that quote the paper, as its abstract does not list them."
+    },
+    {
+      "group": "Wellbeing",
+      "metric": "State of mind, mindful minutes, time in daylight",
+      "within": "No guideline available",
+      "slightly_outside": "",
+      "well_outside": "",
+      "source": "",
+      "source_date": "",
+      "url": "",
+      "checked": "",
+      "note": "",
+      "limits": [
+        {
+          "metric": "mindfulMinutes",
+          "reason": "No health body sets a number."
+        },
+        {
+          "metric": "daylight",
+          "reason": "No health body sets a number."
+        }
+      ]
+    },
+    {
+      "group": "Outdoors",
+      "metric": "UV index",
+      "within": "0 to 2: no sun protection needed for most people",
+      "slightly_outside": "",
+      "well_outside": "3 or above: sun protection",
+      "source": "Cancer Council Australia",
+      "source_date": "Page undated",
+      "url": "https://www.cancer.org.au/cancer-information/causes-and-prevention/sun-safety/uv-index",
+      "checked": "Read",
+      "note": ""
+    },
+    {
+      "group": "Cycle",
+      "metric": "Cycle length",
+      "within": "21 to 35 days",
+      "slightly_outside": "",
+      "well_outside": "Under 21 days, or more than 2 months: see a doctor",
+      "source": "Healthdirect",
+      "source_date": "October 2024",
+      "url": "https://www.healthdirect.gov.au/menstruation",
+      "checked": "Read",
+      "note": "Hidden unless you turn cycle tracking on."
+    },
+    {
+      "group": "Cycle",
+      "metric": "Period length",
+      "within": "3 to 7 days",
+      "slightly_outside": "",
+      "well_outside": "More than 8 days: see a doctor",
+      "source": "Healthdirect",
+      "source_date": "October 2024",
+      "url": "https://www.healthdirect.gov.au/menstruation",
+      "checked": "Read",
+      "note": "Hidden unless you turn cycle tracking on."
+    },
+    {
+      "group": "Heart",
+      "metric": "Very high blood pressure",
+      "within": "",
+      "slightly_outside": "",
+      "well_outside": "Over 180, or over 120 on the lower number",
+      "source": "American Heart Association",
+      "source_date": "Undated page",
+      "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure",
+      "checked": "Read",
+      "note": "Used only for the urgent message. I found no Healthdirect page with a number."
+    },
+    {
+      "group": "Lab",
+      "metric": "Low blood glucose",
+      "within": "",
+      "slightly_outside": "",
+      "well_outside": "Under 4.0 mmol/L",
+      "source": "NDSS (National Diabetes Services Scheme)",
+      "source_date": "Undated page",
+      "url": "https://www.ndss.com.au/living-with-diabetes/management-and-care/hypoglycaemia/",
+      "checked": "Not confirmed",
+      "note": "Seen in search results only. The site refuses automated reading. Used only for the message that asks you to check a low reading."
+    }
+  ],
+  "vo2max_reference": {
+    "unit": "mL/kg/min",
+    "percentiles": [
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95
+    ],
+    "values": {
+      "men": {
+        "20-29": [
+          29.0,
+          32.1,
+          40.1,
+          48.0,
+          55.2,
+          61.8,
+          66.3
+        ],
+        "30-39": [
+          27.2,
+          30.2,
+          35.9,
+          42.4,
+          49.2,
+          56.5,
+          59.8
+        ],
+        "40-49": [
+          24.2,
+          26.8,
+          31.9,
+          37.8,
+          45.0,
+          52.1,
+          55.6
+        ],
+        "50-59": [
+          20.9,
+          22.8,
+          27.1,
+          32.6,
+          39.7,
+          45.6,
+          50.7
+        ],
+        "60-69": [
+          17.4,
+          19.8,
+          23.7,
+          28.2,
+          34.5,
+          40.3,
+          43.0
+        ],
+        "70-79": [
+          16.3,
+          17.1,
+          20.4,
+          24.4,
+          30.4,
+          36.6,
+          39.7
+        ]
+      },
+      "women": {
+        "20-29": [
+          21.7,
+          23.9,
+          30.5,
+          37.6,
+          44.7,
+          51.3,
+          56.0
+        ],
+        "30-39": [
+          19.0,
+          20.9,
+          25.3,
+          30.2,
+          36.1,
+          41.4,
+          45.8
+        ],
+        "40-49": [
+          17.0,
+          18.8,
+          22.1,
+          26.7,
+          32.4,
+          38.4,
+          41.7
+        ],
+        "50-59": [
+          16.0,
+          17.3,
+          19.9,
+          23.4,
+          27.6,
+          32.0,
+          35.9
+        ],
+        "60-69": [
+          13.4,
+          14.6,
+          17.2,
+          20.0,
+          23.8,
+          27.0,
+          29.4
+        ],
+        "70-79": [
+          13.1,
+          13.6,
+          15.6,
+          18.3,
+          20.8,
+          23.1,
+          24.1
+        ]
+      }
+    }
+  },
+  "hrv_reference": {
+    "unit": "ms, Apple Watch SDNN, all day",
+    "url": "https://www.vively.com.au/calculators/hrv-by-age",
+    "values": {
+      "men": {
+        "30-39": [
+          31,
+          39,
+          48,
+          58,
+          71
+        ],
+        "40-49": [
+          28,
+          33,
+          40,
+          49,
+          57
+        ],
+        "50-59": [
+          23,
+          29,
+          35,
+          43,
+          51
+        ],
+        "60-69": [
+          23,
+          27,
+          32,
+          44,
+          65
+        ]
+      },
+      "women": {
+        "18-29": [
+          33,
+          39,
+          48,
+          57,
+          73
+        ],
+        "30-39": [
+          30,
+          36,
+          42,
+          53,
+          64
+        ],
+        "40-49": [
+          27,
+          31,
+          37,
+          43,
+          51
+        ],
+        "50-59": [
+          24,
+          28,
+          34,
+          40,
+          46
+        ],
+        "60-69": [
+          22,
+          25,
+          29,
+          36,
+          45
+        ]
+      }
+    },
+    "source": "Vively member data, January 2024 to October 2026",
+    "percentiles": [
+      10,
+      25,
+      50,
+      75,
+      90
+    ]
+  },
+  "resting_heart_rate_reference": {
+    "unit": "bpm, all wearables",
+    "url": "https://www.vively.com.au/calculators/resting-heart-rate-by-age",
+    "values": {
+      "men": {
+        "18-29": [
+          43,
+          49,
+          56,
+          64,
+          71
+        ],
+        "30-39": [
+          47,
+          52,
+          57,
+          63,
+          70
+        ],
+        "40-49": [
+          49,
+          54,
+          59,
+          65,
+          71
+        ],
+        "50-59": [
+          49,
+          54,
+          60,
+          66,
+          71
+        ],
+        "60-69": [
+          48,
+          53,
+          57,
+          64,
+          70
+        ]
+      },
+      "women": {
+        "18-29": [
+          54,
+          58,
+          64,
+          69,
+          73
+        ],
+        "30-39": [
+          52,
+          58,
+          63,
+          69,
+          74
+        ],
+        "40-49": [
+          53,
+          58,
+          64,
+          69,
+          74
+        ],
+        "50-59": [
+          53,
+          58,
+          63,
+          68,
+          73
+        ],
+        "60-69": [
+          53,
+          58,
+          63,
+          68,
+          72
+        ]
+      }
+    },
+    "source": "Vively member data, January 2024 to October 2026",
+    "percentiles": [
+      10,
+      25,
+      50,
+      75,
+      90
+    ]
+  },
+  "walking_speed_reference": {
+    "unit": "m/s",
+    "values": {
+      "men": {
+        "20-29": 1.36,
+        "30-39": 1.43,
+        "40-49": 1.43,
+        "50-59": 1.43,
+        "60-69": 1.34,
+        "70-79": 1.26,
+        "80-99": 0.97
+      },
+      "women": {
+        "20-29": 1.34,
+        "30-39": 1.34,
+        "40-49": 1.39,
+        "50-59": 1.31,
+        "60-69": 1.24,
+        "70-79": 1.13,
+        "80-99": 0.94
+      }
+    }
+  }
+}
